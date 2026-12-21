@@ -1,0 +1,9 @@
+# Daily subscription/trial grace sweep (replaces the original Vercel Cron plan).
+# On the Linode, as root: crontab -e, add this line. Reads CRON_SECRET from the
+# same .env the Punchy container uses. Never put the secret in the crontab itself.
+0 6 * * * /opt/chicle/punchy/deploy/linode/cron.sh
+
+# cron.sh does:
+#   set -a; . /opt/chicle/punchy/.env; set +a
+#   curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
+#        https://punchy.chicle.ca/api/cron/subscriptions >> /var/log/punchy-cron.log 2>&1

@@ -1,0 +1,18 @@
+# Add this service to /opt/chicle/docker-compose.yml (SAME compose project as
+# chicle-nginx, so both land on the same docker network and nginx can resolve "punchy").
+# Afterwards: cd /opt/chicle && docker compose up -d --build punchy
+  punchy:
+    build:
+      context: ./punchy
+      dockerfile: deploy/linode/Dockerfile
+    image: punchy:local
+    container_name: punchy
+    restart: unless-stopped
+    env_file:
+      - ./punchy/.env
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+    expose:
+      - "3001"
+    # No host port: only chicle-nginx reaches it on the compose network.

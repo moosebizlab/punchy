@@ -7,9 +7,13 @@ scanning the pass QR. Wallet passes update live after every scan.
 This repository is **Phase 1 (MVP)**, in English, Canadian French and Latin American Spanish.
 
 > Hosting note: `app.chicle.ca` is the existing Chicle Studio **Laravel/Inertia app on Linode**.
-> Punchy is a standalone Next.js app so the Studio product stays untouched. The Next.js
-> middleware still implements the full host-rewrite/redirect contract; the production
-> `app.chicle.ca/punchy/*` 301 is one nginx (or Cloudflare) rule documented below.
+> Punchy runs as its OWN container on that same Linode, in a separate folder
+> `/opt/chicle/punchy`, served by the same `chicle-nginx`. No Vercel account, no extra bill.
+> The Laravel tree and its nginx paths are untouched; only a new nginx server block for
+> `punchy.chicle.ca` and a `/punchy` 301 location are added. The Next.js middleware still
+> implements the full host-rewrite/redirect contract. Cookies stay host-only for
+> punchy.chicle.ca, which is why `app.chicle.ca/punchy/*` redirects to the canonical host
+> instead of serving the app there (that host belongs to Studio and its sessions).
 
 ---
 
@@ -18,7 +22,7 @@ This repository is **Phase 1 (MVP)**, in English, Canadian French and Latin Amer
 | Concern | Choice |
 | --- | --- |
 | Framework | Next.js 16 App Router + TypeScript + Tailwind 4 |
-| Hosting | Vercel (both domains attached to the same project) |
+| Hosting | existing Linode: `punchy` Docker container behind `chicle-nginx`, alongside Studio |
 | Database | PostgreSQL (Neon / Supabase) via Prisma 6, migrations committed |
 | i18n | next-intl, `en` / `fr` (fr-CA) / `es` (es-419), CI key-parity gate |
 | Owner auth | email + password (bcrypt) and Google OAuth; JWS sessions in host-only cookies |
@@ -28,7 +32,7 @@ This repository is **Phase 1 (MVP)**, in English, Canadian French and Latin Amer
 | Email | Resend (log-mode fallback for local dev) |
 | Storage | S3-compatible (local FS adapter for dev) |
 | Billing | Stripe Billing / Checkout / Customer Portal / Stripe Tax, CAD |
-| Jobs | Vercel Cron (`/api/cron/subscriptions`, daily) |
+| Jobs | host crontab → `deploy/linode/cron.sh` → `/api/cron/subscriptions` (daily) |
 | Observability | structured JSON logs + optional Sentry (`instrumentation.ts`) |
 | Tests | Vitest (unit) + a Postgres integration suite |
 
@@ -87,7 +91,7 @@ localized strings are generated from the same rows.
 | 4 | Resend | API key + verified sending domain (SPF/DKIM) |
 | 5 | Neon or Supabase | `DATABASE_URL` + `DIRECT_URL`; prefer a Canadian region for PIPEDA |
 | 6 | S3-compatible bucket | Supabase Storage / Cloudflare R2 for logos (or use the local adapter) |
-| 7 | Vercel | project with both domains attached, env vars per environment, Cron enabled |
+| 7 | Linode (existing) | SSH access, Docker, `/opt/chicle/punchy` folder, nginx config, host crontab, LE cert for `punchy.chicle.ca` |
 | 8 | Google Cloud OAuth client | owner Google sign-in client ID/secret + redirect URI |
 | 9 | Sentry (optional) | DSN |
 
@@ -96,7 +100,7 @@ localized strings are generated from the same rows.
 ## 4. Local setup
 
 Requirements: Node 22+, npm, Docker (for a local Postgres), Stripe CLI for webhook testing.
-`apns2` is pinned to 12.x because 14.x requires Node >=24, which Vercel projects on Node 22 cannot run.
+`apns2` is pinned to 12.x because 14.x requires Node >=24 while the Linode container runs Node 22.
 
 ```bash
 git clone <this repo> punchy && cd punchy
@@ -162,30 +166,40 @@ The authoritative, commented list is `.env.example`. Never commit real keys.
 
 ---
 
-## 6. Domain / DNS / Vercel setup
+## 6. Domain / DNS / Linode setup
 
-1. In Vercel → Project → Settings → Domains, add **both** `punchy.chicle.ca` and
-   `app.chicle.ca` (attaching the second hostname to the same project is what makes the
-   middleware see both hosts; do this only if you have intentionally moved the Studio app —
-   on the current Linode deployment `app.chicle.ca` must keep pointing at Linode).
-2. DNS (Cloudflare or your registrar): `punchy  CNAME  cname.vercel-dns.com`.
-   Keep `app.chicle.ca` → Linode `172.105.11.34`.
-3. Since `app.chicle.ca` is served by the Linode nginx today, add the canonical 301 there:
+DNS is already set (Cloudflare, DNS-only / grey cloud):
+```
+punchy.chicle.ca.   CNAME  linode.chicle.ca.
+linode.chicle.ca.   A      172.105.11.34
+app.chicle.ca.      A      172.105.11.34   (Studio, unchanged)
+```
+Both hostnames hit the same `chicle-nginx` on the Linode; nginx routes by `server_name`.
+
+1. **TLS**: the nginx cert currently covers only `app.chicle.ca`. Add one for
+   `punchy.chicle.ca` on the Linode (or extend the existing LE cert to both names):
    ```
-   location ^~ /punchy {
-       return 301 https://punchy.chicle.ca$request_uri;
-   }
+   certbot certonly --nginx -d punchy.chicle.ca
    ```
-   (strip the leading `/punchy`: `location ^~ /punchy/ { rewrite ^/punchy/?(.*)$ https://punchy.chicle.ca/$1 permanent; }`),
-   reload nginx, and verify `curl -I https://app.chicle.ca/punchy/fr/pricing` →
-   `301 https://punchy.chicle.ca/fr/pricing`. Alternatively use a Cloudflare bulk redirect rule.
-4. Set every env var above in Vercel for Production, Preview and Development. Use
-   `PUBLIC_BASE_URL=https://punchy.chicle.ca` in Production; a preview URL in Preview.
-5. `vercel.json` declares the daily Cron (`/api/cron/subscriptions`). Vercel sends
-   `Authorization: Bearer $CRON_SECRET`; the handler rejects anything else.
-6. Deploy; verify `/`, `/fr`, `/es`, `/sitemap.xml`, `/robots.txt`,
-   `/manifest.webmanifest`, `/api/stripe/webhook` (expect 400 without a signature), and
-   the canonical/hreflang tags in `<head>`.
+   Then use the paths in `deploy/linode/nginx-punchy.conf`.
+2. **nginx**: merge the snippets from `deploy/linode/nginx-punchy.conf` into
+   `/opt/chicle/nginx/chicle.conf` (new `server_name punchy.chicle.ca` block proxying to
+   `http://punchy:3001`, plus the `/punchy` 301 inside the existing app.chicle.ca block).
+   Verify `docker compose exec -T nginx nginx -t`, then `docker compose up -d nginx`.
+   Check `curl -I https://app.chicle.ca/punchy/fr/pricing` →
+   `301 https://punchy.chicle.ca/fr/pricing`.
+3. **env**: put `.env` (from `.env.example`) at `/opt/chicle/punchy/.env` with
+   `PUBLIC_BASE_URL=https://punchy.chicle.ca`, `PUNCHY_HOST`, `APP_CHICLE_HOST`, DB URL,
+   `SESSION_SECRET`, `PASS_TOKEN_SECRET`, `CRON_SECRET` and the Stripe keys. Never commit it.
+4. **compose**: add the `punchy` service from `deploy/linode/docker-compose.snippet.yml` to
+   `/opt/chicle/docker-compose.yml` (same compose project as `chicle-nginx`, so nginx can
+   resolve `punchy` on the shared network; no host port is published).
+5. **cron**: install `deploy/linode/cron.txt` via `crontab -e`; `cron.sh` reads `CRON_SECRET`
+   from the same `.env` and calls `/api/cron/subscriptions`. The handler rejects any request
+   without `Authorization: Bearer $CRON_SECRET`.
+6. **deploy**: run `deploy/linode/deploy.sh` on the Linode (see §11). Then verify `/`, `/fr`,
+   `/es`, `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/api/stripe/webhook`
+   (expect 400 without a signature), and the canonical/hreflang tags in `<head>`.
 
 ---
 
@@ -196,7 +210,7 @@ Pass Type ID certificate or APNs key is required to ship. The card page shows a 
 "Coming soon" badge, `/api/wallet/download?wallet=APPLE` returns `503 APPLE_WALLET_COMING_SOON`,
 and Google Wallet + the web fallback card are the supported paths. All Apple code already
 exists (pass builder, `.lproj`, PassKit web service, APNs push); when the account is ready,
-complete the steps below and set `APPLE_WALLET_ENABLED=true` in Vercel — no code change needed.
+complete the steps below and set `APPLE_WALLET_ENABLED=true` in `/opt/chicle/punchy/.env` — no code change needed.
 
 
 1. Apple Developer Program → Certificates, Identifiers & Profiles → **Pass Type IDs**:
@@ -259,7 +273,7 @@ It creates four products, monthly and annual (10× monthly = 2 months free) CAD 
 | Elite | CA$89 | CA$890 | 10 cards, automated messages, SMS option, API access |
 
 It also creates the "10% off 3 months" coupon + `WELCOME10` promotion code. Paste the eight
-`STRIPE_PRICE_*` IDs and `STRIPE_WELCOME_PROMO_CODE_ID` into `.env.local` / Vercel. Never
+`STRIPE_PRICE_*` IDs and `STRIPE_WELCOME_PROMO_CODE_ID` into `.env.local` / `/opt/chicle/punchy/.env`. Never
 hardcode price IDs in code — `src/lib/plans.ts` reads them from env.
 
 ### Trial and billing
@@ -301,7 +315,7 @@ nothing. Test cards: `4242 4242 4242 4242` (success), `4000 0000 0000 0341` (fai
 2. `npm run stripe:seed` with a `sk_live_...` key and `STRIPE_ALLOW_LIVE_SEED=1` (the script
    refuses live keys without that explicit flag).
 3. Replace **all** `STRIPE_PRICE_*` IDs, `STRIPE_WELCOME_PROMO_CODE_ID`, `STRIPE_SECRET_KEY`,
-   `STRIPE_PUBLISHABLE_KEY` in Vercel Production.
+   `STRIPE_PUBLISHABLE_KEY` in `/opt/chicle/punchy/.env` on the Linode.
 4. Create a **new live webhook endpoint** with the same events; put the new `whsec_...` in
    `STRIPE_WEBHOOK_SECRET`. Delete/disable the test endpoint.
 5. Configure the Customer Portal in live mode; set `STRIPE_PORTAL_CONFIGURATION_ID` if used.
@@ -327,12 +341,24 @@ nothing. Test cards: `4242 4242 4242 4242` (success), `4000 0000 0000 0341` (fai
 
 ---
 
-## 11. Deployment on Vercel
+## 11. Deployment on the Linode
+
+The code lives in a separate folder on the box you already run Studio on: `/opt/chicle/punchy`.
 
 ```bash
+# local / CI
 npm run verify
-vercel --prod      # or push to the connected Git branch
+
+# ON the Linode (needs SSH; port 22 was filtered from the agent's network)
+cd /opt/chicle
+# place the repo at ./punchy and the env at ./punchy/.env, then:
+bash /opt/chicle/punchy/deploy/linode/deploy.sh
 ```
+`deploy.sh` runs `prisma migrate deploy`, builds/restarts the `punchy` container, validates and
+reloads nginx, then curls the health checks. The container is built from
+`deploy/linode/Dockerfile` with `npm run start -- -p 3001`. Roll back by
+`docker compose up -d --force-recreate punchy` on the previous image tag.
+
 Post-deploy checks: `/`, `/fr`, `/es`, `canonical`/`hreflang` tags, sitemap, robots, manifest,
 `Host: punchy.chicle.ca` rewrite, `app.chicle.ca/punchy/*` 301, webhook 400 without signature,
 Cron endpoint 401 without `CRON_SECRET`.

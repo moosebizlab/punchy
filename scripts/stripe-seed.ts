@@ -1,7 +1,7 @@
 /**
  * Stripe product/price/coupon/promo seed. TEST MODE FIRST.
  *   npm run stripe:seed
- * Prints the env lines to paste into .env.local / Vercel.
+ * Prints the env lines to paste into .env.local / the Linode .env.
  * Idempotent: reuses products by metadata key, never creates duplicate prices.
  */
 import Stripe from "stripe";
@@ -72,7 +72,7 @@ async function seed() {
   lines.push(`STRIPE_WELCOME_PROMO_CODE_ID=${promo.id}`);
   console.log(`coupon=${coupon.id} promo=${promo.id} code=WELCOME10`);
 
-  console.log("\n──── Paste into .env.local / Vercel ────");
+  console.log("\n──── Paste into .env.local / /opt/chicle/punchy/.env ────");
   console.log(lines.join("\n"));
   console.log(`\nWebhook endpoint: ${process.env.PUBLIC_BASE_URL ?? "https://punchy.chicle.ca"}/api/stripe/webhook`);
   console.log("Events: checkout.session.completed, customer.subscription.created/updated/deleted/trial_will_end, invoice.paid, invoice.payment_failed");

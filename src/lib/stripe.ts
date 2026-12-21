@@ -192,7 +192,7 @@ async function onInvoiceFailed(invoice: Stripe.Invoice) {
   await sendEmail({ to: owner.email, locale: owner.locale as Locale, template: "paymentFailed", values: { name: owner.name, days: grace } });
 }
 
-/** Daily Vercel Cron: expire trials/past-due grace that Stripe did not report. */
+/** Daily cron (host crontab): expire trials/past-due grace Stripe did not report. */
 export async function runSubscriptionCron(): Promise<{ expired: number }> {
   const now = new Date();
   const subs = await prisma.subscription.findMany({ where: { status: { in: ["TRIALING", "PAST_DUE"] } } });
