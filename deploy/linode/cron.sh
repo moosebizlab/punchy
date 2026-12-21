@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
+# Daily subscription/trial sweep. Only CRON_SECRET is read (safe against other
+# .env values containing shell metacharacters like < > &).
 set -euo pipefail
-set -a
-. /opt/chicle/punchy/.env
-set +a
+ENV_FILE=/opt/chicle/punchy/.env
+CRON_SECRET=$(grep -m1 '^CRON_SECRET=' "$ENV_FILE" | cut -d= -f2- | tr -d '"'"'"'\r')
+test -n "${CRON_SECRET:-}" || { echo "CRON_SECRET missing"; exit 1; }
 curl -fsS --max-time 30 \
-  -H "Authorization: Bearer ${CRON_SECRET:?CRON_SECRET missing}" \
+  -H "Authorization: Bearer $CRON_SECRET" \
   https://punchy.chicle.ca/api/cron/subscriptions
