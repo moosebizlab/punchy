@@ -188,11 +188,14 @@ Both hostnames hit the same `chicle-nginx` on the Linode; nginx routes by `serve
    `deploy/linode/nginx-punchy.conf` documents the exact snippets. It validates with
    `nginx -t`. Check `curl -I https://app.chicle.ca/punchy/fr/pricing` →
    `301 https://punchy.chicle.ca/fr/pricing`.
-3. **env**: put `.env` (from `.env.example`) at `/opt/chicle/punchy/.env` with
-   `PUBLIC_BASE_URL=https://punchy.chicle.ca`, `PUNCHY_HOST`, `APP_CHICLE_HOST`,
-   `SESSION_SECRET`, `PASS_TOKEN_SECRET`, `CRON_SECRET`, `PUNCHY_DB_PASSWORD` and the
-   Stripe keys. Set BOTH `DATABASE_URL` and `DIRECT_URL` to
-   `postgresql://punchy:<PUNCHY_DB_PASSWORD>@punchy-db:5432/punchy?schema=public` (literal password)
+3. **env**: `deploy.sh` runs `init-env.sh` once, which creates `/opt/chicle/punchy/.env`
+   (0600) with generated `SESSION_SECRET`, `PASS_TOKEN_SECRET`, `CRON_SECRET`,
+   `PUNCHY_DB_PASSWORD` and matching DB URLs — no hand-editing needed for first boot.
+   Add `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PUBLISHABLE_KEY`,
+   `STRIPE_WELCOME_PROMO_CODE_ID` and the eight `STRIPE_PRICE_*` IDs later when billing
+   goes live. `PUBLIC_BASE_URL`, `PUNCHY_HOST`, `APP_CHICLE_HOST` defaults are already correct.
+   BOTH `DATABASE_URL` and `DIRECT_URL` point at
+   `postgresql://punchy:***@punchy-db:5432/punchy?schema=public` (literal password)
    (the `punchy-db` Postgres container added by setup.py; the Linode's existing
    `chicle-mariadb` is for Studio and is not used). Never commit `.env`.
 4. **compose**: `setup.py` adds the `punchy` service (also in

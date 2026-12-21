@@ -4,7 +4,7 @@
 set -euo pipefail
 cd /opt/chicle
 test -d ./punchy || { echo "Place the punchy repo at /opt/chicle/punchy first (git clone), then rerun."; exit 1; }
-test -f ./punchy/.env || { echo "Missing /opt/chicle/punchy/.env (copy from .env.example and fill in)"; exit 1; }
+bash ./punchy/deploy/linode/init-env.sh
 test -f /etc/letsencrypt/live/punchy.chicle.ca/fullchain.pem || {
   echo "No cert for punchy.chicle.ca. Run: certbot certonly --nginx -d punchy.chicle.ca"; exit 1; }
 
