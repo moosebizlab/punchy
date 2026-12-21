@@ -1,0 +1,479 @@
+{
+  "common": {
+    "appName": "Punchy",
+    "byLine": "por chicle.ca",
+    "poweredBy": "Impulsado por Punchy",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "continue": "Continuar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "submit": "Enviar",
+    "loading": "Cargando…",
+    "error": "Algo salió mal",
+    "success": "Listo",
+    "yes": "Sí",
+    "no": "No",
+    "optional": "opcional",
+    "required": "obligatorio",
+    "email": "Correo",
+    "password": "Contraseña",
+    "name": "Nombre",
+    "phone": "Teléfono",
+    "birthday": "Cumpleaños",
+    "language": "Idioma",
+    "close": "Cerrar",
+    "retry": "Intentar de nuevo",
+    "viewAll": "Ver todo",
+    "goHome": "Volver al inicio",
+    "copied": "Copiado",
+    "copy": "Copiar",
+    "download": "Descargar"
+  },
+  "nav": {
+    "features": "Funciones",
+    "howItWorks": "Cómo funciona",
+    "pricing": "Precios",
+    "faq": "Preguntas",
+    "signIn": "Iniciar sesión",
+    "startTrial": "Prueba gratis",
+    "dashboard": "Panel",
+    "signOut": "Cerrar sesión",
+    "language": "Idioma",
+    "skipToContent": "Ir al contenido"
+  },
+  "landing": {
+    "hero": {
+      "headline": "Tarjetas de lealtad digitales para negocios locales. Sin app. Sin complicaciones.",
+      "sub": "Tus clientes guardan la tarjeta en Apple Wallet o Google Wallet. Tu equipo los premia con un escaneo QR.",
+      "cta": "Comienza tu prueba gratis de 7 días, sin tarjeta de crédito",
+      "secondary": "Ver cómo funciona"
+    },
+    "howItWorks": {
+      "title": "Tres pasos, sin descargar nada",
+      "step1Title": "Diseña tu tarjeta",
+      "step1Body": "Elige colores, logo y regla de recompensa. Obtén un enlace y un póster QR para imprimir.",
+      "step2Title": "El cliente la guarda",
+      "step2Body": "Ingresa su nombre y correo, y agrega la tarjeta a la wallet de su teléfono.",
+      "step3Title": "Escanea y premia",
+      "step3Body": "El equipo escanea la tarjeta. Sellos y recompensas se actualizan al instante."
+    },
+    "features": {
+      "title": "Todo lo que un negocio local necesita",
+      "walletTitle": "Apple y Google Wallet",
+      "walletBody": "Tarjetas reales de wallet que se actualizan después de cada visita.",
+      "qrTitle": "Póster QR y enlace",
+      "qrBody": "Un póster imprimible y un enlace para compartir en tu idioma.",
+      "scannerTitle": "Escáner para el equipo",
+      "scannerBody": "Escaneo con cámara, acceso con PIN, sellos, canjes y deshacer, con pausas anti-abuso.",
+      "analyticsTitle": "Números útiles",
+      "analyticsBody": "Nuevos miembros, visitas, canjes y tasa de repetición de un vistazo.",
+      "languagesTitle": "Inglés, francés, español",
+      "languagesBody": "Páginas, correos y mensajes de tarjeta en el idioma de cada cliente.",
+      "billingTitle": "Prueba antes de pagar",
+      "billingBody": "Siete días de acceso completo, sin tarjeta al registrarte."
+    },
+    "pricing": {
+      "title": "Precios simples en dólares canadienses",
+      "sub": "Todos los planes incluyen 7 días de prueba sin tarjeta de crédito.",
+      "monthly": "Mensual",
+      "annual": "Anual",
+      "annualNote": "2 meses gratis",
+      "perMonth": "/mes",
+      "taxNote": "Precios en CAD. GST/HST/PST aplicables se agregan al pagar.",
+      "trialNote": "No se requiere tarjeta de crédito para empezar.",
+      "choosePlan": "Elegir plan",
+      "plans": {
+        "starter": {
+          "name": "Inicio",
+          "for": "Una tarjeta, hasta 100 clientes",
+          "f1": "1 tarjeta de lealtad",
+          "f2": "100 clientes",
+          "f3": "Diseño personalizado",
+          "f4": "Premios ilimitados",
+          "f5": "Analítica",
+          "f6": "Contraseñas para el equipo"
+        },
+        "growth": {
+          "name": "Crecimiento",
+          "for": "Más espacio y mensajes de cercanía",
+          "f1": "2 tarjetas de lealtad",
+          "f2": "Clientes ilimitados",
+          "f3": "Todo lo de Inicio",
+          "f4": "Mensajes de cercanía",
+          "f5": "Analítica",
+          "f6": "Contraseñas para el equipo"
+        },
+        "pro": {
+          "name": "Pro",
+          "for": "Todas las herramientas de cliente",
+          "f1": "3 tarjetas de lealtad",
+          "f2": "Campos de captura a elegir",
+          "f3": "Gestión de clientes",
+          "f4": "Mensajes push ilimitados",
+          "f5": "Exportar datos, ocultar «Impulsado por»",
+          "f6": "Premios remotos"
+        },
+        "elite": {
+          "name": "Élite",
+          "for": "Automatización e integraciones",
+          "f1": "10 tarjetas de lealtad",
+          "f2": "Mensajes automáticos",
+          "f3": "Opción SMS",
+          "f4": "Acceso a API",
+          "f5": "Todo lo de Pro",
+          "f6": "Soporte prioritario"
+        }
+      }
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "q1": "¿Los clientes deben instalar una app?",
+      "a1": "No. La tarjeta vive en Apple Wallet o Google Wallet, y hay una tarjeta web para otros dispositivos.",
+      "q2": "¿Qué pasa al terminar la prueba?",
+      "a2": "Eliges un plan y agregas una tarjeta en Stripe Checkout. Si no te suscribes, las tarjetas siguen visibles pero los premios se pausan. Nunca borramos tus datos.",
+      "q3": "¿Qué idiomas se admiten?",
+      "a3": "Inglés, francés canadiense y español neutro de Latinoamérica, en páginas de cliente, correos, mensajes de tarjeta y páginas legales.",
+      "q4": "¿Cómo se actualizan las tarjetas?",
+      "a4": "Cada escaneo actualiza el pase: Apple mediante el servicio web PassKit y notificaciones APNs, Google mediante la API Wallet Objects.",
+      "q5": "¿El consentimiento de marketing cumple con CASL?",
+      "a5": "Sí. Es explícito, desmarcado por defecto, se registra con hora y origen, y todo mensaje incluye un enlace para darse de baja.",
+      "q6": "¿Dónde se guardan los datos de clientes?",
+      "a6": "En una base PostgreSQL. La región de alojamiento se documenta en la política de privacidad; se prefiere región canadiense cuando está disponible."
+    },
+    "cta": {
+      "title": "Lanza tu primera tarjeta hoy",
+      "body": "Siete días de acceso completo. Sin tarjeta, sin instalación, sin complicaciones.",
+      "button": "Comenzar prueba gratis"
+    }
+  },
+  "auth": {
+    "signup": {
+      "title": "Crea tu cuenta",
+      "sub": "Tu prueba de 7 días empieza ahora. Sin tarjeta de crédito.",
+      "name": "Tu nombre",
+      "businessName": "Nombre del negocio",
+      "email": "Correo de trabajo",
+      "password": "Contraseña",
+      "submit": "Crear cuenta",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "google": "Continuar con Google",
+      "trialNote": "Acceso Pro completo por 7 días."
+    },
+    "login": {
+      "title": "Qué gusto verte",
+      "sub": "Entra a tu panel de Punchy.",
+      "submit": "Entrar",
+      "noAccount": "¿Nuevo en Punchy?",
+      "forgot": "¿Olvidaste tu contraseña?"
+    },
+    "errors": {
+      "invalidCredentials": "Correo o contraseña incorrectos.",
+      "emailTaken": "Ya existe una cuenta con ese correo.",
+      "weakPassword": "Usa al menos 8 caracteres.",
+      "googleUnavailable": "El acceso con Google aún no está configurado."
+    }
+  },
+  "onboarding": {
+    "title": "Configura tu primera tarjeta",
+    "sub": "Cuatro pasos cortos. Todo se puede cambiar después.",
+    "step1": "Tu negocio",
+    "step2": "Apariencia",
+    "step3": "Regla de premio",
+    "step4": "Idioma y compartir",
+    "businessName": "Nombre del negocio",
+    "logo": "Logo (opcional)",
+    "logoHint": "PNG o JPG, hasta 2 MB",
+    "brandColor": "Color de marca",
+    "rewardRule": "¿Cómo acumulan los clientes?",
+    "defaultLanguage": "Idioma predeterminado",
+    "livePreview": "Vista previa en vivo",
+    "finish": "Terminar configuración",
+    "next": "Continuar",
+    "skip": "Omitir por ahora",
+    "types": {
+      "STAMP": "Tarjeta de sellos",
+      "POINTS": "Tarjeta de puntos",
+      "MEMBERSHIP": "Tarjeta de socio"
+    },
+    "stampsRequired": "Sellos para un premio",
+    "pointsPerVisit": "Puntos por visita",
+    "rewardDescription": "Descripción del premio",
+    "terms": "Condiciones en la tarjeta",
+    "preview": {
+      "rewardProgress": "sellos para tu premio",
+      "points": "puntos",
+      "member": "Socio",
+      "reward": "Premio"
+    }
+  },
+  "designer": {
+    "title": "Diseñador de tarjetas",
+    "sub": "Diseño, reglas, textos y enlaces.",
+    "tabDesign": "Diseño",
+    "tabRules": "Reglas",
+    "tabTexts": "Textos",
+    "tabShare": "Compartir",
+    "cardName": "Nombre de la tarjeta",
+    "type": "Tipo de tarjeta",
+    "colors": "Colores",
+    "logo": "Logo",
+    "brandColor": "Color de marca",
+    "backgroundColor": "Fondo",
+    "foregroundColor": "Texto",
+    "labelColor": "Etiquetas",
+    "stampsRequired": "Sellos necesarios",
+    "pointsPerVisit": "Puntos por visita",
+    "localizedTexts": "Textos por idioma",
+    "fallbackNote": "Los idiomas faltantes usan el idioma predeterminado de la tarjeta.",
+    "rewardDescription": "Descripción del premio",
+    "terms": "Condiciones",
+    "headerTitle": "Título de la tarjeta",
+    "shareTitle": "Comparte tu tarjeta",
+    "shareLink": "Enlace de registro",
+    "qrPoster": "Póster QR imprimible",
+    "downloadPoster": "Descargar póster (PDF)",
+    "copyLink": "Copiar enlace",
+    "save": "Guardar cambios",
+    "saved": "Guardado",
+    "cardLimitReached": "Alcanzaste el límite de tarjetas de tu plan.",
+    "preview": "Vista previa"
+  },
+  "join": {
+    "title": "Únete a {business}",
+    "sub": "Agrega tu tarjeta de lealtad a tu teléfono. Sin instalar ninguna app.",
+    "formTitle": "Tus datos",
+    "consent": "Acepto recibir mensajes de marketing de este negocio",
+    "consentHint": "Opcional, desmarcado por defecto. Puedes darte de baja cuando quieras.",
+    "submit": "Continuar",
+    "walletTitle": "Agrega tu tarjeta",
+    "apple": "Agregar a Apple Wallet",
+    "google": "Agregar a Google Wallet",
+    "web": "Usar la tarjeta web",
+    "webFallback": "Funciona en cualquier dispositivo, sin app.",
+    "successTitle": "¡Listo!",
+    "successBody": "Tu tarjeta está lista. Muestra su código QR al equipo cuando visites el negocio.",
+    "alreadyMember": "Este correo ya tiene una tarjeta de este negocio.",
+    "poweredBy": "Impulsado por Punchy",
+    "privacy": "Privacidad",
+    "terms": "Condiciones",
+    "errors": {
+      "closed": "Esta tarjeta no acepta nuevos socios.",
+      "invalid": "Revisa el formulario e intenta de nuevo.",
+      "rateLimited": "Demasiados intentos. Vuelve en unos minutos.",
+      "walletUnavailable": "Los pases de wallet se están configurando. La tarjeta web está disponible."
+    },
+    "consentNote": "El consentimiento se registra con hora y origen."
+  },
+  "card": {
+    "title": "Tu tarjeta de lealtad",
+    "member": "Socio",
+    "stamps": "Sellos",
+    "points": "Puntos",
+    "rewardReady": "¡Premio disponible!",
+    "rewardReadyBody": "Muestra esta tarjeta al equipo para canjearlo.",
+    "memberId": "ID de socio",
+    "tier": "Nivel",
+    "expires": "Vence",
+    "lastUpdate": "Última actualización",
+    "historyTitle": "Actividad reciente",
+    "noHistory": "Aún no hay actividad.",
+    "tx": {
+      "STAMP": "Sello agregado",
+      "POINTS": "Puntos agregados",
+      "REDEEM": "Premio canjeado",
+      "VOID": "Acción deshecha"
+    },
+    "showQr": "Mostrar código QR",
+    "hideQr": "Ocultar código QR"
+  },
+  "scanner": {
+    "title": "Escáner del equipo",
+    "loginTitle": "Acceso del equipo",
+    "pin": "PIN del equipo",
+    "loginSubmit": "Entrar",
+    "loginError": "Ese PIN no funciona.",
+    "cameraTitle": "Escanea una tarjeta",
+    "cameraEnable": "Activar cámara",
+    "cameraManual": "Ingresar código manualmente",
+    "manualPlaceholder": "Serie o código de tarjeta",
+    "scanError": "No se pudo leer ese código. Prueba la entrada manual.",
+    "actions": {
+      "STAMP": "Agregar sello",
+      "POINTS": "Agregar puntos",
+      "REDEEM": "Canjear premio",
+      "VOID": "Deshacer última acción"
+    },
+    "state": {
+      "stamps": "Sellos",
+      "points": "Puntos",
+      "rewardReady": "Premio disponible",
+      "lastScan": "Último escaneo"
+    },
+    "messages": {
+      "success": "Guardado. La tarjeta se está actualizando.",
+      "cooldown": "Espera un momento antes de escanear esta tarjeta otra vez.",
+      "readOnly": "Este negocio está en modo solo lectura. Los premios están pausados.",
+      "notFound": "No se encontró una tarjeta con ese código.",
+      "error": "No se pudo guardar esa acción.",
+      "voided": "Última acción deshecha.",
+      "nothingToVoid": "Nada que deshacer."
+    },
+    "logout": "Cerrar sesión",
+    "installHint": "Agrega esta página a tu pantalla de inicio para acceder rápido."
+  },
+  "dashboard": {
+    "title": "Panel",
+    "welcome": "Hola, {name}",
+    "trialBanner": "{days, plural, one {# día restante de tu prueba} other {# días restantes de tu prueba}}",
+    "trialBannerSubscribe": "Suscribirse",
+    "pastDueBanner": "Pago vencido. Quedan {days} días para actualizar tu tarjeta.",
+    "readOnlyBanner": "Tu suscripción terminó. Las tarjetas siguen visibles pero los premios están pausados.",
+    "reactivate": "Reactivar",
+    "nav": {
+      "overview": "Resumen",
+      "customers": "Clientes",
+      "transactions": "Transacciones",
+      "analytics": "Analítica",
+      "designer": "Diseñador",
+      "settings": "Ajustes",
+      "scanner": "Escáner del equipo"
+    },
+    "overview": {
+      "newMembers": "Nuevos socios",
+      "visits": "Visitas",
+      "redemptions": "Canjes",
+      "repeatRate": "Tasa de repetición",
+      "last30": "Últimos 30 días"
+    },
+    "customers": {
+      "title": "Clientes",
+      "empty": "Aún no hay clientes. Comparte tu enlace de registro.",
+      "search": "Buscar por nombre o correo",
+      "colName": "Nombre",
+      "colEmail": "Correo",
+      "colLanguage": "Idioma",
+      "colStamps": "Sellos",
+      "colPoints": "Puntos",
+      "colJoined": "Registro",
+      "colConsent": "Consentimiento"
+    },
+    "transactions": {
+      "title": "Transacciones",
+      "empty": "Aún no hay transacciones.",
+      "colDate": "Fecha",
+      "colCustomer": "Cliente",
+      "colType": "Acción",
+      "colAmount": "Cantidad",
+      "colBalance": "Saldo",
+      "colStaff": "Equipo"
+    },
+    "analytics": {
+      "title": "Analítica",
+      "chartNote": "Los conteos son de los últimos 30 días.",
+      "repeatRateNote": "Clientes con más de una visita"
+    },
+    "settings": {
+      "title": "Ajustes",
+      "billing": "Facturación",
+      "plan": "Plan actual",
+      "status": "Estado",
+      "trialEnds": "Fin de la prueba",
+      "portal": "Gestionar suscripción",
+      "subscribe": "Elegir plan",
+      "language": "Idioma del panel",
+      "save": "Guardar",
+      "saved": "Guardado",
+      "promoNote": "¿Tienes un código promo de bienvenida? Ingrésalo al pagar."
+    }
+  },
+  "billing": {
+    "statuses": {
+      "TRIALING": "Prueba",
+      "ACTIVE": "Activo",
+      "PAST_DUE": "Vencido",
+      "CANCELED": "Cancelado",
+      "EXPIRED": "Expirado"
+    },
+    "monthly": "Mensual",
+    "annual": "Anual (2 meses gratis)",
+    "taxNote": "Impuestos calculados por Stripe Tax.",
+    "subscribeTitle": "Elige tu plan",
+    "subscribeSub": "Cancela cuando quieras en el portal de cliente.",
+    "portalTitle": "Portal de cliente",
+    "portalBody": "Cambia de plan, actualiza tu tarjeta, descarga facturas o cancela.",
+    "reactivateTitle": "Reactiva tu cuenta",
+    "reactivateBody": "Elige un plan para volver a premiar a tus clientes.",
+    "promo": "Código promo de bienvenida"
+  },
+  "emails": {
+    "welcomeSubject": "Bienvenido a Punchy — comenzó tu prueba de 7 días",
+    "welcomeBody": "Hola {name}, tu prueba Punchy está activa hasta el {date}. Tienes acceso Pro completo, sin tarjeta de crédito.",
+    "trialWillEndSubject": "Tu prueba Punchy termina en 3 días",
+    "trialWillEndBody": "Hola {name}, tu prueba termina el {date}. Elige un plan para seguir premiando a tus clientes.",
+    "paymentFailedSubject": "Acción necesaria: tu pago de Punchy falló",
+    "paymentFailedBody": "Hola {name}, no pudimos cobrar tu pago. Actualiza tu tarjeta en {days} días para evitar el modo solo lectura.",
+    "receiptSubject": "Tu recibo de Punchy",
+    "receiptBody": "Hola {name}, gracias por tu pago de {amount}. Tu factura está en el portal de cliente.",
+    "unsubscribe": "Darte de baja de mensajes de marketing",
+    "footer": "Punchy por chicle.ca",
+    "viewCard": "Ver tu tarjeta",
+    "choosePlan": "Elegir plan",
+    "manageBilling": "Gestionar facturación"
+  },
+  "legal": {
+    "privacyTitle": "Política de privacidad",
+    "termsTitle": "Términos del servicio",
+    "privacyIntro": "Esta política explica qué recopila Punchy (por chicle.ca), para qué, dónde se guarda y qué opciones tienes.",
+    "p1": "Recopilamos los datos que entregas a un negocio al unirte a una tarjeta: nombre y correo, y opcionalmente teléfono y cumpleaños si el negocio decidió pedirlos.",
+    "p2": "El consentimiento de marketing es explícito, desmarcado por defecto y se registra con hora y origen. Todo mensaje de marketing incluye un enlace para darse de baja.",
+    "p3": "Los pases de wallet guardan un número de serie y un token de autenticación firmado para actualizarse tras un escaneo. Las acciones del equipo quedan en un registro de auditoría.",
+    "p4": "Los datos de clientes se guardan en una base PostgreSQL. La región de alojamiento se documenta en la configuración del despliegue; se prefiere una región canadiense cuando está disponible. Los datos de pago los procesa Stripe y Punchy nunca los almacena.",
+    "p5": "Puedes pedir una exportación o eliminación de tus datos personales con los enlaces de abajo. La eliminación quita tus datos personales y conserva totales anónimos de transacciones para el negocio.",
+    "p6": "Las dudas sobre privacidad pueden enviarse al contacto indicado al pie de página.",
+    "terms1": "Punchy es un servicio alojado de chicle.ca. La prueba gratis de 7 días comienza al registrarte, sin tarjeta de crédito.",
+    "terms2": "Los precios están en dólares canadienses. GST/HST/PST los calcula Stripe Tax al pagar. Las suscripciones se renuevan mensual o anualmente hasta cancelarse.",
+    "terms3": "Si una suscripción vence, las tarjetas existentes siguen visibles pero los premios se pausan. No se eliminan datos de clientes al vencer.",
+    "terms4": "Los negocios son responsables de sus obligaciones de consentimiento de marketing y del contenido de sus tarjetas.",
+    "dataLocation": "Ubicación de los datos",
+    "rights": "Tus derechos",
+    "export": "Exportar mis datos",
+    "delete": "Eliminar mis datos",
+    "contact": "Contacto de privacidad",
+    "updated": "Última actualización"
+  },
+  "poster": {
+    "title": "Únete a nuestra tarjeta de lealtad",
+    "scanMe": "Escanea para unirte",
+    "instructions": "Escanea este código QR con la cámara de tu teléfono, o visita el enlace de abajo.",
+    "poweredBy": "Impulsado por Punchy",
+    "noApp": "Sin instalar ninguna app"
+  },
+  "errors": {
+    "generic": "Algo salió mal. Intenta de nuevo.",
+    "notFound": "No encontramos esa página.",
+    "rateLimited": "Demasiadas solicitudes. Espera un momento.",
+    "unauthorized": "Inicia sesión primero.",
+    "csrf": "Tu sesión expiró. Recarga la página e intenta de nuevo.",
+    "validation": "Revisa los datos ingresados.",
+    "server": "Ocurrió un error del servidor."
+  },
+  "footer": {
+    "tagline": "Tarjetas de lealtad digitales, sin app.",
+    "product": "Producto",
+    "legal": "Legal",
+    "madeBy": "Hecho por chicle.ca",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "contact": "Contacto"
+  },
+  "languageSwitcher": {
+    "label": "Idioma",
+    "title": "Elige tu idioma"
+  },
+  "compliance": {
+    "consentLabel": "Consentimiento de marketing",
+    "unsubscribeNote": "Puedes darte de baja cuando quieras.",
+    "taxesNote": "Impuestos no incluidos"
+  }
+}

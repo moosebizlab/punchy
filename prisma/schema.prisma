@@ -1,0 +1,368 @@
+// Punchy by chicle.ca — multi-tenant schema.
+// RULE: every tenant-owned row carries businessId, and every query is scoped by it.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Locale {
+  en
+  fr
+  es
+}
+
+enum CardType {
+  STAMP
+  POINTS
+  MEMBERSHIP
+}
+
+enum WalletType {
+  APPLE
+  GOOGLE
+  WEB
+}
+
+enum TransactionType {
+  STAMP
+  POINTS
+  REDEEM
+  VOID
+}
+
+enum PlanSlug {
+  STARTER
+  GROWTH
+  PRO
+  ELITE
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  EXPIRED
+}
+
+enum StaffRole {
+  OWNER
+  MANAGER
+  STAFF
+}
+
+enum ConsentSource {
+  JOIN_LINK
+  QR_POSTER
+  NFC_TAG
+  IMPORT
+  API
+}
+
+model Business {
+  id               String        @id @default(cuid())
+  name             String
+  slug             String        @unique
+  defaultLocale    Locale        @default(en)
+  brandColor       String        @default("#FF3D7F")
+  logoUrl          String?
+  stripeCustomerId String?       @unique
+  trialEndsAt      DateTime?
+  readOnly         Boolean       @default(false)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  users            User[]
+  staff            StaffMember[]
+  locations        Location[]
+  cards            Card[]
+  cardTexts        CardText[]
+  customers        Customer[]
+  passes           Pass[]
+  deviceRegs       DeviceRegistration[]
+  transactions     Transaction[]
+  rewards          Reward[]
+  messages         Message[]
+  subscription     Subscription?
+  auditLogs        AuditLog[]
+  processedEvents  ProcessedStripeEvent[]
+  rateLimitBuckets RateLimitBucket[]
+  passServiceLogs  PassServiceLog[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  businessId   String
+  business     Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  email        String
+  name         String
+  passwordHash String?
+  googleId     String?  @unique
+  locale       Locale   @default(en)
+  role         StaffRole @default(OWNER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([businessId, email])
+  @@index([businessId])
+}
+
+model StaffMember {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name       String
+  pinHash    String
+  role       StaffRole @default(STAFF)
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  transactions Transaction[]
+
+  @@index([businessId])
+}
+
+model Location {
+  id              String   @id @default(cuid())
+  businessId      String
+  business        Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name            String
+  address         String?
+  latitude        Float?
+  longitude       Float?
+  geofenceRadiusM Int      @default(200)
+  createdAt       DateTime @default(now())
+
+  transactions Transaction[]
+
+  @@index([businessId])
+}
+
+model Card {
+  id            String   @id @default(cuid())
+  businessId    String
+  business      Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name          String
+  slug          String   @unique
+  type          CardType @default(STAMP)
+  // design: { brandColor, backgroundColor, foregroundColor, labelColor, logoUrl }
+  design        Json
+  // rules: { stampsRequired, pointsPerVisit, pointsPerDollar, rewardTiers: [{points,name}], tier, expiryDate }
+  rules         Json
+  defaultLocale Locale   @default(en)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  texts        CardText[]
+  passes       Pass[]
+  transactions Transaction[]
+  rewards      Reward[]
+
+  @@index([businessId])
+}
+
+model CardText {
+  id                String   @id @default(cuid())
+  businessId        String
+  business          Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  cardId            String
+  card              Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  locale            Locale
+  headerTitle       String
+  rewardDescription String
+  terms             String
+  createdAt         DateTime @default(now())
+
+  @@unique([cardId, locale])
+  @@index([businessId])
+}
+
+model Customer {
+  id                String        @id @default(cuid())
+  businessId        String
+  business          Business      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name              String
+  email             String
+  phone             String?
+  birthday          DateTime?
+  preferredLocale   Locale        @default(en)
+  marketingConsent  Boolean       @default(false)
+  consentTimestamp  DateTime?
+  consentSource     ConsentSource?
+  consentText       String?
+  unsubscribeToken  String        @unique @default(cuid())
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  passes       Pass[]
+  transactions Transaction[]
+
+  @@unique([businessId, email])
+  @@index([businessId])
+}
+
+model Pass {
+  id                String   @id @default(cuid())
+  businessId        String
+  business          Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  customerId        String
+  customer          Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  cardId            String
+  card              Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  walletType        WalletType
+  serialNumber      String   @unique
+  // HMAC-signed pass auth token is never stored in plaintext; store its hash.
+  authTokenHash     String
+  googleObjectId    String?
+  applePassType     String?
+  lastUpdatedAt     DateTime @default(now())
+  createdAt         DateTime @default(now())
+
+  deviceRegs   DeviceRegistration[]
+  transactions Transaction[]
+
+  @@unique([customerId, cardId, walletType])
+  @@index([businessId])
+}
+
+model DeviceRegistration {
+  id                       String   @id @default(cuid())
+  businessId               String
+  business                 Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  passId                   String
+  pass                     Pass     @relation(fields: [passId], references: [id], onDelete: Cascade)
+  deviceLibraryIdentifier  String
+  pushToken                String
+  createdAt                DateTime @default(now())
+
+  @@unique([passId, deviceLibraryIdentifier])
+  @@index([businessId])
+}
+
+model Transaction {
+  id             String          @id @default(cuid())
+  businessId     String
+  business       Business        @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  customerId     String
+  customer       Customer        @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  cardId         String
+  card           Card            @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  passId         String?
+  pass           Pass?           @relation(fields: [passId], references: [id], onDelete: SetNull)
+  staffId        String?
+  staff          StaffMember?    @relation(fields: [staffId], references: [id], onDelete: SetNull)
+  locationId     String?
+  location       Location?       @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  type           TransactionType
+  amount         Int             @default(1)
+  balanceAfter   Int             @default(0)
+  idempotencyKey String          @unique
+  voidedBy       String?
+  metadata       Json?
+  createdAt      DateTime        @default(now())
+
+  @@index([businessId, createdAt])
+  @@index([businessId, customerId, createdAt])
+}
+
+model Reward {
+  id              String   @id @default(cuid())
+  businessId      String
+  business        Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  cardId          String?
+  card            Card?    @relation(fields: [cardId], references: [id], onDelete: SetNull)
+  name            String
+  localizedNames  Json?
+  requiredPoints  Int?
+  requiredStamps  Int?
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+
+  @@index([businessId])
+}
+
+model Message {
+  id              String    @id @default(cuid())
+  businessId      String
+  business        Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  subject         String
+  localizedBodies Json
+  status          String    @default("DRAFT")
+  sentAt          DateTime?
+  createdAt       DateTime  @default(now())
+
+  @@index([businessId])
+}
+
+model Subscription {
+  id                   String             @id @default(cuid())
+  businessId           String             @unique
+  business             Business           @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  stripeSubscriptionId String?            @unique
+  stripeCustomerId     String?
+  plan                 PlanSlug           @default(PRO)
+  status               SubscriptionStatus @default(TRIALING)
+  trialEndsAt          DateTime?
+  currentPeriodEnd     DateTime?
+  cancelAtPeriodEnd    Boolean            @default(false)
+  pastDueSince         DateTime?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  actorType  String
+  actorId    String?
+  action     String
+  targetType String
+  targetId   String?
+  metadata   Json?
+  ip         String?
+  createdAt  DateTime @default(now())
+
+  @@index([businessId, createdAt])
+}
+
+model ProcessedStripeEvent {
+  id          String   @id
+  businessId  String?
+  business    Business? @relation(fields: [businessId], references: [id], onDelete: SetNull)
+  type        String
+  processedAt DateTime @default(now())
+}
+
+model IdempotencyKey {
+  key        String   @id
+  businessId String
+  result     Json?
+  createdAt  DateTime @default(now())
+
+  @@index([businessId])
+}
+
+model RateLimitBucket {
+  key         String   @id
+  businessId  String?
+  business    Business? @relation(fields: [businessId], references: [id], onDelete: SetNull)
+  count       Int      @default(0)
+  windowStart DateTime @default(now())
+  expiresAt   DateTime
+}
+
+model PassServiceLog {
+  id         String   @id @default(cuid())
+  businessId String?
+  business   Business? @relation(fields: [businessId], references: [id], onDelete: SetNull)
+  message    String
+  createdAt  DateTime @default(now())
+}

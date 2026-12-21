@@ -8,5 +8,5 @@ export default defineConfig({
     include: ["tests/**/*.test.ts"],
     exclude: ["tests/integration/**"],
   },
-  resolve: { alias: { "@": path.resolve(__dirname, "src") } },
+  resolve: { alias: { "@": path.resolve(__dirname, "src"), "server-only": path.resolve(__dirname, "tests/stubs/server-only.ts") } },
 });

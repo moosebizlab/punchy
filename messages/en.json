@@ -1,0 +1,479 @@
+{
+  "common": {
+    "appName": "Punchy",
+    "byLine": "by chicle.ca",
+    "poweredBy": "Powered by Punchy",
+    "save": "Save",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit",
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "success": "Done",
+    "yes": "Yes",
+    "no": "No",
+    "optional": "optional",
+    "required": "required",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "phone": "Phone",
+    "birthday": "Birthday",
+    "language": "Language",
+    "close": "Close",
+    "retry": "Try again",
+    "viewAll": "View all",
+    "goHome": "Back to home",
+    "copied": "Copied",
+    "copy": "Copy",
+    "download": "Download"
+  },
+  "nav": {
+    "features": "Features",
+    "howItWorks": "How it works",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "signIn": "Sign in",
+    "startTrial": "Start free trial",
+    "dashboard": "Dashboard",
+    "signOut": "Sign out",
+    "language": "Language",
+    "skipToContent": "Skip to content"
+  },
+  "landing": {
+    "hero": {
+      "headline": "Digital loyalty cards for local businesses. No app. No hassle.",
+      "sub": "Your customers save a card to Apple Wallet or Google Wallet. Your staff reward them with one QR scan.",
+      "cta": "Start your free 7-day trial, no credit card required",
+      "secondary": "See how it works"
+    },
+    "howItWorks": {
+      "title": "Three steps, no app download",
+      "step1Title": "Design your card",
+      "step1Body": "Pick your colours, logo and reward rule. Get a link and a printable QR poster.",
+      "step2Title": "Customers tap and save",
+      "step2Body": "They enter their name and email, then add the card to their phone's wallet.",
+      "step3Title": "Scan to reward",
+      "step3Body": "Staff scan the wallet card. Stamps and rewards update on the pass right away."
+    },
+    "features": {
+      "title": "Everything a local business needs",
+      "walletTitle": "Apple and Google Wallet",
+      "walletBody": "Real wallet passes that update live after every visit.",
+      "qrTitle": "QR poster and link",
+      "qrBody": "A printable poster and a shareable link in your language.",
+      "scannerTitle": "Staff scanner PWA",
+      "scannerBody": "Camera scanning, PIN login, stamp, redeem and undo, with anti-abuse cooldowns.",
+      "analyticsTitle": "Useful numbers",
+      "analyticsBody": "New members, visits, redemptions and repeat rate at a glance.",
+      "languagesTitle": "English, French, Spanish",
+      "languagesBody": "Customer pages, emails and passes in the customer's own language.",
+      "billingTitle": "Try before you pay",
+      "billingBody": "Seven days of full access, no card required at signup."
+    },
+    "pricing": {
+      "title": "Simple pricing in Canadian dollars",
+      "sub": "All plans include a 7-day free trial with no credit card.",
+      "monthly": "Monthly",
+      "annual": "Annual",
+      "annualNote": "2 months free",
+      "perMonth": "/month",
+      "taxNote": "Prices in CAD. Applicable GST/HST/PST added at checkout.",
+      "trialNote": "No credit card required to start.",
+      "choosePlan": "Choose plan",
+      "plans": {
+        "starter": {
+          "name": "Starter",
+          "for": "One card, up to 100 customers",
+          "f1": "1 loyalty card",
+          "f2": "100 customers",
+          "f3": "Custom design",
+          "f4": "Unlimited rewarding",
+          "f5": "Analytics",
+          "f6": "Staff passwords"
+        },
+        "growth": {
+          "name": "Growth",
+          "for": "More room and proximity messages",
+          "f1": "2 loyalty cards",
+          "f2": "Unlimited customers",
+          "f3": "Everything in Starter",
+          "f4": "Store proximity messages",
+          "f5": "Analytics",
+          "f6": "Staff passwords"
+        },
+        "pro": {
+          "name": "Pro",
+          "for": "Full customer toolkit",
+          "f1": "3 loyalty cards",
+          "f2": "Customer collection fields",
+          "f3": "Customer management",
+          "f4": "Unlimited push messages",
+          "f5": "Data export, hide \"Powered by\"",
+          "f6": "Remote rewards"
+        },
+        "elite": {
+          "name": "Elite",
+          "for": "Automation and integrations",
+          "f1": "10 loyalty cards",
+          "f2": "Automated messages",
+          "f3": "SMS option",
+          "f4": "API access",
+          "f5": "Everything in Pro",
+          "f6": "Priority support"
+        }
+      }
+    },
+    "faq": {
+      "title": "Questions, answered",
+      "q1": "Do customers need to install an app?",
+      "a1": "No. The card lives in Apple Wallet or Google Wallet, and there is a web card fallback for other devices.",
+      "q2": "What happens when the trial ends?",
+      "a2": "You pick a plan and add a card in Stripe Checkout. If you do not subscribe, existing wallet cards stay visible but rewarding is paused. Your data is never deleted.",
+      "q3": "Which languages are supported?",
+      "a3": "English, Canadian French and Latin American Spanish, across customer pages, emails, wallet messages and legal pages.",
+      "q4": "How do wallet cards update?",
+      "a4": "Each scan updates the pass: Apple through the PassKit web service and APNs push, Google through the Wallet Objects API.",
+      "q5": "Is marketing consent CASL-compliant?",
+      "a5": "Yes. Consent is unchecked by default, timestamped with its source, and every marketing message has an unsubscribe link.",
+      "q6": "Where is customer data stored?",
+      "a6": "In a Canadian-region PostgreSQL database where available; the exact region is stated in the privacy policy."
+    },
+    "cta": {
+      "title": "Get your first card out today",
+      "body": "Seven days of full access. No card, no install, no hassle.",
+      "button": "Start free trial"
+    }
+  },
+  "auth": {
+    "signup": {
+      "title": "Create your account",
+      "sub": "Your 7-day trial starts right now. No credit card required.",
+      "name": "Your name",
+      "businessName": "Business name",
+      "email": "Work email",
+      "password": "Password",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "google": "Continue with Google",
+      "trialNote": "Full Pro access for 7 days."
+    },
+    "login": {
+      "title": "Welcome back",
+      "sub": "Sign in to your Punchy dashboard.",
+      "submit": "Sign in",
+      "noAccount": "New to Punchy?",
+      "forgot": "Forgot your password?"
+    },
+    "errors": {
+      "invalidCredentials": "Email or password is incorrect.",
+      "emailTaken": "An account with that email already exists.",
+      "weakPassword": "Use at least 8 characters.",
+      "googleUnavailable": "Google sign-in is not configured yet."
+    }
+  },
+  "onboarding": {
+    "title": "Set up your first card",
+    "sub": "Four short steps. You can change everything later.",
+    "step1": "Your business",
+    "step2": "Look and feel",
+    "step3": "Reward rule",
+    "step4": "Language and share",
+    "businessName": "Business name",
+    "logo": "Logo (optional)",
+    "logoHint": "PNG or JPG, up to 2 MB",
+    "brandColor": "Brand colour",
+    "rewardRule": "How do customers earn?",
+    "defaultLanguage": "Default language",
+    "livePreview": "Live card preview",
+    "finish": "Finish setup",
+    "next": "Continue",
+    "skip": "Skip for now",
+    "types": {
+      "STAMP": "Stamp card",
+      "POINTS": "Points card",
+      "MEMBERSHIP": "Membership card"
+    },
+    "stampsRequired": "Stamps needed for a reward",
+    "pointsPerVisit": "Points per visit",
+    "rewardDescription": "Reward description",
+    "terms": "Terms shown on the card",
+    "preview": {
+      "rewardProgress": "stamps until your reward",
+      "points": "points",
+      "member": "Member",
+      "reward": "Reward"
+    }
+  },
+  "designer": {
+    "title": "Card designer",
+    "sub": "Design, rules, text and sharing.",
+    "tabDesign": "Design",
+    "tabRules": "Rules",
+    "tabTexts": "Texts",
+    "tabShare": "Share",
+    "cardName": "Card name",
+    "type": "Card type",
+    "colors": "Colours",
+    "logo": "Logo",
+    "brandColor": "Brand colour",
+    "backgroundColor": "Background",
+    "foregroundColor": "Text",
+    "labelColor": "Labels",
+    "stampsRequired": "Stamps needed",
+    "pointsPerVisit": "Points per visit",
+    "localizedTexts": "Text by language",
+    "fallbackNote": "Missing languages fall back to the card's default language.",
+    "rewardDescription": "Reward description",
+    "terms": "Terms",
+    "headerTitle": "Card title",
+    "shareTitle": "Share your card",
+    "shareLink": "Join link",
+    "qrPoster": "Printable QR poster",
+    "downloadPoster": "Download poster (PDF)",
+    "copyLink": "Copy link",
+    "save": "Save changes",
+    "saved": "Saved",
+    "cardLimitReached": "Your plan's card limit has been reached.",
+    "preview": "Preview"
+  },
+  "join": {
+    "title": "Join {business}",
+    "sub": "Add your loyalty card to your phone. No app to install.",
+    "formTitle": "Your details",
+    "consent": "I agree to receive marketing messages from this business",
+    "consentHint": "Optional, unchecked by default. You can unsubscribe at any time.",
+    "submit": "Continue",
+    "walletTitle": "Add your card",
+    "apple": "Add to Apple Wallet",
+    "google": "Add to Google Wallet",
+    "web": "Use the web card",
+    "webFallback": "Works on any device, no app needed.",
+    "successTitle": "You're in!",
+    "successBody": "Your card is ready. Show its QR code to staff when you visit.",
+    "alreadyMember": "This email already has a card for this business.",
+    "poweredBy": "Powered by Punchy",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "errors": {
+      "closed": "This card is not accepting new members.",
+      "invalid": "Please check the form and try again.",
+      "rateLimited": "Too many attempts. Please try again in a few minutes.",
+      "walletUnavailable": "Wallet passes are being configured. The web card is available."
+    },
+    "consentNote": "Consent is recorded with the time and source."
+  },
+  "card": {
+    "title": "Your loyalty card",
+    "member": "Member",
+    "stamps": "Stamps",
+    "points": "Points",
+    "rewardReady": "Reward ready!",
+    "rewardReadyBody": "Show this card to staff to redeem.",
+    "memberId": "Member ID",
+    "tier": "Tier",
+    "expires": "Expires",
+    "lastUpdate": "Last updated",
+    "historyTitle": "Recent activity",
+    "noHistory": "No activity yet.",
+    "tx": {
+      "STAMP": "Stamp added",
+      "POINTS": "Points added",
+      "REDEEM": "Reward redeemed",
+      "VOID": "Action undone"
+    },
+    "showQr": "Show QR code",
+    "hideQr": "Hide QR code"
+  },
+  "scanner": {
+    "title": "Staff scanner",
+    "loginTitle": "Staff sign in",
+    "pin": "Staff PIN",
+    "loginSubmit": "Sign in",
+    "loginError": "That PIN didn't work.",
+    "cameraTitle": "Scan a customer card",
+    "cameraEnable": "Enable camera",
+    "cameraManual": "Enter code manually",
+    "manualPlaceholder": "Card serial or code",
+    "scanError": "Could not read that code. Try the manual entry.",
+    "actions": {
+      "STAMP": "Add stamp",
+      "POINTS": "Add points",
+      "REDEEM": "Redeem reward",
+      "VOID": "Undo last action"
+    },
+    "state": {
+      "stamps": "Stamps",
+      "points": "Points",
+      "rewardReady": "Reward ready",
+      "lastScan": "Last scan"
+    },
+    "messages": {
+      "success": "Saved. The wallet card is updating.",
+      "cooldown": "Please wait before scanning this card again.",
+      "readOnly": "This business is in read-only mode. Rewarding is paused.",
+      "notFound": "No card found for that code.",
+      "error": "Could not save that action.",
+      "voided": "Last action undone.",
+      "nothingToVoid": "Nothing to undo."
+    },
+    "logout": "Sign out",
+    "installHint": "Add this page to your home screen for quick access."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Hello, {name}",
+    "trialBanner": "{days, plural, one {# day left in your trial} other {# days left in your trial}}",
+    "trialBannerSubscribe": "Subscribe",
+    "pastDueBanner": "Payment is past due. {days} days left to update your payment method.",
+    "readOnlyBanner": "Your subscription ended. Existing cards are visible but rewarding is paused.",
+    "reactivate": "Reactivate",
+    "nav": {
+      "overview": "Overview",
+      "customers": "Customers",
+      "transactions": "Transactions",
+      "analytics": "Analytics",
+      "designer": "Card designer",
+      "settings": "Settings",
+      "scanner": "Staff scanner"
+    },
+    "overview": {
+      "newMembers": "New members",
+      "visits": "Visits",
+      "redemptions": "Redemptions",
+      "repeatRate": "Repeat rate",
+      "last30": "Last 30 days"
+    },
+    "customers": {
+      "title": "Customers",
+      "empty": "No customers yet. Share your join link to get started.",
+      "search": "Search by name or email",
+      "colName": "Name",
+      "colEmail": "Email",
+      "colLanguage": "Language",
+      "colStamps": "Stamps",
+      "colPoints": "Points",
+      "colJoined": "Joined",
+      "colConsent": "Marketing consent"
+    },
+    "transactions": {
+      "title": "Transactions",
+      "empty": "No transactions yet.",
+      "colDate": "Date",
+      "colCustomer": "Customer",
+      "colType": "Action",
+      "colAmount": "Amount",
+      "colBalance": "Balance",
+      "colStaff": "Staff"
+    },
+    "analytics": {
+      "title": "Analytics",
+      "chartNote": "Counts are for the last 30 days.",
+      "repeatRateNote": "Customers with more than one visit"
+    },
+    "settings": {
+      "title": "Settings",
+      "billing": "Billing",
+      "plan": "Current plan",
+      "status": "Status",
+      "trialEnds": "Trial ends",
+      "portal": "Manage subscription",
+      "subscribe": "Choose a plan",
+      "language": "Dashboard language",
+      "save": "Save",
+      "saved": "Saved",
+      "promoNote": "Have a welcome promo code? Enter it at checkout."
+    }
+  },
+  "billing": {
+    "statuses": {
+      "TRIALING": "Trial",
+      "ACTIVE": "Active",
+      "PAST_DUE": "Past due",
+      "CANCELED": "Canceled",
+      "EXPIRED": "Expired"
+    },
+    "monthly": "Monthly",
+    "annual": "Annual (2 months free)",
+    "taxNote": "Taxes calculated by Stripe Tax.",
+    "subscribeTitle": "Choose your plan",
+    "subscribeSub": "Cancel any time in the customer portal.",
+    "portalTitle": "Customer portal",
+    "portalBody": "Upgrade, downgrade, update your card, download invoices or cancel.",
+    "reactivateTitle": "Reactivate your account",
+    "reactivateBody": "Pick a plan to resume rewarding.",
+    "promo": "Welcome promo code"
+  },
+  "emails": {
+    "welcomeSubject": "Welcome to Punchy — your 7-day trial has started",
+    "welcomeBody": "Hi {name}, your Punchy trial is active until {date}. You have full Pro access. No card was required.",
+    "trialWillEndSubject": "Your Punchy trial ends in 3 days",
+    "trialWillEndBody": "Hi {name}, your trial ends on {date}. Choose a plan to keep rewarding customers.",
+    "paymentFailedSubject": "Action needed: your Punchy payment failed",
+    "paymentFailedBody": "Hi {name}, we could not collect your payment. Update your card within {days} days to avoid read-only mode.",
+    "receiptSubject": "Your Punchy receipt",
+    "receiptBody": "Hi {name}, thanks for your payment of {amount}. Your invoice is available in the customer portal.",
+    "unsubscribe": "Unsubscribe from marketing messages",
+    "footer": "Punchy by chicle.ca",
+    "viewCard": "View your card",
+    "choosePlan": "Choose a plan",
+    "manageBilling": "Manage billing"
+  },
+  "legal": {
+    "privacyTitle": "Privacy policy",
+    "termsTitle": "Terms of service",
+    "privacyIntro": "This policy explains what Punchy (by chicle.ca) collects, why, where it is stored, and the choices you have.",
+    "p1": "We collect the information you give a business when you join a card: your name and email, and optionally phone and birthday if that business chose to ask for them.",
+    "p2": "Marketing consent is explicit, unchecked by default, and recorded with a timestamp and source. Every marketing message includes an unsubscribe link.",
+    "p3": "Wallet passes store a serial number and a signed authentication token so the pass can update after a scan. Staff reward actions are logged in an audit trail.",
+    "p4": "Customer data is stored in a PostgreSQL database. The hosting region is documented in your deployment settings; Canadian-region hosting is used where available. Payment data is handled by Stripe and never stored by Punchy.",
+    "p5": "You can request an export or deletion of your personal data using the links below. Deletion removes your personal data while keeping anonymous transaction totals for the business's records.",
+    "p6": "Questions about privacy can be sent to the privacy contact listed in the footer.",
+    "terms1": "Punchy is a hosted service provided by chicle.ca. A 7-day free trial starts at signup with no credit card required.",
+    "terms2": "Prices are in Canadian dollars. GST/HST/PST is calculated by Stripe Tax at checkout. Subscriptions renew monthly or annually until canceled.",
+    "terms3": "If a subscription expires, existing wallet cards remain visible but rewarding is paused. No customer data is deleted on expiration.",
+    "terms4": "Businesses are responsible for their own marketing consent obligations and for the content they put on their cards.",
+    "dataLocation": "Data location",
+    "rights": "Your rights",
+    "export": "Export my data",
+    "delete": "Delete my data",
+    "contact": "Privacy contact",
+    "updated": "Last updated"
+  },
+  "poster": {
+    "title": "Join our loyalty card",
+    "scanMe": "Scan to join",
+    "instructions": "Scan this QR code with your phone camera, or visit the link below.",
+    "poweredBy": "Powered by Punchy",
+    "noApp": "No app to install"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "notFound": "We could not find that page.",
+    "rateLimited": "Too many requests. Please wait a moment.",
+    "unauthorized": "Please sign in first.",
+    "csrf": "Your session expired. Reload the page and try again.",
+    "validation": "Please check the information you entered.",
+    "server": "A server error occurred."
+  },
+  "footer": {
+    "tagline": "Digital loyalty cards, minus the app.",
+    "product": "Product",
+    "legal": "Legal",
+    "madeBy": "Made by chicle.ca",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact"
+  },
+  "languageSwitcher": {
+    "label": "Language",
+    "title": "Choose your language"
+  },
+  "compliance": {
+    "consentLabel": "Marketing consent",
+    "unsubscribeNote": "You can unsubscribe at any time.",
+    "taxesNote": "Taxes not included"
+  }
+}
