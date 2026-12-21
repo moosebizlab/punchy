@@ -88,6 +88,7 @@ model Business {
   transactions     Transaction[]
   rewards          Reward[]
   messages         Message[]
+  messageDeliveries MessageDelivery[]
   subscription     Subscription?
   auditLogs        AuditLog[]
   processedEvents  ProcessedStripeEvent[]
@@ -140,6 +141,7 @@ model Location {
   createdAt       DateTime @default(now())
 
   transactions Transaction[]
+  messages     Message[]
 
   @@index([businessId])
 }
@@ -201,8 +203,9 @@ model Customer {
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
 
-  passes       Pass[]
-  transactions Transaction[]
+  passes            Pass[]
+  transactions      Transaction[]
+  messageDeliveries MessageDelivery[]
 
   @@unique([businessId, email])
   @@index([businessId])
@@ -295,9 +298,36 @@ model Message {
   subject         String
   localizedBodies Json
   status          String    @default("DRAFT")
+  channel         String    @default("PUSH") // PUSH | EMAIL
+  locationId      String?
+  location        Location? @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  radiusM         Int?
   sentAt          DateTime?
+  sentCount       Int       @default(0)
   createdAt       DateTime  @default(now())
 
+  deliveries MessageDelivery[]
+
+  @@index([businessId])
+  @@index([businessId, status])
+}
+
+/// One row per customer reached by a message. Records the language actually used.
+model MessageDelivery {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  messageId  String
+  message    Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  locale     String
+  channel    String
+  status     String   @default("SENT") // SENT | FAILED
+  error      String?
+  createdAt  DateTime @default(now())
+
+  @@unique([messageId, customerId])
   @@index([businessId])
 }
 
