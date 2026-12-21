@@ -123,16 +123,21 @@ export async function ensureGooglePass(input: PassBuildInput): Promise<void> {
     const existing = await client.request({ url: classUrl, method: "GET" });
     if (existing.status !== 200) throw new Error("class missing");
   } catch {
-    await client.request({
-      url: `${base}/loyaltyClass`, method: "POST",
-      data: {
-        id: classId(), programName: input.businessName, issuerName: input.businessName,
-        reviewStatus: "UNDER_REVIEW", hexBackgroundColor: input.design.brandColor,
-        ...(input.design.logoUrl ? { programLogo: { sourceUri: { uri: input.design.logoUrl }, contentDescription: { defaultValue: { language: input.defaultLocale, value: input.businessName } } } } : {}),
-        linksModuleData: { uris: [{ uri: `${PUBLIC_BASE_URL}`, description: input.businessName }] },
-        textModulesData: [{ id: "reward", header: "Reward", body: input.texts[input.defaultLocale]?.rewardDescription ?? "" }],
-      },
-    });
+    const classBody: Record<string, unknown> = {
+      id: classId(), programName: input.businessName, issuerName: input.businessName,
+      reviewStatus: "UNDER_REVIEW", hexBackgroundColor: input.design.brandColor,
+      ...(input.design.logoUrl ? { programLogo: { sourceUri: { uri: input.design.logoUrl }, contentDescription: { defaultValue: { language: input.defaultLocale, value: input.businessName } } } } : {}),
+      linksModuleData: { uris: [{ uri: PUBLIC_BASE_URL, description: input.businessName }] },
+      textModulesData: [{ id: "reward", header: "Reward", body: input.texts[input.defaultLocale]?.rewardDescription ?? "" }],
+    };
+    try {
+      await client.request({ url: `${base}/loyaltyClass`, method: "POST", data: classBody });
+    } catch (error) {
+      // Google fetches the logo server-side; a broken/unreachable URL must not block the pass.
+      logger.warn("wallet.google.class_insert_retry_without_logo", { error: String(error) });
+      delete classBody.programLogo;
+      await client.request({ url: `${base}/loyaltyClass`, method: "POST", data: classBody });
+    }
     logger.info("wallet.google.class_created", { classId: classId() });
   }
   const objectUrl = `${base}/loyaltyObject/${encodeURIComponent(objectId(input.serialNumber))}`;
