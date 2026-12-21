@@ -3,28 +3,30 @@
 # (separate from the Laravel tree) and is served by the same chicle-nginx.
 set -euo pipefail
 cd /opt/chicle
+test -d ./punchy || { echo "Place the punchy repo at /opt/chicle/punchy first (git clone), then rerun."; exit 1; }
+test -f ./punchy/.env || { echo "Missing /opt/chicle/punchy/.env (copy from .env.example and fill in)"; exit 1; }
+test -f /etc/letsencrypt/live/punchy.chicle.ca/fullchain.pem || {
+  echo "No cert for punchy.chicle.ca. Run: certbot certonly --nginx -d punchy.chicle.ca"; exit 1; }
 
-echo "== 1. source tree =="
-# Copy the repo to /opt/chicle/punchy (rsync excludes build artefacts and secrets
-# except .env, which you place there yourself from .env.example).
-if [ ! -d ./punchy ]; then
-  echo "Place the punchy repo at /opt/chicle/punchy first (git clone or rsync), then rerun."
-  exit 1
-fi
-test -f ./punchy/.env || { echo "Missing /opt/chicle/punchy/.env"; exit 1; }
+echo "== 1. idempotent nginx + compose setup (backups kept) =="
+python3 ./punchy/deploy/linode/setup.py \
+  --nginx-conf ./nginx/chicle.conf \
+  --compose ./docker-compose.yml
 
-echo "== 2. database migrations =="
-docker compose exec -T punchy npx prisma migrate deploy || true
+echo "== 2. nginx config validation =="
+docker compose exec -T nginx nginx -t
 
 echo "== 3. build + start Punchy =="
 docker compose up -d --build punchy
 
-echo "== 4. nginx config =="
-docker compose exec -T nginx nginx -t
+echo "== 4. database migrations =="
+docker compose exec -T punchy npx prisma migrate deploy
+
+echo "== 5. reload nginx with the new config =="
 docker compose up -d nginx
 
-echo "== 5. health =="
+echo "== 6. health =="
 sleep 5
 docker compose ps punchy
 curl -fsS -o /dev/null -w 'punchy container: %{http_code}\n' -H 'Host: punchy.chicle.ca' http://punchy:3001/ || true
-curl -k -fsS -o /dev/null -w 'public host: %{http_code}\n' https://punchy.chicle.ca/
+curl -fsS -o /dev/null -w 'public host: %{http_code}\n' https://punchy.chicle.ca/

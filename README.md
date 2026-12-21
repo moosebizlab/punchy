@@ -182,18 +182,19 @@ Both hostnames hit the same `chicle-nginx` on the Linode; nginx routes by `serve
    certbot certonly --nginx -d punchy.chicle.ca
    ```
    Then use the paths in `deploy/linode/nginx-punchy.conf`.
-2. **nginx**: merge the snippets from `deploy/linode/nginx-punchy.conf` into
-   `/opt/chicle/nginx/chicle.conf` (new `server_name punchy.chicle.ca` block proxying to
-   `http://punchy:3001`, plus the `/punchy` 301 inside the existing app.chicle.ca block).
-   Verify `docker compose exec -T nginx nginx -t`, then `docker compose up -d nginx`.
-   Check `curl -I https://app.chicle.ca/punchy/fr/pricing` →
+2. **nginx**: `deploy.sh` runs `deploy/linode/setup.py`, which idempotently adds the
+   `server_name punchy.chicle.ca` block (proxy to `http://punchy:3001`) and the `/punchy` 301
+   inside the existing app.chicle.ca block, with `.bak-*` backups and a fresh inode.
+   `deploy/linode/nginx-punchy.conf` documents the exact snippets. It validates with
+   `nginx -t`. Check `curl -I https://app.chicle.ca/punchy/fr/pricing` →
    `301 https://punchy.chicle.ca/fr/pricing`.
 3. **env**: put `.env` (from `.env.example`) at `/opt/chicle/punchy/.env` with
    `PUBLIC_BASE_URL=https://punchy.chicle.ca`, `PUNCHY_HOST`, `APP_CHICLE_HOST`, DB URL,
    `SESSION_SECRET`, `PASS_TOKEN_SECRET`, `CRON_SECRET` and the Stripe keys. Never commit it.
-4. **compose**: add the `punchy` service from `deploy/linode/docker-compose.snippet.yml` to
-   `/opt/chicle/docker-compose.yml` (same compose project as `chicle-nginx`, so nginx can
-   resolve `punchy` on the shared network; no host port is published).
+4. **compose**: `setup.py` adds the `punchy` service (also in
+   `deploy/linode/docker-compose.snippet.yml`) to `/opt/chicle/docker-compose.yml` — same
+   compose project as `chicle-nginx`, so nginx resolves `punchy` on the shared network;
+   no host port is published.
 5. **cron**: install `deploy/linode/cron.txt` via `crontab -e`; `cron.sh` reads `CRON_SECRET`
    from the same `.env` and calls `/api/cron/subscriptions`. The handler rejects any request
    without `Authorization: Bearer $CRON_SECRET`.
@@ -354,8 +355,9 @@ cd /opt/chicle
 # place the repo at ./punchy and the env at ./punchy/.env, then:
 bash /opt/chicle/punchy/deploy/linode/deploy.sh
 ```
-`deploy.sh` runs `prisma migrate deploy`, builds/restarts the `punchy` container, validates and
-reloads nginx, then curls the health checks. The container is built from
+`deploy.sh` runs `setup.py` (idempotent nginx + compose edits with backups), validates the
+nginx config, builds/restarts the `punchy` container, runs `prisma migrate deploy`, reloads
+nginx, then curls the health checks. The container is built from
 `deploy/linode/Dockerfile` with `npm run start -- -p 3001`. Roll back by
 `docker compose up -d --force-recreate punchy` on the previous image tag.
 
