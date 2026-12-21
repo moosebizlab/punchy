@@ -337,6 +337,34 @@ SMS, API keys, NFC) is still on the roadmap and labeled "coming soon".
 
 ---
 
+## 8c. Phase 3 features (and Racha-inspired additions)
+
+Racha (racha.me) is a competing Spanish-language digital stamp-card product, not an
+integration target — it exposes no public API. Four of its ideas were worth borrowing:
+
+| Borrowed idea | Implementation |
+|---|---|
+| Card starts with a free stamp | `Card.rules.welcomeStamps`; `issuePass()` writes an auditable `welcome:<serial>` STAMP transaction |
+| Owner-chosen cooldown (1h–24h) | `Card.rules.cooldownMinutes` feeding `applyAction()` (clamped 20s–24h) |
+| 6-digit counter lookup | `shortCodeFor(serial)` HMAC-derived, printed on the web card; `/api/scan` resolves it (also accepts phone-free manual serials) |
+| Segmented promos | `/api/messages` `segment`: ALL, NEAR_REWARD (one stamp away), WIN_BACK (30 days) |
+
+Phase 3 itself:
+- **Automated messages** — `/dashboard/automations` + `Automation` model, types
+  `BIRTHDAY`, `WIN_BACK`, `NEAR_REWARD`, with per-locale bodies, enable switch and
+  `delayDays`. `/api/cron/automations` (CRON_SECRET) runs the daily sweep via
+  `deploy/linode/cron.sh`; `src/lib/automation.ts` holds pure eligibility rules.
+  Only consenting customers are targeted (CASL); deliveries record the language used.
+  Gate: `canAutomate()` = comped or `automatedMessages` cap.
+- **NFC self-tap** — `/t/<slug>` redirects to the join page with `src=NFC_TAG`, and the
+  join form records `consentSource=NFC_TAG`. The designer Share tab shows the tag link.
+- **Not built, per your earlier decision**: Twilio SMS and API keys/webhooks ("I don't want
+  to get into SMS and API"). Say the word if you want that reversed.
+
+Migration: `20261221221847_phase3_automations`.
+
+---
+
 ## 9. Stripe setup
 
 ### Products and prices

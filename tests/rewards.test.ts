@@ -7,6 +7,16 @@ const pointsRules = { type: "POINTS" as const, pointsPerVisit: 10, rewardTiers: 
 
 const tx = (over: Partial<TxLike> & Pick<TxLike, "type" | "amount" | "balanceAfter" | "createdAt" | "id">): TxLike => ({ ...over });
 
+describe("welcome stamp does not start the cooldown", () => {
+  it("counts the stamp but keeps lastScanAt null", () => {
+    const now = Date.now();
+    const s = computeState([{ id: "w1", type: "STAMP", amount: 1, balanceAfter: 1, createdAt: new Date(now), metadata: { welcome: true } }]);
+    expect(s.stamps).toBe(1);
+    expect(s.lastScanAt).toBeNull();
+    expect(canScan(s, now, 3600)).toBe(true);
+  });
+});
+
 describe("reward state machine", () => {
   it("accumulates stamps and caps at the required count", () => {
     const r = applyAction({ rules: stampRules, state: { ...emptyState(), stamps: 9 }, action: "STAMP", now, cooldownSeconds: 0 });

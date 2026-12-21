@@ -34,6 +34,7 @@ export interface TxLike {
   voidedBy?: string | null;
   createdAt: Date | string;
   id: string;
+  metadata?: unknown;
 }
 
 export function computeState(transactions: TxLike[]): RewardState {
@@ -43,7 +44,10 @@ export function computeState(transactions: TxLike[]): RewardState {
   for (const tx of transactions) {
     if (tx.voidedBy) continue;
     const t = tx.createdAt instanceof Date ? tx.createdAt.getTime() : new Date(tx.createdAt).getTime();
-    if (lastScanAt === null || t > lastScanAt) { lastScanAt = t; lastTransactionId = tx.id; }
+    // A welcome stamp starts the card but is not a staff scan, so it must not start the cooldown.
+    const welcome = typeof tx.metadata === "object" && tx.metadata !== null &&
+      (tx.metadata as Record<string, unknown>).welcome === true;
+    if (!welcome && (lastScanAt === null || t > lastScanAt)) { lastScanAt = t; lastTransactionId = tx.id; }
     switch (tx.type) {
       case "STAMP": stamps += tx.amount; break;
       case "POINTS": points += tx.amount; break;

@@ -24,6 +24,23 @@ Two parts: automated checks (run on every change) and a manual QA script you rep
 7. Confirm the pricing page no longer labels "Store proximity messages" or
    "Unlimited push messages" as coming soon; only the Phase 3 roadmap note remains.
 
+## Phase 3 manual QA (repeat in EN, FR, ES)
+
+1. `/dashboard/automations`: enable Birthday with text in all three languages and save.
+2. Create a consenting customer whose birthday is today (join form has the optional
+   birthday field). Run `bash /opt/chicle/punchy/deploy/linode/cron.sh`; expect
+   `{"ok":true,"automations":N,"sent":1,...}` and a French/Spanish delivery row.
+3. Turn the automation off and confirm no delivery on the next sweep. Enable Win-back
+   with `delayDays`, and Near-reward; verify the eligibility rules in `npm test`.
+4. On a customer card, copy the 6-digit **Short code** and enter it in the staff
+   scanner's manual field; the stamp must land on the correct card.
+5. Set `Card.rules.welcomeStamps=1` in the designer/DB, join a new card and confirm a
+   `welcome:<serial>` transaction gives it a starting stamp. Set `cooldownMinutes=60`
+   and confirm a second immediate scan is blocked.
+6. Tap `/t/<slug>` (or `/fr/t/<slug>`) — it must redirect to the join page with
+   `src=NFC_TAG`; join and check `consentSource=NFC_TAG` in the database.
+7. Send a promo with the `NEAR_REWARD` and `WIN_BACK` audience segments.
+
 ## A. Automated
 
 ```bash
