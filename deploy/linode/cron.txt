@@ -1,4 +1,4 @@
-# Daily subscription/trial grace sweep (replaces the original Vercel Cron plan).
+# Daily subscription/trial grace sweep + automated campaigns (birthday, win-back, near-reward).
 # On the Linode, as root: crontab -e, add this line. Reads CRON_SECRET from the
 # same .env the Punchy container uses. Never put the secret in the crontab itself.
 0 6 * * * /opt/chicle/punchy/deploy/linode/cron.sh

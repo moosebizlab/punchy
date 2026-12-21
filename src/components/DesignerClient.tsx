@@ -116,6 +116,8 @@ export function DesignerClient({ locale, csrf, card, brandColor, cardCount, card
               <button className="btn btn-quiet" onClick={() => { void navigator.clipboard?.writeText(joinUrl); setMessage(t("copied")); }}>{t("copyLink")}</button>
               <a className="btn btn-primary" href={posterUrl}>{t("downloadPoster")}</a>
             </div>
+            <div className="field"><label className="label" htmlFor="nfc">{t("nfcLink")}</label>
+              <input id="nfc" readOnly value={joinUrl.replace(/\/join\//, "/t/")} /></div>
             <p className="hint" style={{ marginTop: 10 }}>{t("qrPoster")}</p>
           </>}
           {message && <div className="notice" style={{ marginTop: 14 }}>{message}</div>}

@@ -251,7 +251,8 @@
       "glass": "Wine",
       "heart": "Heart",
       "star": "Star"
-    }
+    },
+    "nfcLink": "NFC tag link"
   },
   "join": {
     "title": "Join {business}",
@@ -304,7 +305,9 @@
     "yourCode": "Your card code",
     "copyCode": "Copy code",
     "codeHint": "Show this code at the counter if the camera can't read the QR.",
-    "copied": "Code copied"
+    "copied": "Code copied",
+    "shortCode": "Short code",
+    "shortCodeHint": "Give this 6-digit code to staff if the QR cannot be scanned."
   },
   "scanner": {
     "title": "Staff scanner",
@@ -363,7 +366,8 @@
       "settings": "Settings",
       "scanner": "Staff scanner",
       "locations": "Locations",
-      "messages": "Messages"
+      "messages": "Messages",
+      "automations": "Automations"
     },
     "overview": {
       "newMembers": "New members",
@@ -542,7 +546,7 @@
     "photoNote": "Photos of local cafés and shops",
     "liveThing": "Tap a stamp",
     "comingSoon": "Coming soon",
-    "comingSoonNote": "Automated birthday and win-back campaigns are on the roadmap.",
+    "comingSoonNote": "Automatic birthday, win-back and near-reward messages keep customers coming back.",
     "credits": "Photography from Unsplash",
     "storyTitle": "Your card, in their pocket",
     "storyBody": "No app to download. Customers save a real wallet pass and see it update after every visit.",
@@ -604,7 +608,11 @@
     "status": "Status",
     "sentCount": "Reached",
     "date": "Date",
-    "savedDraft": "Draft saved"
+    "savedDraft": "Draft saved",
+    "segment": "Audience",
+    "segmentAll": "All consenting customers",
+    "segmentNear": "One stamp from reward",
+    "segmentWinback": "No recent visit"
   },
   "export": {
     "customers": {
@@ -635,5 +643,27 @@
   "scannerUi": {
     "location": "Location (optional)",
     "noLocation": "No specific location"
+  },
+  "automationUi": {
+    "title": "Automated messages",
+    "sub": "Let the card bring customers back on its own.",
+    "birthday": "Birthday reward",
+    "birthdayHint": "Sent on the customer's birthday, in their language.",
+    "winback": "We miss you",
+    "winbackHint": "Sent when a customer has not visited for a while.",
+    "nearReward": "One stamp away",
+    "nearRewardHint": "Sent when a customer is one stamp from their reward.",
+    "enabled": "Enabled",
+    "delayDays": "Days without a visit",
+    "bodies": "Message text",
+    "bodyEn": "English",
+    "bodyFr": "French",
+    "bodyEs": "Spanish",
+    "save": "Save automation",
+    "saved": "Saved",
+    "error": "Could not save",
+    "upgrade": "Automations are not available on this plan",
+    "note": "Only customers with marketing consent receive automated messages. You can turn each one off any time.",
+    "lastRun": "Last run"
   }
 }

@@ -10,6 +10,7 @@ import { pickBody, type LocalizedBodies } from "@/lib/messages";
 import { sendWalletMessage } from "@/lib/wallet";
 import { sendMarketingEmail } from "@/lib/email";
 import type { Locale } from "@/i18n/config";
+import { computeState, type TxLike } from "@/lib/rewards";
 
 export const runtime = "nodejs";
 
@@ -52,7 +53,20 @@ export async function POST(request: Request) {
     if (!location) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
   }
   // CASL: explicit, unchecked-by-default consent is the ONLY audience for marketing.
-  const customers = await prisma.customer.findMany({ where: { businessId: ctx.business.id, marketingConsent: true } });
+  const card = await prisma.card.findFirst({ where: { businessId: ctx.business.id } });
+  const required = Number((card?.rules as Record<string, unknown> | null)?.stampsRequired ?? 10);
+  const allCustomers = await prisma.customer.findMany({
+    where: { businessId: ctx.business.id, marketingConsent: true },
+    include: { transactions: true },
+  });
+  const customers = allCustomers.filter((c) => {
+    if (d.segment === "ALL") return true;
+    const txs = [...c.transactions].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime()) as unknown as TxLike[];
+    const state = computeState(txs);
+    if (d.segment === "NEAR_REWARD") return state.stamps === required - 1;
+    const last = txs.length ? new Date(txs[txs.length - 1].createdAt) : null;
+    return d.segment === "WIN_BACK" && last !== null && now.getTime() - last.getTime() >= 30 * 86_400_000;
+  });
   const message = await prisma.message.create({ data: {
     businessId: ctx.business.id, subject: d.subject, localizedBodies: JSON.parse(JSON.stringify(bodies)),
     channel: d.channel, locationId: d.locationId ?? null, radiusM: d.radiusM ?? null,

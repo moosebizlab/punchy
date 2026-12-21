@@ -83,7 +83,7 @@ export async function recordAction(params: {
         return { ok: true, transactionId: voidRow.id, serialNumber: params.serialNumber, response: { voided: last.id } };
       }
 
-      const applied = applyAction({ rules, state, action: params.action, amount: params.amount, now, cooldownSeconds: DEFAULT_COOLDOWN_SECONDS });
+      const applied = applyAction({ rules, state, action: params.action, amount: params.amount, now, cooldownSeconds: Math.min(86_400, Math.max(DEFAULT_COOLDOWN_SECONDS, Number(rules.cooldownMinutes ?? 0) * 60)) });
       if (!applied.ok) return { ok: false, error: applied.error } as RecordActionResult;
       const created = await tx.transaction.create({
         data: {

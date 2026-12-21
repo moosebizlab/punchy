@@ -13,7 +13,7 @@ export function MessagesClient({ labels, locations, audience, cap }: {
   const [history, setHistory] = useState<Message[]>([]);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const [form, setForm] = useState({ subject: "", en: "", fr: "", es: "", channel: "PUSH", locationId: "", radiusM: "" });
+  const [form, setForm] = useState({ subject: "", en: "", fr: "", es: "", channel: "PUSH", locationId: "", radiusM: "", segment: "ALL" });
 
   async function load() {
     const res = await fetch("/api/messages");
@@ -29,7 +29,7 @@ export function MessagesClient({ labels, locations, audience, cap }: {
       headers: { "content-type": "application/json", "x-csrf-token": csrf() },
       body: JSON.stringify({
         subject: form.subject, bodies: { en: form.en, fr: form.fr, es: form.es },
-        channel: form.channel, locationId: form.locationId || null,
+        channel: form.channel, locationId: form.locationId || null, segment: form.segment,
         radiusM: form.radiusM ? Number(form.radiusM) : null,
       }),
     });
@@ -53,6 +53,10 @@ export function MessagesClient({ labels, locations, audience, cap }: {
         <div className="field"><label className="label" htmlFor="m-channel">{labels.channel}</label>
           <select id="m-channel" value={form.channel} onChange={(e) => setForm({ ...form, channel: e.target.value })}>
             <option value="PUSH">{labels.channelPush}</option><option value="EMAIL">{labels.channelEmail}</option>
+          </select></div>
+        <div className="field"><label className="label" htmlFor="m-segment">{labels.segment}</label>
+          <select id="m-segment" value={form.segment} onChange={(e) => setForm({ ...form, segment: e.target.value })}>
+            <option value="ALL">{labels.segmentAll}</option><option value="NEAR_REWARD">{labels.segmentNear}</option><option value="WIN_BACK">{labels.segmentWinback}</option>
           </select></div>
         <div className="grid-2">
           <div className="field"><label className="label" htmlFor="m-loc">{labels.location}</label>

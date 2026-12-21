@@ -9,7 +9,7 @@ export async function DashboardShell({ locale, ent, children }: { locale: Locale
   const prefix = locale === "en" ? "" : `/${locale}`;
   const nav: [string, string][] = [
     ["overview", ""], ["customers", "customers"], ["transactions", "transactions"],
-    ["analytics", "analytics"], ["locations", "locations"], ["messages", "messages"],
+    ["analytics", "analytics"], ["locations", "locations"], ["messages", "messages"], ["automations", "automations"],
     ["designer", "designer"], ["settings", "settings"], ["scanner", "/scan"],
   ];
   return (

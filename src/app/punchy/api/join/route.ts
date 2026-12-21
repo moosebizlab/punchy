@@ -22,7 +22,8 @@ export async function POST(request: Request) {
     name: form.get("name"), email: form.get("email"),
     phone: form.get("phone") || undefined, birthday: form.get("birthday") || undefined,
     marketingConsent: form.get("marketingConsent") === "1",
-    wallet: "WEB", locale: localeRaw, consentSource: "JOIN_LINK",
+    wallet: "WEB", locale: localeRaw,
+    consentSource: form.get("consentSource") === "NFC_TAG" ? "NFC_TAG" : "JOIN_LINK",
   });
   if (!parsed.success) return NextResponse.redirect(absoluteUrl(`${joinPath}?error=invalid`), 303);
   const d = parsed.data;

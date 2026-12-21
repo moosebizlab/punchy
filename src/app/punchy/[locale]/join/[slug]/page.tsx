@@ -7,8 +7,12 @@ import { qrDataUrl } from "@/lib/qr";
 import { joinUrl } from "@/lib/urls";
 import type { Locale } from "@/i18n/config";
 
-export default async function JoinPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+export default async function JoinPage({ params, searchParams }: {
+  params: Promise<{ locale: string; slug: string }>; searchParams: Promise<{ src?: string }>;
+}) {
   const { locale: raw, slug } = await params;
+  const { src } = await searchParams;
+  const consentSource = src === "NFC_TAG" ? "NFC_TAG" : "JOIN_LINK";
   const locale = raw as Locale;
   const card = await prisma.card.findFirst({ where: { slug, isActive: true }, include: { business: true, texts: true } });
   if (!card) notFound();
@@ -32,6 +36,7 @@ export default async function JoinPage({ params }: { params: Promise<{ locale: s
             <input type="hidden" name="csrf" value={csrf} />
             <input type="hidden" name="slug" value={slug} />
             <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="consentSource" value={consentSource} />
             <div className="field"><label className="label" htmlFor="jname">{common("name")}</label><input id="jname" name="name" type="text" required /></div>
             <div className="field"><label className="label" htmlFor="jemail">{common("email")}</label><input id="jemail" name="email" type="email" required /></div>
             {rules.collectPhone === true && <div className="field"><label className="label" htmlFor="jphone">{common("phone")} <span className="hint">({common("optional")})</span></label><input id="jphone" name="phone" type="text" /></div>}

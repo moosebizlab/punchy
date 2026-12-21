@@ -74,6 +74,19 @@ export const messageSchema = z.object({
   channel: z.enum(["PUSH", "EMAIL"]).default("PUSH"),
   locationId: z.string().nullable().optional(),
   radiusM: z.number().int().min(10).max(100000).nullable().optional(),
+  segment: z.enum(["ALL", "NEAR_REWARD", "WIN_BACK"]).default("ALL"),
+});
+
+export const automationSchema = z.object({
+  type: z.enum(["BIRTHDAY", "WIN_BACK", "NEAR_REWARD"]),
+  enabled: z.boolean().default(true),
+  delayDays: z.number().int().min(1).max(365).default(30),
+  cardId: z.string().nullable().optional(),
+  bodies: z.object({
+    en: z.string().trim().max(1000).optional().default(""),
+    fr: z.string().trim().max(1000).optional().default(""),
+    es: z.string().trim().max(1000).optional().default(""),
+  }),
 });
 
 export const proximitySchema = z.object({

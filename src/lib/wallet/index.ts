@@ -41,6 +41,16 @@ export async function issuePass(params: {
       googleObjectId: params.walletType === "GOOGLE" ? serialNumber : null,
     },
   });
+  // Racha-inspired welcome stamp: a card that has already started gets finished.
+  const card = await prisma.card.findFirst({ where: { id: params.cardId, businessId: params.businessId } });
+  const welcome = Number((card?.rules as Record<string, unknown> | null)?.welcomeStamps ?? 0);
+  if (welcome > 0) {
+    await prisma.transaction.create({ data: {
+      businessId: params.businessId, customerId: params.customerId, cardId: params.cardId,
+      passId: pass.id, type: "STAMP", amount: Math.min(welcome, 5), balanceAfter: Math.min(welcome, 5),
+      idempotencyKey: `welcome:${pass.serialNumber}`, metadata: { welcome: true },
+    } }).catch((error) => logger.warn("wallet.welcome_stamp_skipped", { serial: pass.serialNumber, error: String(error) }));
+  }
   logger.info("wallet.pass_issued", { businessId: params.businessId, passId: pass.id, walletType: params.walletType });
   return { id: pass.id, serialNumber, authToken };
 }

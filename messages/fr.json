@@ -251,7 +251,8 @@
       "glass": "Vin",
       "heart": "Cœur",
       "star": "Étoile"
-    }
+    },
+    "nfcLink": "Lien pour étiquette NFC"
   },
   "join": {
     "title": "Rejoindre {business}",
@@ -304,7 +305,9 @@
     "yourCode": "Code de votre carte",
     "copyCode": "Copier le code",
     "codeHint": "Présentez ce code au comptoir si la caméra ne lit pas le QR.",
-    "copied": "Code copié"
+    "copied": "Code copié",
+    "shortCode": "Code court",
+    "shortCodeHint": "Donnez ce code à 6 chiffres à l'équipe si le QR ne peut pas être lu."
   },
   "scanner": {
     "title": "Scan pour l'équipe",
@@ -363,7 +366,8 @@
       "settings": "Paramètres",
       "scanner": "Scan pour l'équipe",
       "locations": "Emplacements",
-      "messages": "Messages"
+      "messages": "Messages",
+      "automations": "Automatismes"
     },
     "overview": {
       "newMembers": "Nouveaux membres",
@@ -542,7 +546,7 @@
     "photoNote": "Photos de cafés et commerces de quartier",
     "liveThing": "Touchez un timbre",
     "comingSoon": "Bientôt disponible",
-    "comingSoonNote": "Les campagnes automatiques d'anniversaire et de fidélisation sont au programme.",
+    "comingSoonNote": "Les messages automatiques d'anniversaire, de fidélisation et de récompense gardent vos clients fidèles.",
     "credits": "Photos provenant d'Unsplash",
     "storyTitle": "Votre carte, dans leur poche",
     "storyBody": "Aucune application à installer. Les clients ajoutent une vraie carte de portefeuille qui se met à jour après chaque visite.",
@@ -604,7 +608,11 @@
     "status": "Statut",
     "sentCount": "Rejoints",
     "date": "Date",
-    "savedDraft": "Brouillon enregistré"
+    "savedDraft": "Brouillon enregistré",
+    "segment": "Public cible",
+    "segmentAll": "Tous les clients consentants",
+    "segmentNear": "À un timbre du cadeau",
+    "segmentWinback": "Aucune visite récente"
   },
   "export": {
     "customers": {
@@ -635,5 +643,27 @@
   "scannerUi": {
     "location": "Emplacement (facultatif)",
     "noLocation": "Aucun emplacement précis"
+  },
+  "automationUi": {
+    "title": "Messages automatiques",
+    "sub": "La carte fait revenir les clients toute seule.",
+    "birthday": "Cadeau d'anniversaire",
+    "birthdayHint": "Envoyé le jour de l'anniversaire du client, dans sa langue.",
+    "winback": "Vous nous manquez",
+    "winbackHint": "Envoyé lorsqu'un client n'est pas venu depuis un moment.",
+    "nearReward": "À un timbre du cadeau",
+    "nearRewardHint": "Envoyé lorsqu'il ne manque qu'un timbre avant la récompense.",
+    "enabled": "Activé",
+    "delayDays": "Jours sans visite",
+    "bodies": "Texte du message",
+    "bodyEn": "Anglais",
+    "bodyFr": "Français",
+    "bodyEs": "Espagnol",
+    "save": "Enregistrer l'automatisme",
+    "saved": "Enregistré",
+    "error": "Enregistrement impossible",
+    "upgrade": "Les automatismes ne sont pas offerts avec ce forfait",
+    "note": "Seuls les clients ayant donné leur consentement marketing reçoivent les messages automatiques. Vous pouvez désactiver chacun d'eux à tout moment.",
+    "lastRun": "Dernière exécution"
   }
 }

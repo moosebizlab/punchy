@@ -9,6 +9,7 @@ export async function DashboardDock({ locale }: { locale: Locale }) {
     ["overview", `${prefix}/dashboard`], ["customers", `${prefix}/dashboard/customers`],
     ["transactions", `${prefix}/dashboard/transactions`], ["analytics", `${prefix}/dashboard/analytics`],
     ["locations", `${prefix}/dashboard/locations`], ["messages", `${prefix}/dashboard/messages`],
+    ["automations", `${prefix}/dashboard/automations`],
     ["designer", `${prefix}/dashboard/designer`], ["settings", `${prefix}/dashboard/settings`],
     ["scanner", `${prefix}/scan`],
   ];

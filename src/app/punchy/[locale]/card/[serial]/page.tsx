@@ -7,6 +7,7 @@ import { formatDateTime } from "@/lib/format";
 import { qrDataUrl } from "@/lib/qr";
 import { CardPreview } from "@/components/CardPreview";
 import { CardCode } from "@/components/CardCode";
+import { shortCodeFor } from "@/lib/short-code";
 import { walletAvailability } from "@/lib/wallet/availability";
 import type { Locale } from "@/i18n/config";
 
@@ -52,7 +53,8 @@ export default async function WebCardPage({ params, searchParams }: {
             logoUrl={logoUrl} qrSrc={qr} code={serial} codeLabel={t("yourCode")} stampIcon={(rules.stampIcon as import("@/components/StampIcon").StampIconId) ?? "coffee"}
           />
           {ready && <div className="notice notice-ok"><strong>{t("rewardReady")}</strong><p>{t("rewardReadyBody")}</p></div>}
-          <CardCode code={serial} label={t("yourCode")} copyLabel={t("copyCode")} hint={t("codeHint")} />
+          <CardCode code={shortCodeFor(serial)} label={t("shortCode")} copyLabel={t("copyCode")} hint={t("shortCodeHint")} />
+      <CardCode code={serial} label={t("yourCode")} copyLabel={t("copyCode")} hint={t("codeHint")} />
         </div>
         <div>
           <div className="panel">

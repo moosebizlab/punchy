@@ -251,7 +251,8 @@
       "glass": "Vino",
       "heart": "Corazón",
       "star": "Estrella"
-    }
+    },
+    "nfcLink": "Enlace para etiqueta NFC"
   },
   "join": {
     "title": "Únete a {business}",
@@ -304,7 +305,9 @@
     "yourCode": "Código de tu tarjeta",
     "copyCode": "Copiar código",
     "codeHint": "Muestra este código en el mostrador si la cámara no lee el QR.",
-    "copied": "Código copiado"
+    "copied": "Código copiado",
+    "shortCode": "Código corto",
+    "shortCodeHint": "Da este código de 6 dígitos al personal si no se puede leer el QR."
   },
   "scanner": {
     "title": "Escáner del equipo",
@@ -363,7 +366,8 @@
       "settings": "Ajustes",
       "scanner": "Escáner del equipo",
       "locations": "Ubicaciones",
-      "messages": "Mensajes"
+      "messages": "Mensajes",
+      "automations": "Automatizaciones"
     },
     "overview": {
       "newMembers": "Nuevos socios",
@@ -542,7 +546,7 @@
     "photoNote": "Fotos de cafés y negocios locales",
     "liveThing": "Toca un sello",
     "comingSoon": "Próximamente",
-    "comingSoonNote": "Las campañas automáticas de cumpleaños y recuperación están en el roadmap.",
+    "comingSoonNote": "Los mensajes automáticos de cumpleaños, recuperación y premio mantienen a tus clientes volviendo.",
     "credits": "Fotografías de Unsplash",
     "storyTitle": "Tu tarjeta, en su bolsillo",
     "storyBody": "Sin descargar ninguna app. Los clientes guardan un pase real que se actualiza tras cada visita.",
@@ -604,7 +608,11 @@
     "status": "Estado",
     "sentCount": "Alcanzados",
     "date": "Fecha",
-    "savedDraft": "Borrador guardado"
+    "savedDraft": "Borrador guardado",
+    "segment": "Público",
+    "segmentAll": "Todos los clientes con consentimiento",
+    "segmentNear": "A un sello del premio",
+    "segmentWinback": "Sin visita reciente"
   },
   "export": {
     "customers": {
@@ -635,5 +643,27 @@
   "scannerUi": {
     "location": "Ubicación (opcional)",
     "noLocation": "Sin ubicación específica"
+  },
+  "automationUi": {
+    "title": "Mensajes automáticos",
+    "sub": "La tarjeta hace que los clientes vuelvan por sí sola.",
+    "birthday": "Regalo de cumpleaños",
+    "birthdayHint": "Enviado el día del cumpleaños del cliente, en su idioma.",
+    "winback": "Te extrañamos",
+    "winbackHint": "Enviado cuando un cliente no ha visitado en un tiempo.",
+    "nearReward": "A un sello del premio",
+    "nearRewardHint": "Enviado cuando falta un sello para la recompensa.",
+    "enabled": "Activado",
+    "delayDays": "Días sin visita",
+    "bodies": "Texto del mensaje",
+    "bodyEn": "Inglés",
+    "bodyFr": "Francés",
+    "bodyEs": "Español",
+    "save": "Guardar automatización",
+    "saved": "Guardado",
+    "error": "No se pudo guardar",
+    "upgrade": "Las automatizaciones no están disponibles en este plan",
+    "note": "Solo los clientes con consentimiento de marketing reciben mensajes automáticos. Puedes desactivar cada uno cuando quieras.",
+    "lastRun": "Última ejecución"
   }
 }

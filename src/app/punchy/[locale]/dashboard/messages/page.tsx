@@ -9,7 +9,7 @@ export default async function MessagesPage({ params }: { params: Promise<{ local
   const ctx = await dashboardContext();
   if (!ctx) return null;
   const t = await getTranslations({ locale: locale as Locale, namespace: "messageUi" });
-  const keys = ["title", "sub", "subject", "bodies", "bodyEn", "bodyFr", "bodyEs", "channel", "channelPush", "channelEmail", "location", "anyLocation", "radius", "send", "sent", "audience", "history", "empty", "consentNote", "proximityNote", "limitNote", "noLimit", "upgrade", "status", "sentCount", "date", "savedDraft"] as const;
+  const keys = ["title", "sub", "subject", "bodies", "bodyEn", "bodyFr", "bodyEs", "channel", "channelPush", "channelEmail", "location", "anyLocation", "radius", "send", "sent", "audience", "history", "empty", "consentNote", "proximityNote", "limitNote", "noLimit", "upgrade", "status", "sentCount", "date", "savedDraft", "segment", "segmentAll", "segmentNear", "segmentWinback"] as const;
   const labels = Object.fromEntries(keys.map((k) => [k, t(k)]));
   const [locations, audience] = await Promise.all([
     prisma.location.findMany({ where: { businessId: ctx.business.id }, orderBy: { createdAt: "asc" } }),

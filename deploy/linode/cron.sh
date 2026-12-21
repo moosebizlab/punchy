@@ -8,3 +8,6 @@ test -n "${CRON_SECRET:-}" || { echo "CRON_SECRET missing"; exit 1; }
 curl -fsS --max-time 30 \
   -H "Authorization: Bearer $CRON_SECRET" \
   https://punchy.chicle.ca/api/cron/subscriptions
+curl -fsS --max-time 60 \
+  -H "Authorization: Bearer $CRON_SECRET" \
+  https://punchy.chicle.ca/api/cron/automations

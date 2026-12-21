@@ -8,6 +8,7 @@ import { prisma } from "@/lib/db";
 import { sendReceiptEmail } from "@/lib/email";
 import { formatDateTime } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
+import { shortCodeFor } from "@/lib/short-code";
 
 const MESSAGE: Record<string, string> = {
   NOT_FOUND: "notFound", READ_ONLY: "readOnly", COOLDOWN: "cooldown",
@@ -27,9 +28,15 @@ export async function POST(request: Request) {
   const parsed = scanSchema.safeParse(await request.json());
   if (!parsed.success) return NextResponse.json({ error: "VALIDATION" }, { status: 400 });
 
+  let serial = parsed.data.serialNumber;
+  if (/^\d{6}$/.test(serial)) {
+    const passes = await prisma.pass.findMany({ where: { businessId: session.businessId }, select: { serialNumber: true } });
+    const hit = passes.find((x) => shortCodeFor(x.serialNumber) === serial);
+    if (hit) serial = hit.serialNumber;
+  }
   const result = await recordAction({
     businessId: session.businessId,
-    serialNumber: parsed.data.serialNumber,
+    serialNumber: serial,
     action: parsed.data.action,
     amount: parsed.data.amount,
     idempotencyKey: parsed.data.idempotencyKey,
@@ -40,10 +47,10 @@ export async function POST(request: Request) {
   if (!result.ok) {
     return NextResponse.json({ error: result.error, messageKey: MESSAGE[result.error ?? ""] ?? "error" }, { status: 409 });
   }
-  const state = await stateForSerial(session.businessId, parsed.data.serialNumber);
+  const state = await stateForSerial(session.businessId, serial);
   // Branded, localized receipt — best effort, never blocks the stamp.
   try {
-    const pass = await prisma.pass.findFirst({ where: { serialNumber: parsed.data.serialNumber }, include: { customer: true, card: true, business: true } });
+    const pass = await prisma.pass.findFirst({ where: { serialNumber: serial }, include: { customer: true, card: true, business: true } });
     if (pass?.customer?.email && !result.idempotentHit && parsed.data.action !== "VOID") {
       const loc = (parsed.data.locationId ? await prisma.location.findFirst({ where: { id: parsed.data.locationId, businessId: session.businessId } }) : null)?.name ?? "";
       const locale = pass.customer.preferredLocale as Locale;
