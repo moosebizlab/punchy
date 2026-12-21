@@ -150,7 +150,7 @@ The authoritative, commented list is `.env.example`. Never commit real keys.
 | Group | Variables |
 | --- | --- |
 | Core / domains | `PUBLIC_BASE_URL`, `PUNCHY_HOST`, `APP_CHICLE_HOST`, `NODE_ENV`, `SESSION_SECRET`, `PASS_TOKEN_SECRET`, `CRON_SECRET`, `LOG_LEVEL` |
-| Database | `DATABASE_URL` (pooled), `DIRECT_URL` (migrations) |
+| Database | `DATABASE_URL` (pooled), `DIRECT_URL` (migrations), `PUNCHY_DB_PASSWORD` (Linode `punchy-db` container) |
 | Owner auth | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` |
 | Apple Wallet | `APPLE_PASS_TYPE_IDENTIFIER`, `APPLE_TEAM_IDENTIFIER`, `APPLE_ORGANIZATION_NAME`, `APPLE_PASS_CERT_P12_BASE64`, `APPLE_PASS_CERT_PASSWORD`, `APPLE_PASS_SIGNER_CERT_BASE64`, `APPLE_PASS_SIGNER_KEY_BASE64`, `APPLE_WWDR_CERT_BASE64`, `APPLE_APNS_KEY_ID`, `APPLE_APNS_PRIVATE_KEY_BASE64`, `APPLE_APNS_TOPIC`, `APPLE_APNS_ENVIRONMENT` |
 | Google Wallet | `GOOGLE_WALLET_ISSUER_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY_BASE64`, `GOOGLE_WALLET_CLASS_SUFFIX` |
@@ -189,8 +189,12 @@ Both hostnames hit the same `chicle-nginx` on the Linode; nginx routes by `serve
    `nginx -t`. Check `curl -I https://app.chicle.ca/punchy/fr/pricing` →
    `301 https://punchy.chicle.ca/fr/pricing`.
 3. **env**: put `.env` (from `.env.example`) at `/opt/chicle/punchy/.env` with
-   `PUBLIC_BASE_URL=https://punchy.chicle.ca`, `PUNCHY_HOST`, `APP_CHICLE_HOST`, DB URL,
-   `SESSION_SECRET`, `PASS_TOKEN_SECRET`, `CRON_SECRET` and the Stripe keys. Never commit it.
+   `PUBLIC_BASE_URL=https://punchy.chicle.ca`, `PUNCHY_HOST`, `APP_CHICLE_HOST`,
+   `SESSION_SECRET`, `PASS_TOKEN_SECRET`, `CRON_SECRET`, `PUNCHY_DB_PASSWORD` and the
+   Stripe keys. Set BOTH `DATABASE_URL` and `DIRECT_URL` to
+   `postgresql://punchy:<PUNCHY_DB_PASSWORD>@punchy-db:5432/punchy?schema=public` (literal password)
+   (the `punchy-db` Postgres container added by setup.py; the Linode's existing
+   `chicle-mariadb` is for Studio and is not used). Never commit `.env`.
 4. **compose**: `setup.py` adds the `punchy` service (also in
    `deploy/linode/docker-compose.snippet.yml`) to `/opt/chicle/docker-compose.yml` — same
    compose project as `chicle-nginx`, so nginx resolves `punchy` on the shared network;

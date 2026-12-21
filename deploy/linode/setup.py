@@ -62,6 +62,21 @@ COMPOSE_SERVICE = """  punchy:
       PORT: 3001
     expose:
       - "3001"
+    depends_on:
+      - punchy-db
+
+  punchy-db:
+    image: postgres:16-alpine
+    container_name: punchy-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: punchy
+      POSTGRES_PASSWORD: ${PUNCHY_DB_PASSWORD:?set PUNCHY_DB_PASSWORD in ./punchy/.env}
+      POSTGRES_DB: punchy
+    volumes:
+      - ./punchy-db:/var/lib/postgresql/data
+    expose:
+      - "5432"
 """
 
 
@@ -141,12 +156,48 @@ def setup_compose(path: str) -> bool:
     return False
 
 
+def setup_compose_env(punchy_env: str, compose_env: str) -> bool:
+    """Docker Compose substitutes ${PUNCHY_DB_PASSWORD} from the PROJECT .env
+    (/opt/chicle/.env), NOT from the service's env_file. Mirror it there."""
+    if not os.path.isfile(punchy_env):
+        print("ERROR: missing punchy .env", file=sys.stderr)
+        return False
+    password = None
+    for line in open(punchy_env, encoding="utf-8"):
+        if line.strip().startswith("PUNCHY_DB_PASSWORD="):
+            password = line.strip().split("=", 1)[1].strip().strip('"').strip("'")
+            break
+    if not password or "replace-with" in password:
+        print("ERROR: set PUNCHY_DB_PASSWORD in punchy/.env first", file=sys.stderr)
+        return False
+    if os.path.isfile(compose_env):
+        text = open(compose_env, encoding="utf-8").read()
+        if "PUNCHY_DB_PASSWORD=" in text:
+            print("compose env: PUNCHY_DB_PASSWORD already present")
+            return True
+        backup(compose_env)
+        with open(compose_env, "a", encoding="utf-8") as f:
+            if text and not text.endswith("\n"):
+                f.write("\n")
+            f.write(f"PUNCHY_DB_PASSWORD={password}\n")
+        print("compose env: mirrored PUNCHY_DB_PASSWORD (for ${...} substitution)")
+    else:
+        with open(compose_env, "w", encoding="utf-8") as f:
+            f.write(f"PUNCHY_DB_PASSWORD={password}\n")
+        os.chmod(compose_env, 0o600)
+        print("compose env: created with PUNCHY_DB_PASSWORD (0600)")
+    return True
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--nginx-conf", default="/opt/chicle/nginx/chicle.conf")
     ap.add_argument("--compose", default="/opt/chicle/docker-compose.yml")
+    ap.add_argument("--punchy-env", default="/opt/chicle/punchy/.env")
+    ap.add_argument("--compose-env", default="/opt/chicle/.env")
     args = ap.parse_args()
-    ok = setup_nginx(args.nginx_conf) and setup_compose(args.compose)
+    ok = (setup_nginx(args.nginx_conf) and setup_compose(args.compose)
+          and setup_compose_env(args.punchy_env, args.compose_env))
     if not ok:
         print("Setup incomplete. Restore from the .bak-* files if needed.", file=sys.stderr)
         sys.exit(1)

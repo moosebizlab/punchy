@@ -16,3 +16,16 @@
     expose:
       - "3001"
     # No host port: only chicle-nginx reaches it on the compose network.
+
+  punchy-db:
+    image: postgres:16-alpine
+    container_name: punchy-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: punchy
+      POSTGRES_PASSWORD: ${PUNCHY_DB_PASSWORD:?set PUNCHY_DB_PASSWORD in ./punchy/.env}
+      POSTGRES_DB: punchy
+    volumes:
+      - ./punchy-db:/var/lib/postgresql/data
+    expose:
+      - "5432"
