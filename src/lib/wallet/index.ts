@@ -8,7 +8,8 @@ import type { Locale } from "@/i18n/config";
 import type { LocalizedCardText, PassBuildInput, PassDesign } from "./types";
 import { buildApplePass } from "./apple";
 import { pushApplePass } from "./apns";
-import { buildGooglePass, buildGoogleSaveUrl, updateGoogleObject } from "./google";
+import { addGoogleWalletMessage, buildGooglePass, buildGoogleSaveUrl, updateGoogleObject } from "./google";
+import type { LocalizedBodies } from "@/lib/messages";
 
 function asRecord(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
@@ -97,6 +98,18 @@ export async function googleSaveUrl(serialNumber: string): Promise<string | null
   const input = await loadPassBuildInput(serialNumber);
   if (!input) return null;
   return buildGoogleSaveUrl(input);
+}
+
+/** Push a localized promo to every wallet pass belonging to a serial number. */
+export async function sendWalletMessage(serialNumber: string, bodies: LocalizedBodies): Promise<{ google: boolean; apple: boolean }> {
+  const input = await loadPassBuildInput(serialNumber);
+  const passes = await prisma.pass.findMany({ where: { serialNumber } });
+  if (!input || passes.length === 0) return { google: false, apple: false };
+  let google = false; let apple = false;
+  try { google = await addGoogleWalletMessage(input, bodies); } catch (error) { logger.warn("wallet.message_google_failed", { serialNumber, error: String(error) }); }
+  const applePass = passes.find((p) => p.walletType === "APPLE");
+  if (applePass) { try { apple = Boolean(await pushApplePass(applePass.id)); } catch (error) { logger.warn("wallet.message_apple_failed", { serialNumber, error: String(error) }); } }
+  return { google, apple };
 }
 
 /** Called after every committed reward action. Apple gets a silent push; Google's object is patched. */

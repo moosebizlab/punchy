@@ -61,3 +61,40 @@ export async function sendEmail(params: {
   }
   return { id: data?.id ?? "unknown", delivered: true };
 }
+
+
+/** Branded, owner-supplied marketing copy. CASL: unsubscribe link always included. */
+export async function sendMarketingEmail(params: {
+  to: string; locale: Locale; subject: string; body: string;
+  businessName: string; brandColor: string; unsubscribeToken: string;
+}): Promise<SentEmail> {
+  const unsubscribeLabel = await translate(params.locale, "emails.unsubscribe");
+  const footer = await translate(params.locale, "emails.footer");
+  const unsub = absoluteUrl(`/api/privacy/unsubscribe?token=${encodeURIComponent(params.unsubscribeToken)}`);
+  const html = `<div lang="${params.locale}" style="font-family:system-ui,sans-serif;max-width:560px;margin:auto">
+    <h1 style="color:${params.brandColor}">${params.businessName}</h1>
+    <h2>${params.subject}</h2><p>${params.body}</p>
+    <hr/><p style="font-size:12px;color:#666">${footer} · <a href="${unsub}">${unsubscribeLabel}</a></p></div>`;
+  if (process.env.EMAIL_MODE !== "live" || !process.env.RESEND_API_KEY) {
+    logger.info("email.log_mode", { to: params.to, locale: params.locale, template: "marketing", subject: params.subject });
+    return { id: `log-${Date.now()}`, delivered: false };
+  }
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  const { data, error } = await resend.emails.send({
+    from: process.env.EMAIL_FROM ?? "Punchy <hello@punchy.chicle.ca>",
+    to: params.to, subject: params.subject, html, replyTo: process.env.EMAIL_REPLY_TO,
+  });
+  if (error) { logger.error("email.failed", { to: params.to, template: "marketing", error: String(error) }); return { id: "error", delivered: false }; }
+  return { id: data?.id ?? "unknown", delivered: true };
+}
+
+/** Transactional receipt after a scan — no marketing consent required. */
+export async function sendReceiptEmail(params: {
+  to: string; locale: Locale; name: string; businessName: string; brandColor: string;
+  action: string; balance: string; when: string; location?: string;
+}): Promise<SentEmail> {
+  return sendEmail({
+    to: params.to, locale: params.locale, template: "receipt",
+    values: { name: params.name, business: params.businessName, action: params.action, balance: params.balance, when: params.when, location: params.location ?? "" },
+  });
+}

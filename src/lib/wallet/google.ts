@@ -6,6 +6,7 @@ import { googleWalletOrigins, PUBLIC_BASE_URL } from "@/lib/urls";
 import { webCardKey } from "@/lib/web-card-key";
 import type { BuiltPass, PassBuildInput } from "./types";
 import type { Locale } from "@/i18n/config";
+import { localizedBodiesForWallet, type LocalizedBodies } from "@/lib/messages";
 
 export function issuerId(): string {
   return process.env.GOOGLE_WALLET_ISSUER_ID ?? "";
@@ -207,6 +208,32 @@ export async function updateGoogleObject(input: PassBuildInput): Promise<boolean
   }
   // Upsert semantics: a scan can happen before the customer ever tapped "Add to Google Wallet".
   await ensureGooglePass(input);
+  return true;
+}
+
+/** A real Google Wallet pass notification via the addMessage endpoint. */
+export async function addGoogleWalletMessage(input: PassBuildInput, bodies: LocalizedBodies): Promise<boolean> {
+  const account = await signingIdentity();
+  if (process.env.WALLETS_MODE !== "live" || !account) {
+    logger.info("wallet.google.mock_message", { serial: input.serialNumber });
+    return false;
+  }
+  const localized = localizedBodiesForWallet(bodies, input.defaultLocale);
+  const first = localized[input.defaultLocale] ?? localized.en;
+  if (!first) return false;
+  const message = {
+    messageType: "TEXT",
+    header: input.businessName,
+    body: first.body,
+    localizedHeader: { defaultValue: { language: input.defaultLocale, value: input.businessName } },
+    localizedBody: {
+      defaultValue: { language: input.defaultLocale, value: first.body },
+      translatedValues: Object.entries(localized).map(([language, v]) => ({ language, value: v.body })),
+    },
+  };
+  const client = apiClient(account);
+  const url = `https://walletobjects.googleapis.com/walletobjects/v1/loyaltyObject/${encodeURIComponent(objectId(input.serialNumber))}/addMessage`;
+  await client.request({ url, method: "POST", data: { message } });
   return true;
 }
 

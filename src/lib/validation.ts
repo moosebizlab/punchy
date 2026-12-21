@@ -49,10 +49,37 @@ export const scanSchema = z.object({
   action: z.enum(["STAMP", "POINTS", "REDEEM", "VOID"]),
   amount: z.number().int().min(1).max(100).optional(),
   idempotencyKey: z.string().uuid().or(z.string().min(8).max(200)),
+  locationId: z.string().max(200).nullable().optional(),
 });
 
 export const staffLoginSchema = z.object({
   pin: z.string().min(4).max(12),
+});
+
+export const locationSchema = z.object({
+  name: z.string().trim().min(2).max(120),
+  address: z.string().trim().max(300).optional(),
+  latitude: z.number().min(-90).max(90).nullable().optional(),
+  longitude: z.number().min(-180).max(180).nullable().optional(),
+  geofenceRadiusM: z.number().int().min(10).max(100000).default(200),
+});
+
+export const messageSchema = z.object({
+  subject: z.string().trim().min(2).max(200),
+  bodies: z.object({
+    en: z.string().trim().max(1000).optional().default(""),
+    fr: z.string().trim().max(1000).optional().default(""),
+    es: z.string().trim().max(1000).optional().default(""),
+  }),
+  channel: z.enum(["PUSH", "EMAIL"]).default("PUSH"),
+  locationId: z.string().nullable().optional(),
+  radiusM: z.number().int().min(10).max(100000).nullable().optional(),
+});
+
+export const proximitySchema = z.object({
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+  serialNumber: z.string().min(6).max(200),
 });
 
 export function firstError(error: z.ZodError): string {
