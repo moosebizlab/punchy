@@ -111,13 +111,22 @@ def setup_nginx(path: str) -> bool:
         print("nginx: punchy.chicle.ca server block already present")
 
     if "location ^~ /punchy" not in text:
-        idx = text.find("server_name app.chicle.ca")
-        if idx == -1:
-            print("ERROR: could not find 'server_name app.chicle.ca' to attach the 301", file=sys.stderr)
-            return False
-        open_idx = text.rfind("server {", 0, idx)
+        # Target the TLS (443) app.chicle.ca server block, not the port-80 ACME redirect block.
+        open_idx = -1
+        idx = 0
+        while True:
+            idx = text.find("server_name app.chicle.ca", idx)
+            if idx == -1:
+                break
+            candidate = text.rfind("server {", 0, idx)
+            end = text.find("}", idx)
+            block = text[candidate:end if end != -1 else len(text)]
+            if "listen 443 ssl" in block[:idx - candidate]:
+                open_idx = candidate
+                break
+            idx += 1
         if open_idx == -1:
-            print("ERROR: could not find the enclosing server block", file=sys.stderr)
+            print("ERROR: could not find the TLS server block for app.chicle.ca", file=sys.stderr)
             return False
         insert_at = text.find("\n", open_idx) + 1
         if not changed:
