@@ -92,7 +92,7 @@ export function buildGoogleLoyaltyObject(input: PassBuildInput): Record<string, 
     linksModuleData: { uris: [{ uri: `${PUBLIC_BASE_URL}/card/${input.serialNumber}?k=${webCardKey(input.serialNumber)}`, description: "Web card" }] },
     barcode: { type: "QR_CODE", value: input.serialNumber, alternateText: input.serialNumber },
     heroImage: input.design.logoUrl ? { sourceUri: { uri: input.design.logoUrl } } : undefined,
-    hexBackgroundColor: input.design.brandColor.replace("#", ""),
+    hexBackgroundColor: input.design.brandColor,
     _localized: localizedStrings(input),
     _origins: googleWalletOrigins(),
   };
@@ -127,11 +127,10 @@ export async function ensureGooglePass(input: PassBuildInput): Promise<void> {
       url: `${base}/loyaltyClass`, method: "POST",
       data: {
         id: classId(), programName: input.businessName, issuerName: input.businessName,
-        reviewStatus: "UNDER_REVIEW", hexBackgroundColor: input.design.brandColor.replace("#", ""),
+        reviewStatus: "UNDER_REVIEW", hexBackgroundColor: input.design.brandColor,
         ...(input.design.logoUrl ? { programLogo: { sourceUri: { uri: input.design.logoUrl }, contentDescription: { defaultValue: { language: input.defaultLocale, value: input.businessName } } } } : {}),
         linksModuleData: { uris: [{ uri: `${PUBLIC_BASE_URL}`, description: input.businessName }] },
         textModulesData: [{ id: "reward", header: "Reward", body: input.texts[input.defaultLocale]?.rewardDescription ?? "" }],
-        localizedStrings: undefined,
       },
     });
     logger.info("wallet.google.class_created", { classId: classId() });
