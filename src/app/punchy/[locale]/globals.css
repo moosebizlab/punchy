@@ -53,9 +53,13 @@ a { color: var(--pink-deep); }
 .container { width: min(100% - 40px, var(--container)); margin-inline: auto; }
 .stack { display: grid; gap: var(--gap); }
 .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(0, 320px), 1fr)); gap: var(--gap); }
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(0, 260px), 1fr)); gap: var(--gap); }
-.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(0, 220px), 1fr)); gap: var(--gap); }
+/* min(0, 320px) mixes a <number> with a <length> and is INVALID CSS: it made every
+   grid collapse to one full-width column (the "pricing boxes all over the place" bug). */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+@media (max-width: 1000px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); } }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -128,10 +132,11 @@ table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
 th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--line); }
 th { font-weight: 600; font-size: 0.88rem; color: var(--ink-soft); }
 .scroll-x { overflow-x: auto; }
-.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(0, 180px), 1fr)); gap: 16px; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 640px) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .metric { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 .metric strong { display: block; font: 700 2rem/1 var(--font-display); color: var(--pink-deep); }
-.dash { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; padding: 32px 0; }
+.dash { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--gap); padding: 32px 0; }
 .dash-nav { display: grid; gap: 8px; align-content: start; }
 .dash-nav a { padding: 8px 12px; border-radius: var(--radius-sm); text-decoration: none; color: var(--ink); }
 .dash-nav a:hover { background: var(--pink-soft); }
@@ -139,3 +144,62 @@ th { font-weight: 600; font-size: 0.88rem; color: var(--ink-soft); }
 .qr-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; width: fit-content; }
 .qr-box img { display: block; width: 220px; height: 220px; }
 .scanner-view { width: min(100%, 420px); aspect-ratio: 3/4; background: var(--ink); border-radius: var(--radius); display: grid; place-items: center; color: var(--pink-soft); }
+
+/* ── Landing art direction: real photographs, a stamp ledger, one pink field ── */
+.landing-hero { padding: 48px 0 72px; }
+.landing-hero .grid-2 { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); align-items: center; gap: var(--gap); }
+.landing-hero h1 { font-size: clamp(2.3rem, 4.3vw, 3.9rem); line-height: 1.02; letter-spacing: -0.03em; }
+.landing-hero .lede { font-size: 1.18rem; max-width: 44ch; }
+.hero-photo-frame { position: relative; border-radius: var(--radius); overflow: clip; background: var(--ink); color: var(--surface); }
+.hero-photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 5; }
+.hero-photo-frame .live-card { position: absolute; inset: auto 16px 16px 16px; }
+.photo { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+.photo-43 { aspect-ratio: 4 / 3; }
+.photo-11 { aspect-ratio: 1 / 1; }
+.photo-32 { aspect-ratio: 3 / 2; }
+.photo-caption { font-size: 0.8rem; color: var(--ink-soft); margin-top: 8px; }
+.field-pink { background: var(--pink); color: var(--ink); }
+.field-pink h2, .field-pink a { color: var(--ink); }
+.field-pink .btn-ghost { border-color: var(--ink); color: var(--ink); }
+.field-pink .btn-ghost:hover { background: var(--ink); color: var(--surface); }
+.field-pink .price-ledger, .field-pink .price-ledger * { color: var(--ink); }
+.field-pink .col-featured .plan-name { color: var(--pink-ink); }
+.field-ink { background: var(--ink); color: var(--surface); }
+.field-ink h2 { color: var(--surface); }
+.band { padding: 96px 0; }
+.band-tight { padding: 64px 0; }
+.section-head { max-width: 62ch; margin-bottom: 40px; }
+.section-head p { font-size: 1.08rem; color: var(--ink-soft); }
+.story-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: center; }
+.story-row.reverse > .story-copy { order: 2; }
+.story-copy h2 { font-size: clamp(1.8rem, 3.2vw, 2.8rem); }
+.story-copy p { font-size: 1.05rem; max-width: 46ch; }
+.feature-list { list-style: none; padding: 0; margin: 24px 0 0; }
+.feature-list li { padding: 12px 0; font-size: 1rem; }
+.feature-list li + li { border-top: none; }
+.price-ledger { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.price-ledger th, .price-ledger td { border: none; padding: 16px 16px; vertical-align: top; text-align: left; }
+.price-ledger thead th { font-size: 1rem; color: var(--ink); padding-bottom: 24px; }
+.price-ledger .plan-name { font: 700 1.5rem/1 var(--font-display); }
+.price-ledger .plan-price { font: 700 2.4rem/1 var(--font-display); margin: 16px 0 4px; }
+.price-ledger .plan-price small { font: 400 0.9rem/1 var(--font-body); color: var(--ink-soft); }
+.price-ledger .plan-note { font-size: 0.85rem; color: var(--ink-soft); min-height: 40px; }
+.price-ledger ul { list-style: none; padding: 0; margin: 16px 0 24px; }
+.price-ledger li { font-size: 0.9rem; padding: 8px 0; }
+.price-ledger .col-featured { background: var(--pink-soft); border-radius: var(--radius); }
+.price-ledger .col-featured .plan-name { color: var(--pink-ink); }
+.price-ledger .btn { font-size: 0.92rem; padding: 12px 20px; }
+.faq-list { display: grid; gap: 8px; }
+.faq-list details { background: var(--surface); border-radius: var(--radius-sm); padding: 20px 24px; }
+.faq-list summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; }
+.faq-list p { margin: 12px 0 0; color: var(--ink-soft); max-width: 70ch; }
+.credits { font-size: 0.76rem; color: var(--ink-soft); }
+@media (max-width: 900px) {
+  .landing-hero .grid-2, .story-row { grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+  .story-row.reverse > .story-copy { order: 0; }
+  .band { padding: 64px 0; }
+  .price-ledger, .price-ledger tbody, .price-ledger tr, .price-ledger td { display: block; width: 100%; }
+  .price-ledger thead { display: none; }
+  .price-ledger tr { margin-bottom: 16px; background: var(--surface); border-radius: var(--radius); padding: 12px; }
+  .price-ledger .col-featured { border-radius: var(--radius-sm); }
+}

@@ -100,7 +100,7 @@
           "f1": "2 tarjetas de lealtad",
           "f2": "Clientes ilimitados",
           "f3": "Todo lo de Inicio",
-          "f4": "Mensajes de cercanía",
+          "f4": "Mensajes de cercanía (próximamente)",
           "f5": "Analítica",
           "f6": "Contraseñas para el equipo"
         },
@@ -110,7 +110,7 @@
           "f1": "3 tarjetas de lealtad",
           "f2": "Campos de captura a elegir",
           "f3": "Gestión de clientes",
-          "f4": "Mensajes push ilimitados",
+          "f4": "Mensajes push ilimitados (próximamente)",
           "f5": "Exportar datos, ocultar «Impulsado por»",
           "f6": "Premios remotos"
         },
@@ -480,5 +480,41 @@
   "wallet": {
     "appleComingSoon": "Próximamente",
     "appleDisabled": "La compatibilidad con Apple Wallet llega pronto. Usa Google Wallet o la tarjeta web por ahora."
+  },
+  "staffPanel": {
+    "title": "Equipo y escáner",
+    "scanner": "Abrir el escáner del equipo",
+    "pin": "PIN del equipo",
+    "pinHint": "El equipo ingresa este PIN junto con el identificador del negocio para entrar al escáner.",
+    "reset": "Generar nuevo PIN",
+    "slug": "Identificador del negocio",
+    "note": "Comparte el enlace del escáner con tu equipo. Inician sesión con el identificador del negocio y el PIN."
+  },
+  "designerExtra": {
+    "collectPhone": "Pedir el teléfono (opcional)",
+    "collectBirthday": "Pedir la fecha de nacimiento (opcional)",
+    "birthdayHint": "Se usará para campañas de cumpleaños. Opcional y guardado con consentimiento."
+  },
+  "landingExtra": {
+    "photoNote": "Fotos de cafés y negocios locales",
+    "liveThing": "Toca un sello",
+    "comingSoon": "Próximamente",
+    "comingSoonNote": "Las promociones push, los mensajes de proximidad y las campañas automáticas están en el roadmap.",
+    "credits": "Fotografías de Unsplash",
+    "storyTitle": "Tu tarjeta, en su bolsillo",
+    "storyBody": "Sin descargar ninguna app. Los clientes guardan un pase real que se actualiza tras cada visita.",
+    "howTitle": "Tres pasos, sin instalar nada",
+    "scanTitle": "Un escaneo, un sello",
+    "scanBody": "El equipo escanea el pase en el mostrador. El saldo se actualiza en el teléfono del cliente al instante.",
+    "altHero": "Un latte sobre la mesa de un café",
+    "altCounter": "Un mostrador de café cálido con lámparas colgantes",
+    "altScan": "Un cliente pagando en el mostrador con el teléfono",
+    "altOwner": "Una comerciante local en su tienda",
+    "altPastry": "Un escaparate de pasteles en una panadería",
+    "altHands": "Manos sosteniendo una taza de café"
+  },
+  "joinExtra": {
+    "birthday": "Fecha de nacimiento (opcional)",
+    "birthdayHint": "Para enviarte una recompensa de cumpleaños."
   }
 }

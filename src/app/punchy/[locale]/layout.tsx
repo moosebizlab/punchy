@@ -33,16 +33,19 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const locale = raw as Locale;
   const h = await headers();
   const publicPath = h.get("x-punchy-public-path") ?? "/";
+  // QR-scanned customer flows get ONLY the card information: no nav, no footer.
+  const bare = /^\/(join|card)\//.test(publicPath);
   const messages = await getMessages(locale);
 
   return (
     <html lang={intlLocale[locale]}>
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <a href="#main" className="sr-only">{locale === defaultLocale ? "Skip" : "Aller"}</a>
-          <SiteHeader locale={locale} publicPath={publicPath} />
-          <main id="main">{children}</main>
-          <SiteFooter locale={locale} publicPath={publicPath} />
+          {bare ? <main id="main" className="bare-flow">{children}</main> : <>
+            <SiteHeader locale={locale} publicPath={publicPath} />
+            <main id="main">{children}</main>
+            <SiteFooter locale={locale} publicPath={publicPath} />
+          </>}
         </NextIntlClientProvider>
       </body>
     </html>

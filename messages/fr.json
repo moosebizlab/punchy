@@ -100,7 +100,7 @@
           "f1": "2 cartes de fidélité",
           "f2": "Clients illimités",
           "f3": "Tout ce qui est dans Départ",
-          "f4": "Messages de proximité",
+          "f4": "Messages de proximité (bientôt disponible)",
           "f5": "Analyses",
           "f6": "Mots de passe pour l'équipe"
         },
@@ -110,7 +110,7 @@
           "f1": "3 cartes de fidélité",
           "f2": "Champs de collecte au choix",
           "f3": "Gestion des clients",
-          "f4": "Messages poussés illimités",
+          "f4": "Messages poussés illimités (bientôt disponible)",
           "f5": "Export des données, sans « Propulsé par »",
           "f6": "Récompenses à distance"
         },
@@ -480,5 +480,41 @@
   "wallet": {
     "appleComingSoon": "Bientôt disponible",
     "appleDisabled": "La prise en charge d'Apple Wallet arrive bientôt. Utilisez Google Wallet ou la carte Web pour l'instant."
+  },
+  "staffPanel": {
+    "title": "Équipe et scanneur",
+    "scanner": "Ouvrir le scanneur de l'équipe",
+    "pin": "NIP de l'équipe",
+    "pinHint": "L'équipe saisit ce NIP avec l'identifiant du commerce pour accéder au scanneur.",
+    "reset": "Générer un nouveau NIP",
+    "slug": "Identifiant du commerce",
+    "note": "Partagez le lien du scanneur avec votre équipe. La connexion utilise l'identifiant du commerce et le NIP."
+  },
+  "designerExtra": {
+    "collectPhone": "Demander le numéro de téléphone (facultatif)",
+    "collectBirthday": "Demander la date de naissance (facultative)",
+    "birthdayHint": "Servira aux campagnes d'anniversaire. Facultatif et conservé avec le consentement."
+  },
+  "landingExtra": {
+    "photoNote": "Photos de cafés et commerces de quartier",
+    "liveThing": "Touchez un timbre",
+    "comingSoon": "Bientôt disponible",
+    "comingSoonNote": "Les promotions poussées, les messages de proximité et les campagnes automatisées sont au programme.",
+    "credits": "Photos provenant d'Unsplash",
+    "storyTitle": "Votre carte, dans leur poche",
+    "storyBody": "Aucune application à installer. Les clients ajoutent une vraie carte de portefeuille qui se met à jour après chaque visite.",
+    "howTitle": "Trois gestes, sans installation",
+    "scanTitle": "Un scan, un timbre",
+    "scanBody": "L'équipe scanne la carte au comptoir. Le solde se met à jour sur le téléphone du client pendant sa visite.",
+    "altHero": "Un café latte sur une table de café",
+    "altCounter": "Un comptoir de café chaleureux avec des lampes suspendues",
+    "altScan": "Un client payant au comptoir avec son téléphone",
+    "altOwner": "Une commerçante dans son magasin",
+    "altPastry": "Une vitrine de pâtisseries dans une boulangerie",
+    "altHands": "Des mains tenant une tasse de café"
+  },
+  "joinExtra": {
+    "birthday": "Date de naissance (facultative)",
+    "birthdayHint": "Pour vous offrir une récompense d'anniversaire."
   }
 }

@@ -43,7 +43,7 @@ async function findOrCreatePrice(productId: string, cents: number, interval: "mo
 }
 
 async function seed() {
-  for (const slug of PLAN_ORDER) {
+  for (const slug of PLAN_ORDER.filter((p) => p !== "ELITE")) {
     const plan = PLANS[slug];
     const productId = await upsertProduct(slug, `Punchy ${slug[0] + slug.slice(1).toLowerCase()}`);
     const monthly = await findOrCreatePrice(productId, plan.monthlyCad * 100, "month", slug);

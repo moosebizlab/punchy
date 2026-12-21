@@ -24,7 +24,7 @@ async function main() {
         create: {
           name: "Coffee Club", slug: "coffee-club", type: "STAMP",
           design: { brandColor: "#FF3D7F", backgroundColor: "#1B1B1F", foregroundColor: "#FFFFFF", labelColor: "#FFB8D0" },
-          rules: { type: "STAMP", stampsRequired: 10, pointsPerVisit: 1, rewardTiers: [] },
+          rules: { type: "STAMP", stampsRequired: 10, pointsPerVisit: 1, collectBirthday: true, collectPhone: false, rewardTiers: [] },
           defaultLocale: "en",
         },
       },

@@ -100,7 +100,7 @@
           "f1": "2 loyalty cards",
           "f2": "Unlimited customers",
           "f3": "Everything in Starter",
-          "f4": "Store proximity messages",
+          "f4": "Store proximity messages (coming soon)",
           "f5": "Analytics",
           "f6": "Staff passwords"
         },
@@ -110,7 +110,7 @@
           "f1": "3 loyalty cards",
           "f2": "Customer collection fields",
           "f3": "Customer management",
-          "f4": "Unlimited push messages",
+          "f4": "Unlimited push messages (coming soon)",
           "f5": "Data export, hide \"Powered by\"",
           "f6": "Remote rewards"
         },
@@ -480,5 +480,41 @@
   "wallet": {
     "appleComingSoon": "Coming soon",
     "appleDisabled": "Apple Wallet support is coming soon. Use Google Wallet or the web card for now."
+  },
+  "staffPanel": {
+    "title": "Staff & scanner",
+    "scanner": "Open staff scanner",
+    "pin": "Staff PIN",
+    "pinHint": "Staff enter this PIN with the business slug to sign in to the scanner.",
+    "reset": "Generate new PIN",
+    "slug": "Business slug",
+    "note": "Share the scanner link with your team. They sign in with the business slug and PIN."
+  },
+  "designerExtra": {
+    "collectPhone": "Ask customers for a phone number (optional)",
+    "collectBirthday": "Ask customers for their birthday (optional)",
+    "birthdayHint": "Used for birthday campaigns later. Optional, stored with consent."
+  },
+  "landingExtra": {
+    "photoNote": "Photos of local cafés and shops",
+    "liveThing": "Tap a stamp",
+    "comingSoon": "Coming soon",
+    "comingSoonNote": "Push promos, proximity messages and automated campaigns are on the roadmap.",
+    "credits": "Photography from Unsplash",
+    "storyTitle": "Your card, in their pocket",
+    "storyBody": "No app to download. Customers save a real wallet pass and see it update after every visit.",
+    "howTitle": "Three moves, no install",
+    "scanTitle": "One scan, one stamp",
+    "scanBody": "Staff scan the pass at the counter. The balance updates on the customer's phone while they're still there.",
+    "altHero": "A latte on a café table",
+    "altCounter": "A warm café counter with pendant lamps",
+    "altScan": "A customer paying at the counter with a phone",
+    "altOwner": "A local shop owner in their store",
+    "altPastry": "A display of pastries in a bakery",
+    "altHands": "Hands holding a cup of coffee"
+  },
+  "joinExtra": {
+    "birthday": "Birthday (optional)",
+    "birthdayHint": "So we can send you a birthday reward."
   }
 }

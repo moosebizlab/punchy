@@ -23,6 +23,8 @@ export function DesignerClient({ locale, csrf, card, brandColor, cardCount, card
   const [type, setType] = useState(card?.type ?? "STAMP");
   const [required, setRequired] = useState(Number(card?.rules.stampsRequired ?? 10));
   const [ppv, setPpv] = useState(Number(card?.rules.pointsPerVisit ?? 1));
+  const [collectBirthday, setCollectBirthday] = useState(card?.rules.collectBirthday !== false);
+  const [collectPhone, setCollectPhone] = useState(card?.rules.collectPhone === true);
   const [textLocale, setTextLocale] = useState<Locale>(locale);
   const [texts, setTexts] = useState(card?.texts ?? {});
   const [message, setMessage] = useState("");
@@ -66,6 +68,8 @@ export function DesignerClient({ locale, csrf, card, brandColor, cardCount, card
               <select id="dtype" value={type} onChange={(e) => setType(e.target.value)}>{Object.entries(labels.types).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
             {type === "STAMP" && <div className="field"><label className="label" htmlFor="dreq">{t("stampsRequired")}</label><input id="dreq" type="number" min={2} max={50} value={required} onChange={(e) => setRequired(Number(e.target.value))} /></div>}
             {type === "POINTS" && <div className="field"><label className="label" htmlFor="dppv">{t("pointsPerVisit")}</label><input id="dppv" type="number" min={1} value={ppv} onChange={(e) => setPpv(Number(e.target.value))} /></div>}
+            <div className="field"><label className="row" style={{ alignItems: "flex-start", gap: 10 }}><input type="checkbox" checked={collectBirthday} onChange={(e) => setCollectBirthday(e.target.checked)} style={{ marginTop: 4, width: 18 }} /><span>{t("collectBirthday")}</span></label><p className="hint">{t("birthdayHint")}</p></div>
+            <div className="field"><label className="row" style={{ alignItems: "flex-start", gap: 10 }}><input type="checkbox" checked={collectPhone} onChange={(e) => setCollectPhone(e.target.checked)} style={{ marginTop: 4, width: 18 }} /><span>{t("collectPhone")}</span></label></div>
           </>}
           {tab === 2 && <>
             <div className="field"><label className="label" htmlFor="tlang">{t("localizedTexts")}</label>

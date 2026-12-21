@@ -14,6 +14,7 @@ export default async function DesignerPage({ params }: { params: Promise<{ local
   const t = await getTranslations({ locale: locale as Locale, namespace: "designer" });
   const on = await getTranslations({ locale: locale as Locale, namespace: "onboarding" });
   const common = await getTranslations({ locale: locale as Locale, namespace: "common" });
+  const dx = await getTranslations({ locale: locale as Locale, namespace: "designerExtra" });
   const cards = await prisma.card.findMany({ where: { businessId: ctx.business.id }, include: { texts: true } });
   const csrf = await csrfTokenForForm();
   const card = cards[0];
@@ -38,6 +39,7 @@ export default async function DesignerPage({ params }: { params: Promise<{ local
       downloadPoster: t("downloadPoster"), copyLink: t("copyLink"), save: t("save"), saved: t("saved"),
       cardLimitReached: t("cardLimitReached"), preview: t("preview"),
       types: { STAMP: on("types.STAMP"), POINTS: on("types.POINTS"), MEMBERSHIP: on("types.MEMBERSHIP") },
+      collectBirthday: dx("collectBirthday"), collectPhone: dx("collectPhone"), birthdayHint: dx("birthdayHint"),
       copy: common("copy"), copied: common("copied"), download: common("download"), error: common("error"),
     }}
   />;

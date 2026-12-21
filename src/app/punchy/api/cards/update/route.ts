@@ -17,6 +17,8 @@ const schema = z.object({
   labelColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   stampsRequired: z.number().int().min(2).max(50),
   pointsPerVisit: z.number().int().min(1).max(100),
+  collectBirthday: z.boolean().default(true),
+  collectPhone: z.boolean().default(false),
   texts: z.record(z.string(), z.object({ headerTitle: z.string().max(200), rewardDescription: z.string().max(500), terms: z.string().max(1000) })),
   locale: localeSchema,
 });
@@ -46,7 +48,7 @@ export async function POST(request: Request) {
     data: {
       name: d.name, type: d.type,
       design: { brandColor: d.brandColor, backgroundColor: d.backgroundColor, foregroundColor: d.foregroundColor, labelColor: d.labelColor },
-      rules: { ...(card.rules as object), type: d.type, stampsRequired: d.stampsRequired, pointsPerVisit: d.pointsPerVisit },
+      rules: { ...(card.rules as object), type: d.type, stampsRequired: d.stampsRequired, pointsPerVisit: d.pointsPerVisit, collectBirthday: d.collectBirthday, collectPhone: d.collectPhone },
     },
   });
   for (const [loc, text] of Object.entries(d.texts)) {

@@ -14,6 +14,7 @@ export default async function JoinPage({ params }: { params: Promise<{ locale: s
   if (!card) notFound();
   const t = await getTranslations({ locale, namespace: "join" });
   const common = await getTranslations({ locale, namespace: "common" });
+  const jx = await getTranslations({ locale, namespace: "joinExtra" });
   const csrf = await csrfTokenForForm();
   const rules = card.rules as Record<string, unknown>;
   const text = card.texts.find((x) => x.locale === locale) ?? card.texts.find((x) => x.locale === card.defaultLocale);
@@ -34,7 +35,7 @@ export default async function JoinPage({ params }: { params: Promise<{ locale: s
             <div className="field"><label className="label" htmlFor="jname">{common("name")}</label><input id="jname" name="name" type="text" required /></div>
             <div className="field"><label className="label" htmlFor="jemail">{common("email")}</label><input id="jemail" name="email" type="email" required /></div>
             {rules.collectPhone === true && <div className="field"><label className="label" htmlFor="jphone">{common("phone")} <span className="hint">({common("optional")})</span></label><input id="jphone" name="phone" type="text" /></div>}
-            {rules.collectBirthday === true && <div className="field"><label className="label" htmlFor="jbday">{common("birthday")} <span className="hint">({common("optional")})</span></label><input id="jbday" name="birthday" type="date" /></div>}
+            {(rules.collectBirthday !== false) && <div className="field"><label className="label" htmlFor="jbday">{jx("birthday")}</label><input id="jbday" name="birthday" type="date" /><p className="hint">{jx("birthdayHint")}</p></div>}
             <div className="field">
               <label className="row" style={{ alignItems: "flex-start", gap: 10 }}>
                 <input type="checkbox" name="marketingConsent" value="1" style={{ marginTop: 4 }} />

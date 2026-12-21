@@ -17,7 +17,9 @@ export default async function SettingsPage({ params, searchParams }: {
   const t = await getTranslations({ locale: locale as Locale, namespace: "dashboard.settings" });
   const b = await getTranslations({ locale: locale as Locale, namespace: "billing" });
   const st = await getTranslations({ locale: locale as Locale, namespace: "billing.statuses" });
+  const sp = await getTranslations({ locale: locale as Locale, namespace: "staffPanel" });
   const csrf = await csrfTokenForForm();
+  const prefix = locale === "en" ? "" : `/${locale}`;
   const sub = await prisma.subscription.findUnique({ where: { businessId: ctx.business.id } });
   const staff = await prisma.staffMember.findFirst({ where: { businessId: ctx.business.id } });
   return (
@@ -35,7 +37,7 @@ export default async function SettingsPage({ params, searchParams }: {
             <input type="hidden" name="csrf" value={csrf} />
             <input type="hidden" name="locale" value={stripeLocale[locale as Locale]} />
             <label className="sr-only" htmlFor="plan">{b("subscribeTitle")}</label>
-            <select id="plan" name="plan">{PLAN_ORDER.map((p) => <option key={p} value={p}>{p} · {formatMoney(PLANS[p].monthlyCad, locale as Locale)}</option>)}</select>
+            <select id="plan" name="plan">{PLAN_ORDER.filter((p) => p !== "ELITE").map((p) => <option key={p} value={p}>{p} · {formatMoney(PLANS[p].monthlyCad, locale as Locale)}</option>)}</select>
             <select name="interval"><option value="monthly">{b("monthly")}</option><option value="annual">{b("annual")}</option></select>
             <button className="btn btn-primary" type="submit">{t("subscribe")}</button>
           </form>
@@ -57,8 +59,18 @@ export default async function SettingsPage({ params, searchParams }: {
           <h3 style={{ marginTop: 26 }}>{ctx.business.name}</h3>
           <p className="small muted">{ctx.business.slug}</p>
           <p className="small">{staff?.name ?? ""}</p>
-          <PinReset label={t("save")} />
+          <PinReset label={sp("reset")} />
         </div>
+      </div>
+      <div className="surface" style={{ marginTop: 24 }}>
+        <h3>{sp("title")}</h3>
+        <p className="muted">{sp("note")}</p>
+        <div className="row" style={{ marginTop: 12 }}>
+          <a className="btn btn-primary" href={`${prefix}/scan`}>{sp("scanner")}</a>
+          <PinReset label={sp("reset")} />
+        </div>
+        <p className="small" style={{ marginTop: 14 }}>{sp("slug")}: <strong>{ctx.business.slug}</strong></p>
+        <p className="hint">{sp("pinHint")}</p>
       </div>
     </>
   );
