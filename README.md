@@ -1,0 +1,341 @@
+# Punchy — digital loyalty cards by chicle.ca
+
+Punchy is a multi-tenant SaaS for local businesses: owners design a loyalty card, customers
+save it to Apple Wallet or Google Wallet with no app download, and staff reward visits by
+scanning the pass QR. Wallet passes update live after every scan.
+
+This repository is **Phase 1 (MVP)**, in English, Canadian French and Latin American Spanish.
+
+> Hosting note: `app.chicle.ca` is the existing Chicle Studio **Laravel/Inertia app on Linode**.
+> Punchy is a standalone Next.js app so the Studio product stays untouched. The Next.js
+> middleware still implements the full host-rewrite/redirect contract; the production
+> `app.chicle.ca/punchy/*` 301 is one nginx (or Cloudflare) rule documented below.
+
+---
+
+## 1. Stack
+
+| Concern | Choice |
+| --- | --- |
+| Framework | Next.js 16 App Router + TypeScript + Tailwind 4 |
+| Hosting | Vercel (both domains attached to the same project) |
+| Database | PostgreSQL (Neon / Supabase) via Prisma 6, migrations committed |
+| i18n | next-intl, `en` / `fr` (fr-CA) / `es` (es-419), CI key-parity gate |
+| Owner auth | email + password (bcrypt) and Google OAuth; JWS sessions in host-only cookies |
+| Staff auth | bcrypt-hashed PIN, separate host-only session |
+| Apple Wallet | `passkit-generator`, PassKit web service, APNs push |
+| Google Wallet | Wallet Objects API (`loyaltyClass`/`loyaltyObject`), service-account JWT |
+| Email | Resend (log-mode fallback for local dev) |
+| Storage | S3-compatible (local FS adapter for dev) |
+| Billing | Stripe Billing / Checkout / Customer Portal / Stripe Tax, CAD |
+| Jobs | Vercel Cron (`/api/cron/subscriptions`, daily) |
+| Observability | structured JSON logs + optional Sentry (`instrumentation.ts`) |
+| Tests | Vitest (unit) + a Postgres integration suite |
+
+---
+
+## 2. Architecture: URLs, hosts, cookies
+
+The public domain is **https://punchy.chicle.ca**. Canonical URLs never contain `/punchy`.
+
+```
+punchy.chicle.ca/                -> (rewrite) /punchy/en/
+punchy.chicle.ca/fr/pricing      -> (rewrite) /punchy/fr/pricing
+punchy.chicle.ca/es/join/coffee  -> (rewrite) /punchy/es/join/coffee
+punchy.chicle.ca/api/stripe/webhook -> (rewrite) /punchy/api/stripe/webhook
+app.chicle.ca/punchy/*           -> 301 https://punchy.chicle.ca/*
+```
+
+- `src/middleware.ts` is the single chain: canonical 301 → `/punchy` rewrite → locale
+  negotiation (saved `punchy_locale` cookie → `Accept-Language` → `en`). `en` has no prefix;
+  `/fr` and `/es` do. No `basePath` is set anywhere, so the rest of `app.chicle.ca` is unaffected.
+- `/api/*`, `/sitemap.xml`, `/robots.txt` and `/manifest.webmanifest` are also rewritten under
+  `/punchy/*` internally, so the public webhook URL works while all code lives in one folder.
+- **Every absolute URL** (emails, QR codes, join links, Apple `webServiceURL`, Google Wallet
+  origins, Stripe success/cancel/return, webhook endpoint, canonical/hreflang/sitemap) comes from
+  the single `PUBLIC_BASE_URL` env var through `src/lib/urls.ts`. Apple bakes `webServiceURL` into
+  the first issued pass, so set `PUBLIC_BASE_URL` correctly **before** issuing any pass.
+- Cookies (`punchy_owner_session`, `punchy_staff_session`, `punchy_csrf`, `punchy_locale`) are
+  written without a `Domain` attribute → **host-only** for punchy.chicle.ca. Session cookies are
+  httpOnly, SameSite=Lax, Secure on HTTPS.
+- `metadata` (canonical + hreflang), `/sitemap.xml`, `/robots.txt` and the PWA manifest are
+  generated from `PUBLIC_BASE_URL`.
+
+### Data isolation
+Every tenant-owned Prisma row carries `businessId`. All mutations resolve the business from the
+signed session and re-check `businessId` in the query. `entitlements(business)` in
+`src/lib/entitlements.ts` is the central authority for plan limits; it is called by every
+server-side mutation, never only in the UI. Reward writes go through `recordAction()` in
+`src/lib/rewards-db.ts`: a Serializable transaction, unique idempotency key, 20s cooldown,
+`AuditLog` row, and P2034 retry. Wallet pushes happen outside the transaction (best effort).
+
+### Card types
+`STAMP` (buy 9, 10th free, resets on redeem), `POINTS` (per visit / per dollar, reward tiers),
+`MEMBERSHIP` (static member ID, optional tier/expiry). Card text is stored per locale in
+`CardText` with fallback to `card.defaultLocale`; Apple `.lproj/pass.strings` and Google
+localized strings are generated from the same rows.
+
+---
+
+## 3. Accounts you must create (owner actions)
+
+| # | Account | What you need from it |
+| --- | --- | --- |
+| 1 | Apple Developer Program | Team ID, Pass Type ID, Pass certificate (P12 → PEM), WWDR G4 cert, APNs Auth Key (.p8) + Key ID |
+| 2 | Google Pay & Wallet Console + GCP | Issuer ID, service-account email + private key, Wallet Objects API enabled, publishing access |
+| 3 | Stripe | test-mode secret/publishable/webhook keys, Stripe Tax registration, seeded price IDs, portal config |
+| 4 | Resend | API key + verified sending domain (SPF/DKIM) |
+| 5 | Neon or Supabase | `DATABASE_URL` + `DIRECT_URL`; prefer a Canadian region for PIPEDA |
+| 6 | S3-compatible bucket | Supabase Storage / Cloudflare R2 for logos (or use the local adapter) |
+| 7 | Vercel | project with both domains attached, env vars per environment, Cron enabled |
+| 8 | Google Cloud OAuth client | owner Google sign-in client ID/secret + redirect URI |
+| 9 | Sentry (optional) | DSN |
+
+---
+
+## 4. Local setup
+
+Requirements: Node 22+, npm, Docker (for a local Postgres), Stripe CLI for webhook testing.
+
+```bash
+git clone <this repo> punchy && cd punchy
+npm install
+cp .env.example .env.local          # fill in the values below
+docker run -d --name punchy-postgres \
+  -e POSTGRES_USER=punchy -e POSTGRES_PASSWORD=punchy -e POSTGRES_DB=punchy \
+  -p 5432:5432 postgres:16-alpine
+export DATABASE_URL='postgresql://punchy:punchy@localhost:5432/punchy?schema=public'
+export DIRECT_URL="$DATABASE_URL"
+npm run db:generate
+npm run db:migrate                 # or npm run db:deploy for a committed migration
+npm run db:seed                   # demo business, owner, staff PIN, stamp card
+npm run dev                       # http://localhost:3000/punchy/en (or use the Host header below)
+```
+
+Local dev adapters (`WALLETS_MODE=mock`, `EMAIL_MODE=log`, `STORAGE_BACKEND=local`) let the
+entire flow run without Apple/Google/Stripe/Resend credentials. Mock wallet downloads are
+explicitly **not** installable `.pkpass` files (the response carries
+`x-punchy-installable-pass: false`); emails are written to structured logs.
+
+To exercise the real host contract locally:
+
+```bash
+curl -H 'Host: punchy.chicle.ca' http://127.0.0.1:3000/            # 200, rewritten
+curl -I -H 'Host: punchy.chicle.ca' http://127.0.0.1:3000/fr/       # 308 -> /fr (trailing slash)
+curl -I -H 'Host: app.chicle.ca'  http://127.0.0.1:3000/punchy/fr/pricing  # 301 canonical
+```
+
+### Verification commands
+```bash
+npm run i18n:check       # fails if any locale is missing a key
+npm run typecheck
+npm test                 # 28 unit tests
+npm run test:integration # requires DATABASE_URL/DIRECT_URL; real Postgres reward-write suite
+npm run build
+npm run verify           # all of the above except integration
+```
+CI should run `npm run verify` and `npm run test:integration` against a service Postgres.
+
+---
+
+## 5. Environment variables (all of them)
+
+The authoritative, commented list is `.env.example`. Never commit real keys.
+
+| Group | Variables |
+| --- | --- |
+| Core / domains | `PUBLIC_BASE_URL`, `PUNCHY_HOST`, `APP_CHICLE_HOST`, `NODE_ENV`, `SESSION_SECRET`, `PASS_TOKEN_SECRET`, `CRON_SECRET`, `LOG_LEVEL` |
+| Database | `DATABASE_URL` (pooled), `DIRECT_URL` (migrations) |
+| Owner auth | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` |
+| Apple Wallet | `APPLE_PASS_TYPE_IDENTIFIER`, `APPLE_TEAM_IDENTIFIER`, `APPLE_ORGANIZATION_NAME`, `APPLE_PASS_CERT_P12_BASE64`, `APPLE_PASS_CERT_PASSWORD`, `APPLE_PASS_SIGNER_CERT_BASE64`, `APPLE_PASS_SIGNER_KEY_BASE64`, `APPLE_WWDR_CERT_BASE64`, `APPLE_APNS_KEY_ID`, `APPLE_APNS_PRIVATE_KEY_BASE64`, `APPLE_APNS_TOPIC`, `APPLE_APNS_ENVIRONMENT` |
+| Google Wallet | `GOOGLE_WALLET_ISSUER_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY_BASE64`, `GOOGLE_WALLET_CLASS_SUFFIX` |
+| Email | `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_REPLY_TO`, `EMAIL_MODE` |
+| Storage | `STORAGE_BACKEND`, `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_PUBLIC_BASE_URL` |
+| Stripe | `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_TRIAL_DAYS`, `STRIPE_GRACE_DAYS`, `STRIPE_AUTOMATIC_TAX`, `STRIPE_WELCOME_PROMO_CODE_ID`, `STRIPE_PORTAL_CONFIGURATION_ID`, `STRIPE_PRICE_{STARTER,GROWTH,PRO,ELITE}_{MONTHLY,ANNUAL}` (8 IDs) |
+| Rate limiting | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (optional; DB fallback) |
+| Observability | `SENTRY_DSN`, `SENTRY_ENVIRONMENT` |
+| Dev adapters | `WALLETS_MODE=mock|live`, `EMAIL_MODE`, `STORAGE_BACKEND` |
+
+`SESSION_SECRET` and `PASS_TOKEN_SECRET` must each be 32+ random bytes
+(`openssl rand -base64 48`). Rotating `PASS_TOKEN_SECRET` invalidates existing passes.
+
+---
+
+## 6. Domain / DNS / Vercel setup
+
+1. In Vercel → Project → Settings → Domains, add **both** `punchy.chicle.ca` and
+   `app.chicle.ca` (attaching the second hostname to the same project is what makes the
+   middleware see both hosts; do this only if you have intentionally moved the Studio app —
+   on the current Linode deployment `app.chicle.ca` must keep pointing at Linode).
+2. DNS (Cloudflare or your registrar): `punchy  CNAME  cname.vercel-dns.com`.
+   Keep `app.chicle.ca` → Linode `172.105.11.34`.
+3. Since `app.chicle.ca` is served by the Linode nginx today, add the canonical 301 there:
+   ```
+   location ^~ /punchy {
+       return 301 https://punchy.chicle.ca$request_uri;
+   }
+   ```
+   (strip the leading `/punchy`: `location ^~ /punchy/ { rewrite ^/punchy/?(.*)$ https://punchy.chicle.ca/$1 permanent; }`),
+   reload nginx, and verify `curl -I https://app.chicle.ca/punchy/fr/pricing` →
+   `301 https://punchy.chicle.ca/fr/pricing`. Alternatively use a Cloudflare bulk redirect rule.
+4. Set every env var above in Vercel for Production, Preview and Development. Use
+   `PUBLIC_BASE_URL=https://punchy.chicle.ca` in Production; a preview URL in Preview.
+5. `vercel.json` declares the daily Cron (`/api/cron/subscriptions`). Vercel sends
+   `Authorization: Bearer $CRON_SECRET`; the handler rejects anything else.
+6. Deploy; verify `/`, `/fr`, `/es`, `/sitemap.xml`, `/robots.txt`,
+   `/manifest.webmanifest`, `/api/stripe/webhook` (expect 400 without a signature), and
+   the canonical/hreflang tags in `<head>`.
+
+---
+
+## 7. Apple Developer setup
+
+1. Apple Developer Program → Certificates, Identifiers & Profiles → **Pass Type IDs**:
+   create `pass.ca.chicle.punchy.loyalty` (this is `APPLE_PASS_TYPE_IDENTIFIER` and
+   `APPLE_APNS_TOPIC`). Note the **Team ID** (`APPLE_TEAM_IDENTIFIER`).
+2. Create a **Pass Type ID certificate** for it, download the `.p12`, and download the
+   **Apple WWDR (G4) certificate**. `passkit-generator` needs PEM cert/key + WWDR:
+   ```bash
+   openssl pkcs12 -in pass.p12 -clcerts -nokeys -out signer-cert.pem
+   openssl pkcs12 -in pass.p12 -nocerts -nodes  -out signer-key.pem
+   base64 -w0 signer-cert.pem   # -> APPLE_PASS_SIGNER_CERT_BASE64
+   base64 -w0 signer-key.pem    # -> APPLE_PASS_SIGNER_KEY_BASE64
+   base64 -w0 AppleWWDRCA.cer   # -> APPLE_WWDR_CERT_BASE64 (convert DER to PEM first)
+   ```
+3. Keys → create an **APNs Auth Key** (.p8), note its Key ID; base64 it into
+   `APPLE_APNS_PRIVATE_KEY_BASE64`. Use `APPLE_APNS_ENVIRONMENT=sandbox` for dev builds.
+4. Set `WALLETS_MODE=live` and all Apple vars. The first issued pass will contain
+   `webServiceURL = https://punchy.chicle.ca/api/passkit/v1` — verify with
+   `curl /api/wallet/download?... | jq .webServiceURL` (mock) or unzip the `.pkpass`.
+5. PassKit web service endpoints under `/api/passkit/v1`:
+   `POST/DELETE /devices/{deviceId}/registrations/{passType}/{serial}`,
+   `GET /devices/{deviceId}/registrations/{passType}?passesUpdatedSince=`,
+   `GET /passes/{passType}/{serial}` (requires `Authorization: ApplePass <token>`), `POST /log`.
+   After a scan, `pushApplePass()` sends a silent APNs push to registered devices; Apple then
+   calls the GET endpoint to fetch the rebuilt pass. Localized text lives in
+   `en.lproj`, `fr.lproj`, `es.lproj` → `pass.strings`.
+
+---
+
+## 8. Google Wallet setup
+
+1. [Google Pay & Wallet Console](https://pay.google.com/business/console) → create an issuer
+   account, note the **Issuer ID**, enable the **Wallet Objects API** in the linked GCP project.
+2. Create a **service account** with a JSON key; grant it access in the Wallet Console
+   (`GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY_BASE64`).
+3. Allowed origins = `punchy.chicle.ca` (derived automatically from `PUBLIC_BASE_URL`).
+4. `buildGoogleSaveUrl()` signs the `savetowallet` JWT (RS256) with the service key and
+   redirects to `https://pay.google.com/gp/v/save/<jwt>`. `updateGoogleObject()` PATCHes the
+   `loyaltyObject` after every scan (Google has no push).
+5. Test mode allows a limited set of test users; request **publishing access** before going live.
+6. `GOOGLE_WALLET_CLASS_SUFFIX` forms the Loyalty Class id: `<issuerId>.<suffix>`.
+
+---
+
+## 9. Stripe setup
+
+### Products and prices
+```bash
+# TEST MODE FIRST: use sk_test_...
+npm run stripe:seed
+```
+The script is idempotent (searches products by `metadata.punchy_plan` and reuses prices).
+It creates four products, monthly and annual (10× monthly = 2 months free) CAD prices:
+
+| Plan | Monthly | Annual | Key limits |
+| --- | --- | --- | --- |
+| Starter | CA$12 | CA$120 | 1 card, 100 customers, custom design, analytics, staff passwords |
+| Growth | CA$24 | CA$240 | 2 cards, unlimited customers, proximity messages |
+| Pro | CA$42 | CA$420 | 3 cards, collection fields, unlimited push, export, hide "Powered by", remote rewards |
+| Elite | CA$89 | CA$890 | 10 cards, automated messages, SMS option, API access |
+
+It also creates the "10% off 3 months" coupon + `WELCOME10` promotion code. Paste the eight
+`STRIPE_PRICE_*` IDs and `STRIPE_WELCOME_PROMO_CODE_ID` into `.env.local` / Vercel. Never
+hardcode price IDs in code — `src/lib/plans.ts` reads them from env.
+
+### Trial and billing
+- Signup creates a Stripe **Customer** (no card) and a local `TRIALING` subscription with
+  `trialEndsAt = now + 7 days`. `entitlements()` grants **Pro-level** access during the trial.
+- Dashboard shows a persistent translated "X days left in your trial" banner + Subscribe.
+- Checkout uses `payment_method_collection: 'if_required'`,
+  `subscription_data.trial_settings.end_behavior.missing_payment_method = 'cancel'`,
+  `automatic_tax.enabled = true`, `locale` from the owner's language, and
+  `subscription_data.trial_end = original trialEndsAt` so the trial **does not restart**.
+- Webhook: `https://punchy.chicle.ca/api/stripe/webhook`, signature verified, event IDs stored
+  in `ProcessedStripeEvent` for idempotency. Handles `checkout.session.completed`,
+  `customer.subscription.created/updated/deleted/trial_will_end`, `invoice.paid`,
+  `invoice.payment_failed`. `trial_will_end` emails the owner in their saved language.
+- State machine: `TRIALING → ACTIVE → PAST_DUE (7-day grace, warning email) → EXPIRED/CANCELED`.
+  Expired = read-only: existing wallet cards still show, rewarding is blocked, owner sees a
+  reactivate prompt. No data is ever deleted.
+- Customer Portal (`/api/stripe/portal`) handles upgrades, downgrades, invoices, payment method
+  and cancellation. Stripe Checkout/Portal get `locale` = `en`/`fr`/`es`.
+- Stripe Tax must be enabled with a Canadian GST/HST/PST registration in the Stripe dashboard
+  (owner action). Prices are shown in CAD with taxes noted.
+
+### Webhook testing locally
+```bash
+stripe login
+stripe listen --forward-to localhost:3000/punchy/api/stripe/webhook   # direct internal path
+# or, with the host contract:
+stripe listen --forward-to localhost:3000/api/stripe/webhook --headers Host:punchy.chicle.ca
+# copy the printed whsec_... into STRIPE_WEBHOOK_SECRET
+stripe trigger customer.subscription.trial_will_end
+stripe trigger invoice.payment_failed
+stripe trigger checkout.session.completed
+```
+The handler records every event id; replaying the same event returns `duplicate: true` and does
+nothing. Test cards: `4242 4242 4242 4242` (success), `4000 0000 0000 0341` (fails).
+
+### Switching to live mode — checklist
+1. Complete Stripe account activation + Tax registrations in live mode.
+2. `npm run stripe:seed` with a `sk_live_...` key and `STRIPE_ALLOW_LIVE_SEED=1` (the script
+   refuses live keys without that explicit flag).
+3. Replace **all** `STRIPE_PRICE_*` IDs, `STRIPE_WELCOME_PROMO_CODE_ID`, `STRIPE_SECRET_KEY`,
+   `STRIPE_PUBLISHABLE_KEY` in Vercel Production.
+4. Create a **new live webhook endpoint** with the same events; put the new `whsec_...` in
+   `STRIPE_WEBHOOK_SECRET`. Delete/disable the test endpoint.
+5. Configure the Customer Portal in live mode; set `STRIPE_PORTAL_CONFIGURATION_ID` if used.
+6. Verify a real CA$ charge, a trial end, a failed payment + grace, and a cancellation on a test
+   business before onboarding customers. Never reuse test price IDs in live mode.
+
+---
+
+## 10. Compliance (Canada)
+
+- **CASL**: marketing consent checkbox is unchecked by default on the join form; we store
+  `consentTimestamp`, `consentSource` and the consent text. Every marketing email includes an
+  unsubscribe link (`/api/privacy/unsubscribe?token=...`).
+- **PIPEDA**: privacy policy and terms in all three languages; export
+  (`/api/privacy/export?token=...`) and deletion (`POST /api/privacy/delete`) endpoints;
+  deletion anonymizes personal fields while keeping anonymous transaction totals.
+- **Data location**: documented in the privacy policy — PostgreSQL region from your Neon/Supabase
+  project (prefer `ca-central-1`), Stripe for payments, Resend for email. State the actual region
+  in your deployment doc before launch.
+- **Quebec / French**: fr-CA is a full first-class experience (customer pages, dashboard,
+  emails, wallet strings, poster PDF, terms). `npm run i18n:check` fails CI on any missing key.
+- Prices are CAD with GST/HST/PST noted and calculated by Stripe Tax.
+
+---
+
+## 11. Deployment on Vercel
+
+```bash
+npm run verify
+vercel --prod      # or push to the connected Git branch
+```
+Post-deploy checks: `/`, `/fr`, `/es`, `canonical`/`hreflang` tags, sitemap, robots, manifest,
+`Host: punchy.chicle.ca` rewrite, `app.chicle.ca/punchy/*` 301, webhook 400 without signature,
+Cron endpoint 401 without `CRON_SECRET`.
+
+---
+
+## 12. Roadmap
+
+- **Phase 2**: push messages in each customer's language, geofence proximity messages, CSV
+  export, multiple locations UI, branded email receipts.
+- **Phase 3**: automated birthday/win-back messages, Twilio SMS, API keys + webhooks, NFC tags.
+
+The Prisma schema already carries `Location`, `Message`, `Reward` and `AuditLog` for those phases.
+
+`TESTING.md` contains the manual QA script in EN/FR/ES.
