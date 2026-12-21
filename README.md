@@ -252,8 +252,16 @@ complete the steps below and set `APPLE_WALLET_ENABLED=true` in `/opt/chicle/pun
 
 1. [Google Pay & Wallet Console](https://pay.google.com/business/console) → create an issuer
    account, note the **Issuer ID**, enable the **Wallet Objects API** in the linked GCP project.
-2. Create a **service account** with a JSON key; grant it access in the Wallet Console
-   (`GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY_BASE64`).
+2. Create a **service account** with a JSON key; grant it access in the Wallet Console.
+   An OAuth *installed app* `client_secret_*.json` (like the one downloaded for project
+   `chiclestudio`) is NOT enough: the "Add to Google Wallet" save link is a JWT that must be
+   signed with the service account's RS256 private key. Turn the key into env values with:
+   ```
+   npm run wallet:credentials -- /path/to/service-account.json <issuerId>
+   ```
+   (writes `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY_BASE64`,
+   `GOOGLE_WALLET_ISSUER_ID` to `.env.local`, 0600; on the Linode pass
+   `/opt/chicle/punchy/.env` as the third argument, then recreate the `punchy` container).
 3. Allowed origins = `punchy.chicle.ca` (derived automatically from `PUBLIC_BASE_URL`).
 4. `buildGoogleSaveUrl()` signs the `savetowallet` JWT (RS256) with the service key and
    redirects to `https://pay.google.com/gp/v/save/<jwt>`. `updateGoogleObject()` PATCHes the

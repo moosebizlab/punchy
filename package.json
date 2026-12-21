@@ -17,6 +17,7 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx scripts/seed.ts",
     "stripe:seed": "tsx scripts/stripe-seed.ts",
+    "wallet:credentials": "tsx scripts/google-wallet-credentials.ts",
     "verify": "npm run i18n:check && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
