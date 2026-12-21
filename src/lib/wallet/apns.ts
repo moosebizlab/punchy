@@ -22,7 +22,7 @@ export async function pushApplePass(passId: string): Promise<number> {
   let sent = 0;
   for (const reg of regs) {
     try {
-      await client.send(new Notification(reg.pushToken, { alert: "" }));
+      await client.send(new Notification(reg.pushToken)); // Apple pass updates expect an empty payload
       sent += 1;
     } catch (error) {
       logger.warn("wallet.apns.failed", { passId, error: String(error) });

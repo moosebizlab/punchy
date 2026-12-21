@@ -96,6 +96,7 @@ localized strings are generated from the same rows.
 ## 4. Local setup
 
 Requirements: Node 22+, npm, Docker (for a local Postgres), Stripe CLI for webhook testing.
+`apns2` is pinned to 12.x because 14.x requires Node >=24, which Vercel projects on Node 22 cannot run.
 
 ```bash
 git clone <this repo> punchy && cd punchy
