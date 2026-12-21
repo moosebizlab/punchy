@@ -98,6 +98,55 @@ export function buildGoogleLoyaltyObject(input: PassBuildInput): Record<string, 
   };
 }
 
+function apiClient(account: SigningIdentity) {
+  return account.mode === "impersonated" ? account.client : new JWT({
+    email: account.email, key: account.key,
+    scopes: ["https://www.googleapis.com/auth/wallet_object.issuer"],
+  });
+}
+
+function objectBody(input: PassBuildInput) {
+  const body = buildGoogleLoyaltyObject(input);
+  delete body._localized;
+  delete body._origins;
+  return body;
+}
+
+/** Wallet classes/objects must exist before a save link can reference them. */
+export async function ensureGooglePass(input: PassBuildInput): Promise<void> {
+  const account = await signingIdentity();
+  if (process.env.WALLETS_MODE !== "live" || !account) return;
+  const client = apiClient(account);
+  const base = "https://walletobjects.googleapis.com/walletobjects/v1";
+  const classUrl = `${base}/loyaltyClass/${encodeURIComponent(classId())}`;
+  try {
+    const existing = await client.request({ url: classUrl, method: "GET" });
+    if (existing.status !== 200) throw new Error("class missing");
+  } catch {
+    await client.request({
+      url: `${base}/loyaltyClass`, method: "POST",
+      data: {
+        id: classId(), programName: input.businessName, issuerName: input.businessName,
+        reviewStatus: "UNDER_REVIEW", hexBackgroundColor: input.design.brandColor.replace("#", ""),
+        ...(input.design.logoUrl ? { programLogo: { sourceUri: { uri: input.design.logoUrl }, contentDescription: { defaultValue: { language: input.defaultLocale, value: input.businessName } } } } : {}),
+        linksModuleData: { uris: [{ uri: `${PUBLIC_BASE_URL}`, description: input.businessName }] },
+        textModulesData: [{ id: "reward", header: "Reward", body: input.texts[input.defaultLocale]?.rewardDescription ?? "" }],
+        localizedStrings: undefined,
+      },
+    });
+    logger.info("wallet.google.class_created", { classId: classId() });
+  }
+  const objectUrl = `${base}/loyaltyObject/${encodeURIComponent(objectId(input.serialNumber))}`;
+  try {
+    const existing = await client.request({ url: objectUrl, method: "GET" });
+    if (existing.status !== 200) throw new Error("object missing");
+    await client.request({ url: objectUrl, method: "PATCH", data: objectBody(input) });
+  } catch {
+    await client.request({ url: `${base}/loyaltyObject`, method: "POST", data: objectBody(input) });
+    logger.info("wallet.google.object_created", { objectId: objectId(input.serialNumber) });
+  }
+}
+
 /** "Add to Google Wallet" JWT save link, signed with the issuer service account. */
 export async function buildGoogleSaveUrl(input: PassBuildInput): Promise<string> {
   const account = await signingIdentity();
@@ -105,6 +154,7 @@ export async function buildGoogleSaveUrl(input: PassBuildInput): Promise<string>
     logger.info("wallet.google.mock_save_link", { serial: input.serialNumber });
     return `${PUBLIC_BASE_URL}/api/wallet/google/preview?serial=${encodeURIComponent(input.serialNumber)}&k=${webCardKey(input.serialNumber)}`;
   }
+  await ensureGooglePass(input);
   if (account.mode === "impersonated") {
     const header = Buffer.from(JSON.stringify({ alg: "RS256", typ: "JWT" })).toString("base64url");
     const body = Buffer.from(JSON.stringify(saveClaims(account.email, input))).toString("base64url");
@@ -137,17 +187,9 @@ export async function updateGoogleObject(input: PassBuildInput): Promise<boolean
     logger.info("wallet.google.mock_update", { serial: input.serialNumber });
     return false;
   }
-  const client = account.mode === "impersonated" ? account.client : new JWT({
-    email: account.email,
-    key: account.key,
-    scopes: ["https://www.googleapis.com/auth/wallet_object.issuer"],
-  });
-  const url = `https://walletobjects.googleapis.com/walletobjects/v1/loyaltyObject/${encodeURIComponent(objectId(input.serialNumber))}`;
-  const body = buildGoogleLoyaltyObject(input);
-  delete body._localized;
-  delete body._origins;
-  const res = await client.request({ url, method: "PATCH", data: body });
-  return res.status === 200;
+  // Upsert semantics: a scan can happen before the customer ever tapped "Add to Google Wallet".
+  await ensureGooglePass(input);
+  return true;
 }
 
 export function buildGooglePass(input: PassBuildInput): BuiltPass {
