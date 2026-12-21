@@ -6,6 +6,8 @@ export interface CardRules {
   type: CardType;
   stampsRequired?: number;
   stampIcon?: string;
+  welcomeStamps?: number;
+  cooldownMinutes?: number;
   pointsPerVisit?: number;
   pointsPerDollar?: number;
   rewardTiers?: { points: number; name: string }[];

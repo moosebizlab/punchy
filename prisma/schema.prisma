@@ -88,6 +88,7 @@ model Business {
   transactions     Transaction[]
   rewards          Reward[]
   messages         Message[]
+  automations      Automation[]
   messageDeliveries MessageDelivery[]
   subscription     Subscription?
   auditLogs        AuditLog[]
@@ -165,6 +166,7 @@ model Card {
   texts        CardText[]
   passes       Pass[]
   transactions Transaction[]
+  automations  Automation[]
   rewards      Reward[]
 
   @@index([businessId])
@@ -313,6 +315,25 @@ model Message {
 }
 
 /// One row per customer reached by a message. Records the language actually used.
+/// Owner-configured automated campaign (Phase 3). Swept by the daily cron.
+model Automation {
+  id              String   @id @default(cuid())
+  businessId      String
+  business        Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  cardId          String?
+  card            Card?    @relation(fields: [cardId], references: [id], onDelete: SetNull)
+  type            String   // BIRTHDAY | WIN_BACK | NEAR_REWARD
+  enabled         Boolean  @default(true)
+  delayDays       Int      @default(30)
+  localizedBodies Json
+  lastRunAt       DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([businessId, cardId, type])
+  @@index([businessId, enabled])
+}
+
 model MessageDelivery {
   id         String   @id @default(cuid())
   businessId String
