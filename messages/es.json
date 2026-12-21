@@ -60,8 +60,8 @@
     },
     "features": {
       "title": "Todo lo que un negocio local necesita",
-      "walletTitle": "Apple y Google Wallet",
-      "walletBody": "Tarjetas reales de wallet que se actualizan después de cada visita.",
+      "walletTitle": "Google Wallet y tarjeta web",
+      "walletBody": "Pases reales que se actualizan tras cada visita. Apple Wallet llega pronto.",
       "qrTitle": "Póster QR y enlace",
       "qrBody": "Un póster imprimible y un enlace para compartir en tu idioma.",
       "scannerTitle": "Escáner para el equipo",
@@ -129,7 +129,7 @@
     "faq": {
       "title": "Preguntas frecuentes",
       "q1": "¿Los clientes deben instalar una app?",
-      "a1": "No. La tarjeta vive en Apple Wallet o Google Wallet, y hay una tarjeta web para otros dispositivos.",
+      "a1": "La tarjeta vive en Google Wallet, y hay una tarjeta web para otros dispositivos. La compatibilidad con Apple Wallet llega pronto.",
       "q2": "¿Qué pasa al terminar la prueba?",
       "a2": "Eliges un plan y agregas una tarjeta en Stripe Checkout. Si no te suscribes, las tarjetas siguen visibles pero los premios se pausan. Nunca borramos tus datos.",
       "q3": "¿Qué idiomas se admiten?",
@@ -263,7 +263,8 @@
       "rateLimited": "Demasiados intentos. Vuelve en unos minutos.",
       "walletUnavailable": "Los pases de wallet se están configurando. La tarjeta web está disponible."
     },
-    "consentNote": "El consentimiento se registra con hora y origen."
+    "consentNote": "El consentimiento se registra con hora y origen.",
+    "appleNote": "La compatibilidad con Apple Wallet llega pronto. Usa Google Wallet o la tarjeta web por ahora."
   },
   "card": {
     "title": "Tu tarjeta de lealtad",
@@ -475,5 +476,9 @@
     "consentLabel": "Consentimiento de marketing",
     "unsubscribeNote": "Puedes darte de baja cuando quieras.",
     "taxesNote": "Impuestos no incluidos"
+  },
+  "wallet": {
+    "appleComingSoon": "Próximamente",
+    "appleDisabled": "La compatibilidad con Apple Wallet llega pronto. Usa Google Wallet o la tarjeta web por ahora."
   }
 }

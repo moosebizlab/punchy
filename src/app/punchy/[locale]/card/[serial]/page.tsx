@@ -6,6 +6,7 @@ import { computeState, rewardReady, type CardRules, type TxLike } from "@/lib/re
 import { formatDateTime } from "@/lib/format";
 import { qrDataUrl } from "@/lib/qr";
 import { CardPreview } from "@/components/CardPreview";
+import { walletAvailability } from "@/lib/wallet/availability";
 import type { Locale } from "@/i18n/config";
 
 export default async function WebCardPage({ params, searchParams }: {
@@ -23,6 +24,8 @@ export default async function WebCardPage({ params, searchParams }: {
   if (!pass) notFound();
   const t = await getTranslations({ locale, namespace: "card" });
   const join = await getTranslations({ locale, namespace: "join" });
+  const walletT = await getTranslations({ locale, namespace: "wallet" });
+  const availability = walletAvailability();
   const rows = await prisma.transaction.findMany({
     where: { businessId: pass.businessId, customerId: pass.customerId, cardId: pass.cardId },
     orderBy: { createdAt: "desc" }, take: 20,
@@ -56,10 +59,13 @@ export default async function WebCardPage({ params, searchParams }: {
           <div className="qr-box"><img src={qr} alt={t("showQr")} /></div>
           <h3 style={{ marginTop: 22 }}>{join("walletTitle")}</h3>
           <div className="row">
-            <a className="btn btn-primary" href={`/api/wallet/download?serial=${encodeURIComponent(serial)}&wallet=APPLE&k=${encodeURIComponent(k ?? "")}`}>{join("apple")}</a>
+            {availability.apple
+              ? <a className="btn btn-primary" href={`/api/wallet/download?serial=${encodeURIComponent(serial)}&wallet=APPLE&k=${encodeURIComponent(k ?? "")}`}>{join("apple")}</a>
+              : <span className="btn btn-quiet" aria-disabled="true" title={walletT("appleDisabled")}>{join("apple")} · {walletT("appleComingSoon")}</span>}
             <a className="btn btn-ghost" href={`/api/wallet/google?serial=${encodeURIComponent(serial)}&k=${encodeURIComponent(k ?? "")}`}>{join("google")}</a>
           </div>
           <p className="small muted" style={{ marginTop: 8 }}>{join("webFallback")}</p>
+          {!availability.apple && <p className="small muted">{walletT("appleDisabled")}</p>}
           <h3 style={{ marginTop: 28 }}>{t("historyTitle")}</h3>
           {rows.length === 0 ? <p className="muted">{t("noHistory")}</p> : (
             <div className="scroll-x"><table><tbody>

@@ -81,7 +81,7 @@ localized strings are generated from the same rows.
 
 | # | Account | What you need from it |
 | --- | --- | --- |
-| 1 | Apple Developer Program | Team ID, Pass Type ID, Pass certificate (P12 → PEM), WWDR G4 cert, APNs Auth Key (.p8) + Key ID |
+| 1 (optional, deferred) | Apple Developer Program | Team ID, Pass Type ID, Pass certificate (P12 → PEM), WWDR G4 cert, APNs Auth Key (.p8) + Key ID |
 | 2 | Google Pay & Wallet Console + GCP | Issuer ID, service-account email + private key, Wallet Objects API enabled, publishing access |
 | 3 | Stripe | test-mode secret/publishable/webhook keys, Stripe Tax registration, seeded price IDs, portal config |
 | 4 | Resend | API key + verified sending domain (SPF/DKIM) |
@@ -155,7 +155,7 @@ The authoritative, commented list is `.env.example`. Never commit real keys.
 | Stripe | `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_TRIAL_DAYS`, `STRIPE_GRACE_DAYS`, `STRIPE_AUTOMATIC_TAX`, `STRIPE_WELCOME_PROMO_CODE_ID`, `STRIPE_PORTAL_CONFIGURATION_ID`, `STRIPE_PRICE_{STARTER,GROWTH,PRO,ELITE}_{MONTHLY,ANNUAL}` (8 IDs) |
 | Rate limiting | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (optional; DB fallback) |
 | Observability | `SENTRY_DSN`, `SENTRY_ENVIRONMENT` |
-| Dev adapters | `WALLETS_MODE=mock|live`, `EMAIL_MODE`, `STORAGE_BACKEND` |
+| Dev adapters | `WALLETS_MODE=mock|live`, `EMAIL_MODE`, `STORAGE_BACKEND`, `APPLE_WALLET_ENABLED=false` (flip to `true` when Apple is provisioned) |
 
 `SESSION_SECRET` and `PASS_TOKEN_SECRET` must each be 32+ random bytes
 (`openssl rand -base64 48`). Rotating `PASS_TOKEN_SECRET` invalidates existing passes.
@@ -189,7 +189,15 @@ The authoritative, commented list is `.env.example`. Never commit real keys.
 
 ---
 
-## 7. Apple Developer setup
+## 7. Apple Developer setup — COMING SOON (deferred)
+
+Apple Wallet is intentionally **"coming soon"** for launch: no Apple Developer account,
+Pass Type ID certificate or APNs key is required to ship. The card page shows a translated
+"Coming soon" badge, `/api/wallet/download?wallet=APPLE` returns `503 APPLE_WALLET_COMING_SOON`,
+and Google Wallet + the web fallback card are the supported paths. All Apple code already
+exists (pass builder, `.lproj`, PassKit web service, APNs push); when the account is ready,
+complete the steps below and set `APPLE_WALLET_ENABLED=true` in Vercel — no code change needed.
+
 
 1. Apple Developer Program → Certificates, Identifiers & Profiles → **Pass Type IDs**:
    create `pass.ca.chicle.punchy.loyalty` (this is `APPLE_PASS_TYPE_IDENTIFIER` and

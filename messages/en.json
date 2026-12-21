@@ -60,8 +60,8 @@
     },
     "features": {
       "title": "Everything a local business needs",
-      "walletTitle": "Apple and Google Wallet",
-      "walletBody": "Real wallet passes that update live after every visit.",
+      "walletTitle": "Google Wallet + web card",
+      "walletBody": "Real wallet passes that update live after every visit. Apple Wallet is coming soon.",
       "qrTitle": "QR poster and link",
       "qrBody": "A printable poster and a shareable link in your language.",
       "scannerTitle": "Staff scanner PWA",
@@ -129,7 +129,7 @@
     "faq": {
       "title": "Questions, answered",
       "q1": "Do customers need to install an app?",
-      "a1": "No. The card lives in Apple Wallet or Google Wallet, and there is a web card fallback for other devices.",
+      "a1": "The card lives in Google Wallet, and there is a web card fallback for other devices. Apple Wallet support is coming soon.",
       "q2": "What happens when the trial ends?",
       "a2": "You pick a plan and add a card in Stripe Checkout. If you do not subscribe, existing wallet cards stay visible but rewarding is paused. Your data is never deleted.",
       "q3": "Which languages are supported?",
@@ -263,7 +263,8 @@
       "rateLimited": "Too many attempts. Please try again in a few minutes.",
       "walletUnavailable": "Wallet passes are being configured. The web card is available."
     },
-    "consentNote": "Consent is recorded with the time and source."
+    "consentNote": "Consent is recorded with the time and source.",
+    "appleNote": "Apple Wallet support is coming soon. Use Google Wallet or the web card for now."
   },
   "card": {
     "title": "Your loyalty card",
@@ -475,5 +476,9 @@
     "consentLabel": "Marketing consent",
     "unsubscribeNote": "You can unsubscribe at any time.",
     "taxesNote": "Taxes not included"
+  },
+  "wallet": {
+    "appleComingSoon": "Coming soon",
+    "appleDisabled": "Apple Wallet support is coming soon. Use Google Wallet or the web card for now."
   }
 }

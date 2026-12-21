@@ -59,7 +59,7 @@ text, dashboard banners, poster PDF and emails).
 | 3 | Onboarding | Four-step wizard with live card preview: business name, logo, brand colour, reward rule, default language. Finish creates the card; confirm the card appears in the designer. |
 | 4 | Designer + poster | Save colours/rules/texts per language. Copy the join link; download the QR poster PDF and confirm its text is in the chosen language and the QR resolves to `https://punchy.chicle.ca/...` (no `/punchy`). |
 | 5 | Join card | Open the join link in a private window. Confirm name/email, optional phone/birthday (only if the plan enabled them), and the CASL consent checkbox **unchecked by default**. Submit; the web fallback card appears with a QR. |
-| 6 | Add to wallet | Apple: download the `.pkpass` and add it; unzip to confirm `webServiceURL`, `authenticationToken`, `serialNumber`, and `en/fr/es.lproj/pass.strings`. Google: the save link opens Google Wallet with a localized Loyalty Object. On an unsupported device, confirm the web card fallback. |
+| 6 | Add to wallet | **Apple is "coming soon"** — confirm the translated "Coming soon" badge (FR « Bientôt disponible », ES « Próximamente ») and that the Apple download returns 503. Google: the save link opens Google Wallet with a localized Loyalty Object (mock preview until the issuer account is ready). On an unsupported device, confirm the web card fallback. |
 | 7 | Scan stamp | Staff PWA `/scan` (or `/fr/scan`, `/es/scan`) → sign in with business slug + PIN (Settings → reset PIN). Scan the card QR, tap Add stamp. Confirm the wallet pass updates (Apple push arrives; Google object changes). A second immediate scan must show the cooldown message; a retry of the same action must not double-stamp. |
 | 8 | Redeem | Fill the card to its reward threshold, tap Redeem reward; stamps reset (or the points tier is spent). Undo last action restores the previous balance. Check the transaction list and AuditLog. |
 | 9 | Trial ending | With Stripe CLI: `stripe trigger customer.subscription.trial_will_end` → owner gets the "trial ends in 3 days" email in their language. Let the trial lapse (or use the Cron endpoint) → dashboard shows the read-only/reactivating prompt, rewarding returns `READ_ONLY`, existing wallet cards still display. |
@@ -74,7 +74,7 @@ text, dashboard banners, poster PDF and emails).
 whole script; follow the live-mode checklist in README §9 only after all rows pass.
 
 ### What is NOT verifiable locally
-Real Apple-signed `.pkpass` installation, APNs pushes, Google Wallet object creation, live
+Apple Wallet is deliberately deferred ("coming soon") at launch. Real Apple-signed `.pkpass` installation, APNs pushes, Google Wallet object creation, live
 Stripe Checkout, and Resend delivery require the accounts in README §3. Until then
-`WALLETS_MODE=mock` / `EMAIL_MODE=log` are used; the mock pass download is explicitly flagged
+`WALLETS_MODE=mock` / `EMAIL_MODE=log` / `APPLE_WALLET_ENABLED=false` are used; the mock pass download is explicitly flagged
 `x-punchy-installable-pass: false`, so a QA pass must never be reported as "installed in Wallet".

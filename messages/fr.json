@@ -60,8 +60,8 @@
     },
     "features": {
       "title": "Tout ce qu'il faut à un commerce de quartier",
-      "walletTitle": "Apple et Google Wallet",
-      "walletBody": "De vraies cartes de portefeuille qui se mettent à jour après chaque visite.",
+      "walletTitle": "Google Wallet et carte Web",
+      "walletBody": "De vraies cartes de portefeuille qui se mettent à jour après chaque visite. Apple Wallet arrive bientôt.",
       "qrTitle": "Affiche QR et lien",
       "qrBody": "Une affiche à imprimer et un lien à partager, dans votre langue.",
       "scannerTitle": "Application de scan pour l'équipe",
@@ -129,7 +129,7 @@
     "faq": {
       "title": "Vos questions, nos réponses",
       "q1": "Les clients doivent-ils installer une application?",
-      "a1": "Non. La carte se trouve dans Apple Wallet ou Google Wallet, et une carte Web est offerte pour les autres appareils.",
+      "a1": "La carte se trouve dans Google Wallet, et une carte Web est offerte pour les autres appareils. La prise en charge d'Apple Wallet arrive bientôt.",
       "q2": "Que se passe-t-il à la fin de l'essai?",
       "a2": "Vous choisissez un forfait et ajoutez une carte dans Stripe Checkout. Sans abonnement, les cartes existantes restent visibles, mais les récompenses sont en pause. Vos données ne sont jamais supprimées.",
       "q3": "Quelles langues sont offertes?",
@@ -263,7 +263,8 @@
       "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
       "walletUnavailable": "Les cartes de portefeuille sont en configuration. La carte Web est disponible."
     },
-    "consentNote": "Le consentement est enregistré avec l'heure et la source."
+    "consentNote": "Le consentement est enregistré avec l'heure et la source.",
+    "appleNote": "La prise en charge d'Apple Wallet arrive bientôt. Utilisez Google Wallet ou la carte Web pour l'instant."
   },
   "card": {
     "title": "Votre carte de fidélité",
@@ -475,5 +476,9 @@
     "consentLabel": "Consentement marketing",
     "unsubscribeNote": "Vous pouvez vous désabonner à tout moment.",
     "taxesNote": "Taxes non incluses"
+  },
+  "wallet": {
+    "appleComingSoon": "Bientôt disponible",
+    "appleDisabled": "La prise en charge d'Apple Wallet arrive bientôt. Utilisez Google Wallet ou la carte Web pour l'instant."
   }
 }
