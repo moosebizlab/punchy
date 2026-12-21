@@ -237,7 +237,21 @@
     "save": "Guardar cambios",
     "saved": "Guardado",
     "cardLimitReached": "Alcanzaste el límite de tarjetas de tu plan.",
-    "preview": "Vista previa"
+    "preview": "Vista previa",
+    "stampIconTitle": "Icono de sello",
+    "logoUpload": "Subir o cambiar el logo",
+    "iconNames": {
+      "coffee": "Café",
+      "cookie": "Galleta",
+      "cake": "Pastel",
+      "scissors": "Tijeras",
+      "pizza": "Pizza",
+      "bread": "Pan",
+      "flower": "Flor",
+      "glass": "Vino",
+      "heart": "Corazón",
+      "star": "Estrella"
+    }
   },
   "join": {
     "title": "Únete a {business}",

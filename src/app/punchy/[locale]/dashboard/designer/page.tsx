@@ -34,6 +34,8 @@ export default async function DesignerPage({ params }: { params: Promise<{ local
       brandColor: t("brandColor"), backgroundColor: t("backgroundColor"), foregroundColor: t("foregroundColor"), labelColor: t("labelColor"),
       stampsRequired: t("stampsRequired"), pointsPerVisit: t("pointsPerVisit"),
       localizedTexts: t("localizedTexts"), fallbackNote: t("fallbackNote"),
+      logoUpload: t("logoUpload"), stampIconTitle: t("stampIconTitle"),
+      iconNames: { coffee: t("iconNames.coffee"), cookie: t("iconNames.cookie"), cake: t("iconNames.cake"), scissors: t("iconNames.scissors"), pizza: t("iconNames.pizza"), bread: t("iconNames.bread"), flower: t("iconNames.flower"), glass: t("iconNames.glass"), heart: t("iconNames.heart"), star: t("iconNames.star") },
       rewardDescription: t("rewardDescription"), terms: t("terms"), headerTitle: t("headerTitle"),
       shareTitle: t("shareTitle"), shareLink: t("shareLink"), qrPoster: t("qrPoster"),
       downloadPoster: t("downloadPoster"), copyLink: t("copyLink"), save: t("save"), saved: t("saved"),

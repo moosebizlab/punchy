@@ -1,12 +1,14 @@
 import type { Locale } from "@/i18n/config";
+import { StampIcon, type StampIconId } from "@/components/StampIcon";
 
 export function CardPreview({
   businessName, cardName, brandColor = "#FF3D7F", stamps = 0, required = 10,
-  rewardText = "", locale = "en", logoUrl, qrSrc, code, codeLabel,
+  rewardText = "", locale = "en", logoUrl, qrSrc, code, codeLabel, stampIcon = "star",
 }: {
   businessName: string; cardName: string; brandColor?: string; stamps?: number;
   required?: number; rewardText?: string; locale?: Locale;
   logoUrl?: string | null; qrSrc?: string; code?: string; codeLabel?: string;
+  stampIcon?: StampIconId;
 }) {
   const marks = Array.from({ length: Math.min(required, 15) }, (_, i) => i < stamps);
   return (
@@ -20,7 +22,7 @@ export function CardPreview({
       </div>
       {rewardText && <p className="reward" style={{ marginTop: 14 }}>{rewardText}</p>}
       <div className="marks" aria-label={`${stamps}/${required}`}>
-        {marks.map((on, i) => <span key={i} className={`mark${on ? " on" : ""}`} style={on ? { background: brandColor, borderColor: brandColor } : undefined}>{on ? "✦" : ""}</span>)}
+        {marks.map((on, i) => <span key={i} className={`mark${on ? " on" : ""}`} style={on ? { background: brandColor, borderColor: brandColor } : undefined}>{on ? <StampIcon id={stampIcon} size={20} /> : ""}</span>)}
       </div>
       {qrSrc && (
         <div className="card-qr">

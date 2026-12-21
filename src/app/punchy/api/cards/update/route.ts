@@ -19,6 +19,8 @@ const schema = z.object({
   pointsPerVisit: z.number().int().min(1).max(100),
   collectBirthday: z.boolean().default(true),
   collectPhone: z.boolean().default(false),
+  logoUrl: z.string().max(2048).nullable().optional(),
+  stampIcon: z.enum(["coffee", "cookie", "cake", "scissors", "pizza", "bread", "flower", "glass", "heart", "star"]).default("coffee"),
   texts: z.record(z.string(), z.object({ headerTitle: z.string().max(200), rewardDescription: z.string().max(500), terms: z.string().max(1000) })),
   locale: localeSchema,
 });
@@ -47,8 +49,8 @@ export async function POST(request: Request) {
     where: { id: card.id },
     data: {
       name: d.name, type: d.type,
-      design: { ...(card.design as object), brandColor: d.brandColor, backgroundColor: d.backgroundColor, foregroundColor: d.foregroundColor, labelColor: d.labelColor },
-      rules: { ...(card.rules as object), type: d.type, stampsRequired: d.stampsRequired, pointsPerVisit: d.pointsPerVisit, collectBirthday: d.collectBirthday, collectPhone: d.collectPhone },
+      design: { ...(card.design as object), ...(d.logoUrl ? { logoUrl: d.logoUrl } : {}), brandColor: d.brandColor, backgroundColor: d.backgroundColor, foregroundColor: d.foregroundColor, labelColor: d.labelColor },
+      rules: { ...(card.rules as object), type: d.type, stampsRequired: d.stampsRequired, pointsPerVisit: d.pointsPerVisit, collectBirthday: d.collectBirthday, collectPhone: d.collectPhone, stampIcon: d.stampIcon },
     },
   });
   for (const [loc, text] of Object.entries(d.texts)) {

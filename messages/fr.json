@@ -237,7 +237,21 @@
     "save": "Enregistrer",
     "saved": "Enregistré",
     "cardLimitReached": "La limite de cartes de votre forfait est atteinte.",
-    "preview": "Aperçu"
+    "preview": "Aperçu",
+    "stampIconTitle": "Icône de timbre",
+    "logoUpload": "Téléverser ou remplacer le logo",
+    "iconNames": {
+      "coffee": "Café",
+      "cookie": "Biscuit",
+      "cake": "Gâteau",
+      "scissors": "Ciseaux",
+      "pizza": "Pizza",
+      "bread": "Pain",
+      "flower": "Fleur",
+      "glass": "Vin",
+      "heart": "Cœur",
+      "star": "Étoile"
+    }
   },
   "join": {
     "title": "Rejoindre {business}",

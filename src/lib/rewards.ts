@@ -5,6 +5,7 @@ export type ActionType = "STAMP" | "POINTS" | "REDEEM" | "VOID";
 export interface CardRules {
   type: CardType;
   stampsRequired?: number;
+  stampIcon?: string;
   pointsPerVisit?: number;
   pointsPerDollar?: number;
   rewardTiers?: { points: number; name: string }[];

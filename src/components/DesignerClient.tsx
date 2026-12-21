@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { CardPreview } from "./CardPreview";
+import { StampIcon, STAMP_ICON_IDS, type StampIconId } from "./StampIcon";
 import type { Locale } from "@/i18n/config";
 
 type CardView = {
@@ -8,7 +9,7 @@ type CardView = {
   design: Record<string, string>; rules: Record<string, unknown>;
   texts: Record<string, { headerTitle: string; rewardDescription: string; terms: string }>;
 };
-type Labels = Record<string, unknown> & { tabs: string[]; types: Record<string, string> };
+type Labels = Record<string, unknown> & { tabs: string[]; types: Record<string, string>; iconNames?: Record<string, string> };
 
 export function DesignerClient({ locale, csrf, card, brandColor, cardCount, cardLimit, joinUrl, posterUrl, logoUrl, labels }: {
   locale: Locale; csrf: string; card: CardView | null; brandColor: string; logoUrl?: string | null;
@@ -28,6 +29,8 @@ export function DesignerClient({ locale, csrf, card, brandColor, cardCount, card
   const [textLocale, setTextLocale] = useState<Locale>(locale);
   const [texts, setTexts] = useState(card?.texts ?? {});
   const [message, setMessage] = useState("");
+  const [logo, setLogo] = useState<string | null>(card?.design.logoUrl ?? logoUrl ?? null);
+  const [stampIcon, setStampIcon] = useState<StampIconId>((card?.rules.stampIcon as StampIconId) ?? "coffee");
   const t = (key: string) => String(labels[key] ?? key);
   const current = texts[textLocale] ?? texts.en ?? { headerTitle: name, rewardDescription: "", terms: "" };
 
@@ -38,10 +41,20 @@ export function DesignerClient({ locale, csrf, card, brandColor, cardCount, card
       body: JSON.stringify({
         cardId: card?.id, name, type, brandColor: color, backgroundColor: background,
         foregroundColor: foreground, labelColor, stampsRequired: required, pointsPerVisit: ppv,
-        texts, locale,
+        logoUrl: logo, stampIcon, collectBirthday, collectPhone, texts, locale,
       }),
     });
     setMessage(res.ok ? t("saved") : t("error"));
+  }
+
+  async function uploadLogo(file: File) {
+    const form = new FormData();
+    form.append("logo", file);
+    form.append("csrf", csrf);
+    const res = await fetch("/api/upload/logo", { method: "POST", body: form });
+    const data = await res.json() as { url?: string; error?: string };
+    if (data.url) { setLogo(data.url); setMessage(t("saved")); }
+    else setMessage(t("error"));
   }
 
   return (
@@ -62,6 +75,10 @@ export function DesignerClient({ locale, csrf, card, brandColor, cardCount, card
             ] as const).map(([key, value, setter]) => (
               <div className="field" key={key}><label className="label" htmlFor={key}>{t(key)}</label><input id={key} type="color" value={value} onChange={(e) => setter(e.target.value)} style={{ width: 70, height: 40 }} /></div>
             ))}
+            <div className="field"><label className="label" htmlFor="dlogo">{t("logoUpload")}</label>
+              {logo && <img src={logo} alt="" className="card-logo" style={{ width: 56, height: 56, marginBottom: 8 }} />}
+              <input id="dlogo" type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => { const f = e.target.files?.[0]; if (f) void uploadLogo(f); }} />
+            </div>
           </>}
           {tab === 1 && <>
             <div className="field"><label className="label" htmlFor="dtype">{t("type")}</label>
@@ -70,6 +87,16 @@ export function DesignerClient({ locale, csrf, card, brandColor, cardCount, card
             {type === "POINTS" && <div className="field"><label className="label" htmlFor="dppv">{t("pointsPerVisit")}</label><input id="dppv" type="number" min={1} value={ppv} onChange={(e) => setPpv(Number(e.target.value))} /></div>}
             <div className="field"><label className="row" style={{ alignItems: "flex-start", gap: 10 }}><input type="checkbox" checked={collectBirthday} onChange={(e) => setCollectBirthday(e.target.checked)} style={{ marginTop: 4, width: 18 }} /><span>{t("collectBirthday")}</span></label><p className="hint">{t("birthdayHint")}</p></div>
             <div className="field"><label className="row" style={{ alignItems: "flex-start", gap: 10 }}><input type="checkbox" checked={collectPhone} onChange={(e) => setCollectPhone(e.target.checked)} style={{ marginTop: 4, width: 18 }} /><span>{t("collectPhone")}</span></label></div>
+            <div className="field"><span className="label">{t("stampIconTitle")}</span>
+              <div className="icon-picker">
+                {STAMP_ICON_IDS.map((id) => (
+                  <button key={id} type="button" className={`icon-choice${stampIcon === id ? " selected" : ""}`}
+                    aria-pressed={stampIcon === id} onClick={() => setStampIcon(id)}>
+                    <StampIcon id={id} size={28} /><span>{String(labels.iconNames?.[id] ?? id)}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           </>}
           {tab === 2 && <>
             <div className="field"><label className="label" htmlFor="tlang">{t("localizedTexts")}</label>
@@ -96,7 +123,7 @@ export function DesignerClient({ locale, csrf, card, brandColor, cardCount, card
         </div>
         <div>
           <h3>{t("preview")}</h3>
-          <CardPreview businessName={name} cardName={name} brandColor={color} stamps={3} required={required} rewardText={current.rewardDescription} locale={textLocale} logoUrl={card?.design.logoUrl ?? logoUrl} />
+          <CardPreview businessName={name} cardName={name} brandColor={color} stamps={3} required={required} rewardText={current.rewardDescription} locale={textLocale} logoUrl={logo} stampIcon={stampIcon} />
         </div>
       </div>
     </div>

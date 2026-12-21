@@ -237,7 +237,21 @@
     "save": "Save changes",
     "saved": "Saved",
     "cardLimitReached": "Your plan's card limit has been reached.",
-    "preview": "Preview"
+    "preview": "Preview",
+    "stampIconTitle": "Stamp icon",
+    "logoUpload": "Upload or replace logo",
+    "iconNames": {
+      "coffee": "Coffee",
+      "cookie": "Cookie",
+      "cake": "Cake",
+      "scissors": "Scissors",
+      "pizza": "Pizza",
+      "bread": "Bread",
+      "flower": "Flower",
+      "glass": "Wine",
+      "heart": "Heart",
+      "star": "Star"
+    }
   },
   "join": {
     "title": "Join {business}",

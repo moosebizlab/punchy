@@ -49,7 +49,7 @@ export default async function WebCardPage({ params, searchParams }: {
             brandColor={design.brandColor ?? pass.business.brandColor}
             stamps={state.stamps} required={rules.stampsRequired ?? 10}
             rewardText={text?.rewardDescription ?? ""} locale={locale}
-            logoUrl={logoUrl} qrSrc={qr} code={serial} codeLabel={t("yourCode")}
+            logoUrl={logoUrl} qrSrc={qr} code={serial} codeLabel={t("yourCode")} stampIcon={(rules.stampIcon as import("@/components/StampIcon").StampIconId) ?? "coffee"}
           />
           {ready && <div className="notice notice-ok"><strong>{t("rewardReady")}</strong><p>{t("rewardReadyBody")}</p></div>}
           <CardCode code={serial} label={t("yourCode")} copyLabel={t("copyCode")} hint={t("codeHint")} />

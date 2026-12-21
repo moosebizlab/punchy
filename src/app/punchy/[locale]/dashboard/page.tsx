@@ -81,7 +81,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
                 businessName={ctx.business.name} cardName={card.name}
                 brandColor={design.brandColor ?? ctx.business.brandColor}
                 stamps={0} required={Number(rules.stampsRequired ?? 10)}
-                rewardText={cardText?.rewardDescription ?? ""} locale={loc}
+                rewardText={cardText?.rewardDescription ?? ""} locale={loc} logoUrl={ctx.business.logoUrl} stampIcon={(rules.stampIcon as import("@/components/StampIcon").StampIconId) ?? "coffee"}
               />
               <p className="small muted" style={{ marginTop: 16, overflowWrap: "anywhere" }}>{join}</p>
               <a className="btn btn-quiet" style={{ marginTop: 8, padding: "8px 16px" }} href={posterUrl(card.slug, loc)}>{t("shareCard")}</a>
