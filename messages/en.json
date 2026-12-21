@@ -100,7 +100,7 @@
           "f1": "2 loyalty cards",
           "f2": "Unlimited customers",
           "f3": "Everything in Starter",
-          "f4": "Store proximity messages (coming soon)",
+          "f4": "Store proximity messages",
           "f5": "Analytics",
           "f6": "Staff passwords"
         },
@@ -110,7 +110,7 @@
           "f1": "3 loyalty cards",
           "f2": "Customer collection fields",
           "f3": "Customer management",
-          "f4": "Unlimited push messages (coming soon)",
+          "f4": "Unlimited push messages",
           "f5": "Data export, hide \"Powered by\"",
           "f6": "Remote rewards"
         },
@@ -361,7 +361,9 @@
       "analytics": "Analytics",
       "designer": "Card designer",
       "settings": "Settings",
-      "scanner": "Staff scanner"
+      "scanner": "Staff scanner",
+      "locations": "Locations",
+      "messages": "Messages"
     },
     "overview": {
       "newMembers": "New members",
@@ -458,7 +460,9 @@
     "footer": "Punchy by chicle.ca",
     "viewCard": "View your card",
     "choosePlan": "Choose a plan",
-    "manageBilling": "Manage billing"
+    "manageBilling": "Manage billing",
+    "visitReceiptSubject": "Your {business} loyalty receipt",
+    "visitReceiptBody": "Hi {name}, we recorded a {action} at {location} on {when}. Your balance is now {balance}. Thanks for visiting {business}!"
   },
   "legal": {
     "privacyTitle": "Privacy policy",
@@ -538,7 +542,7 @@
     "photoNote": "Photos of local cafés and shops",
     "liveThing": "Tap a stamp",
     "comingSoon": "Coming soon",
-    "comingSoonNote": "Push promos, proximity messages and automated campaigns are on the roadmap.",
+    "comingSoonNote": "Automated birthday and win-back campaigns are on the roadmap.",
     "credits": "Photography from Unsplash",
     "storyTitle": "Your card, in their pocket",
     "storyBody": "No app to download. Customers save a real wallet pass and see it update after every visit.",
@@ -555,5 +559,81 @@
   "joinExtra": {
     "birthday": "Birthday (optional)",
     "birthdayHint": "So we can send you a birthday reward."
+  },
+  "locations": {
+    "title": "Locations",
+    "sub": "Add your stores, their coordinates and geofence radius.",
+    "name": "Location name",
+    "address": "Address",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "radius": "Geofence radius (metres)",
+    "radiusHint": "A customer within this radius can receive proximity messages.",
+    "add": "Add location",
+    "save": "Save changes",
+    "delete": "Delete",
+    "empty": "No locations yet. Add your first store.",
+    "saved": "Saved",
+    "error": "Could not save",
+    "coordsHint": "Find coordinates with Google Maps: right-click your store, then copy the numbers."
+  },
+  "messageUi": {
+    "title": "Messages",
+    "sub": "Send a promo to your customers in their own language.",
+    "subject": "Subject",
+    "bodies": "Message text",
+    "bodyEn": "English",
+    "bodyFr": "French",
+    "bodyEs": "Spanish",
+    "channel": "Channel",
+    "channelPush": "Wallet push",
+    "channelEmail": "Email",
+    "location": "Target location (proximity)",
+    "anyLocation": "All locations",
+    "radius": "Radius override (metres)",
+    "send": "Send now",
+    "sent": "Message sent to {count} customers",
+    "audience": "Consenting customers",
+    "history": "Past messages",
+    "empty": "No messages sent yet",
+    "consentNote": "Only customers who ticked the marketing-consent box are included (CASL).",
+    "proximityNote": "Proximity messages only appear when a customer's device is inside the location's geofence.",
+    "limitNote": "Your plan includes {count} push messages per month.",
+    "noLimit": "Unlimited push messages on your plan.",
+    "upgrade": "Upgrade to send more messages",
+    "status": "Status",
+    "sentCount": "Reached",
+    "date": "Date",
+    "savedDraft": "Draft saved"
+  },
+  "export": {
+    "customers": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "birthday": "Birthday",
+      "locale": "Language",
+      "consent": "Marketing consent",
+      "consentAt": "Consent at",
+      "createdAt": "Joined"
+    },
+    "transactions": {
+      "date": "Date",
+      "customer": "Customer",
+      "email": "Email",
+      "action": "Action",
+      "amount": "Amount",
+      "balanceAfter": "Balance after",
+      "location": "Location",
+      "staffId": "Staff ID",
+      "voided": "Voided"
+    },
+    "downloadCustomers": "Export customers (CSV)",
+    "downloadTransactions": "Export transactions (CSV)",
+    "upgrade": "CSV export needs Pro or a trial"
+  },
+  "scannerUi": {
+    "location": "Location (optional)",
+    "noLocation": "No specific location"
   }
 }

@@ -8,6 +8,7 @@ export const metadata = { title: "Staff scanner", manifest: "/manifest.webmanife
 export default async function ScanPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale: locale as Locale, namespace: "scanner" });
+  const sx = await getTranslations({ locale: locale as Locale, namespace: "scannerUi" });
   const common = await getTranslations({ locale: locale as Locale, namespace: "common" });
   const session = await getStaffSession();
   return <ScannerClient authenticated={Boolean(session)} locale={locale as Locale} labels={{
@@ -24,5 +25,6 @@ export default async function ScanPage({ params }: { params: Promise<{ locale: s
     logout: t("logout"), installHint: t("installHint"), validation: common("error"),
     cameraReady: t("cameraReady"), cameraDenied: t("cameraDenied"), scanning: t("scanning"),
     codeLabel: t("codeLabel"), businessLabel: t("businessLabel"),
+    locationLabel: sx("location"), noLocation: sx("noLocation"),
   }} />;
 }

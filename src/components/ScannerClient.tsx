@@ -10,6 +10,7 @@ type Labels = {
   actions: Record<string, string>; state: Record<string, string>; messages: Record<string, string>;
   logout: string; installHint: string; validation: string;
   cameraReady?: string; cameraDenied?: string; scanning?: string; codeLabel?: string; businessLabel?: string;
+  locationLabel?: string; noLocation?: string;
 };
 
 async function csrf(): Promise<string> {
@@ -27,9 +28,16 @@ export function ScannerClient({ authenticated, locale, labels }: { authenticated
   const [state, setState] = useState<{ stamps: number; points: number } | null>(null);
   const [camera, setCamera] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [locations, setLocations] = useState<{ id: string; name: string }[]>([]);
+  const [locationId, setLocationId] = useState("");
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+
+  useEffect(() => {
+    if (!signedIn) return;
+    fetch("/api/locations").then((r) => r.json()).then((d: { locations?: { id: string; name: string }[] }) => setLocations(d.locations ?? [])).catch(() => {});
+  }, [signedIn]);
 
   useEffect(() => {
     if (!camera) return;
@@ -116,7 +124,7 @@ export function ScannerClient({ authenticated, locale, labels }: { authenticated
     const res = await fetch("/api/scan", {
       method: "POST",
       headers: { "content-type": "application/json", "x-csrf-token": await csrf() },
-      body: JSON.stringify({ serialNumber: code, action, idempotencyKey: crypto.randomUUID(), locale }),
+      body: JSON.stringify({ serialNumber: code, action, idempotencyKey: crypto.randomUUID(), locale, locationId: locationId || null }),
     });
     const data = await res.json() as { error?: string; messageKey?: string; state?: { stamps: number; points: number } };
     setMessage(labels.messages[data.messageKey ?? (res.ok ? "success" : "error")] ?? labels.messages.error);
@@ -152,6 +160,10 @@ export function ScannerClient({ authenticated, locale, labels }: { authenticated
             <label className="label" htmlFor="code">{labels.codeLabel ?? labels.cameraManual}</label>
             <input id="code" value={serial} onChange={(e) => setSerial(e.target.value)} placeholder={labels.manualPlaceholder} />
           </div>
+          {locations.length > 0 && <div className="field"><label className="label" htmlFor="scan-location">{labels.locationLabel}</label>
+            <select id="scan-location" value={locationId} onChange={(e) => setLocationId(e.target.value)}>
+              <option value="">{labels.noLocation}</option>{locations.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+            </select></div>}
           <div className="row">
             {["STAMP", "POINTS", "REDEEM", "VOID"].map((a) => (
               <button key={a} className={`btn ${a === "VOID" ? "btn-quiet" : "btn-primary"}`} disabled={busy} onClick={() => void act(a)}>{labels.actions[a]}</button>

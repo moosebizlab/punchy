@@ -100,7 +100,7 @@
           "f1": "2 cartes de fidélité",
           "f2": "Clients illimités",
           "f3": "Tout ce qui est dans Départ",
-          "f4": "Messages de proximité (bientôt disponible)",
+          "f4": "Messages de proximité",
           "f5": "Analyses",
           "f6": "Mots de passe pour l'équipe"
         },
@@ -110,7 +110,7 @@
           "f1": "3 cartes de fidélité",
           "f2": "Champs de collecte au choix",
           "f3": "Gestion des clients",
-          "f4": "Messages poussés illimités (bientôt disponible)",
+          "f4": "Messages poussés illimités",
           "f5": "Export des données, sans « Propulsé par »",
           "f6": "Récompenses à distance"
         },
@@ -361,7 +361,9 @@
       "analytics": "Analyses",
       "designer": "Concepteur de cartes",
       "settings": "Paramètres",
-      "scanner": "Scan pour l'équipe"
+      "scanner": "Scan pour l'équipe",
+      "locations": "Emplacements",
+      "messages": "Messages"
     },
     "overview": {
       "newMembers": "Nouveaux membres",
@@ -458,7 +460,9 @@
     "footer": "Punchy par chicle.ca",
     "viewCard": "Voir votre carte",
     "choosePlan": "Choisir un forfait",
-    "manageBilling": "Gérer la facturation"
+    "manageBilling": "Gérer la facturation",
+    "visitReceiptSubject": "Votre reçu de fidélité {business}",
+    "visitReceiptBody": "Bonjour {name}, nous avons enregistré un {action} à {location} le {when}. Votre solde est maintenant de {balance}. Merci de votre visite chez {business}!"
   },
   "legal": {
     "privacyTitle": "Politique de confidentialité",
@@ -538,7 +542,7 @@
     "photoNote": "Photos de cafés et commerces de quartier",
     "liveThing": "Touchez un timbre",
     "comingSoon": "Bientôt disponible",
-    "comingSoonNote": "Les promotions poussées, les messages de proximité et les campagnes automatisées sont au programme.",
+    "comingSoonNote": "Les campagnes automatiques d'anniversaire et de fidélisation sont au programme.",
     "credits": "Photos provenant d'Unsplash",
     "storyTitle": "Votre carte, dans leur poche",
     "storyBody": "Aucune application à installer. Les clients ajoutent une vraie carte de portefeuille qui se met à jour après chaque visite.",
@@ -555,5 +559,81 @@
   "joinExtra": {
     "birthday": "Date de naissance (facultative)",
     "birthdayHint": "Pour vous offrir une récompense d'anniversaire."
+  },
+  "locations": {
+    "title": "Emplacements",
+    "sub": "Ajoutez vos commerces, leurs coordonnées et le rayon de proximité.",
+    "name": "Nom de l'emplacement",
+    "address": "Adresse",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "radius": "Rayon de proximité (mètres)",
+    "radiusHint": "Un client dans ce rayon peut recevoir des messages de proximité.",
+    "add": "Ajouter un emplacement",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "empty": "Aucun emplacement. Ajoutez votre premier commerce.",
+    "saved": "Enregistré",
+    "error": "Enregistrement impossible",
+    "coordsHint": "Trouvez les coordonnées dans Google Maps : clic droit sur votre commerce, puis copiez les chiffres."
+  },
+  "messageUi": {
+    "title": "Messages",
+    "sub": "Envoyez une promotion à vos clients dans leur langue.",
+    "subject": "Objet",
+    "bodies": "Texte du message",
+    "bodyEn": "Anglais",
+    "bodyFr": "Français",
+    "bodyEs": "Espagnol",
+    "channel": "Canal",
+    "channelPush": "Notification du portefeuille",
+    "channelEmail": "Courriel",
+    "location": "Emplacement cible (proximité)",
+    "anyLocation": "Tous les emplacements",
+    "radius": "Rayon personnalisé (mètres)",
+    "send": "Envoyer maintenant",
+    "sent": "Message envoyé à {count} clients",
+    "audience": "Clients consentants",
+    "history": "Messages précédents",
+    "empty": "Aucun message envoyé",
+    "consentNote": "Seuls les clients ayant coché le consentement marketing sont inclus (LCAP).",
+    "proximityNote": "Les messages de proximité n'apparaissent que si l'appareil du client est dans le rayon de l'emplacement.",
+    "limitNote": "Votre forfait comprend {count} messages poussés par mois.",
+    "noLimit": "Messages poussés illimités avec votre forfait.",
+    "upgrade": "Passez à un forfait supérieur pour envoyer plus de messages",
+    "status": "Statut",
+    "sentCount": "Rejoints",
+    "date": "Date",
+    "savedDraft": "Brouillon enregistré"
+  },
+  "export": {
+    "customers": {
+      "name": "Nom",
+      "email": "Courriel",
+      "phone": "Téléphone",
+      "birthday": "Anniversaire",
+      "locale": "Langue",
+      "consent": "Consentement marketing",
+      "consentAt": "Consentement le",
+      "createdAt": "Inscription"
+    },
+    "transactions": {
+      "date": "Date",
+      "customer": "Client",
+      "email": "Courriel",
+      "action": "Action",
+      "amount": "Quantité",
+      "balanceAfter": "Solde après",
+      "location": "Emplacement",
+      "staffId": "ID employé",
+      "voided": "Annulée"
+    },
+    "downloadCustomers": "Exporter les clients (CSV)",
+    "downloadTransactions": "Exporter les transactions (CSV)",
+    "upgrade": "L'export CSV nécessite Pro ou un essai"
+  },
+  "scannerUi": {
+    "location": "Emplacement (facultatif)",
+    "noLocation": "Aucun emplacement précis"
   }
 }

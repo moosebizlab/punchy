@@ -6,7 +6,7 @@ import { logger } from "./logger";
 import type { Locale } from "@/i18n/config";
 
 export type EmailTemplate =
-  | "welcome" | "trialWillEnd" | "paymentFailed" | "receipt";
+  | "welcome" | "trialWillEnd" | "paymentFailed" | "receipt" | "visitReceipt";
 
 export interface SentEmail { id: string; delivered: boolean }
 
@@ -94,7 +94,7 @@ export async function sendReceiptEmail(params: {
   action: string; balance: string; when: string; location?: string;
 }): Promise<SentEmail> {
   return sendEmail({
-    to: params.to, locale: params.locale, template: "receipt",
+    to: params.to, locale: params.locale, template: "visitReceipt",
     values: { name: params.name, business: params.businessName, action: params.action, balance: params.balance, when: params.when, location: params.location ?? "" },
   });
 }

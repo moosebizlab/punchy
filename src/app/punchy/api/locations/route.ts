@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireOwner } from "@/lib/auth";
+import { requireOwner, getStaffSession } from "@/lib/auth";
 import { assertCsrf } from "@/lib/csrf";
 import { prisma } from "@/lib/db";
 import { audit } from "@/lib/audit";
@@ -9,7 +9,11 @@ export const runtime = "nodejs";
 
 export async function GET() {
   let session;
-  try { session = await requireOwner(); } catch { return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 }); }
+  try { session = await requireOwner(); } catch {
+    const staff = await getStaffSession();
+    if (!staff) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
+    session = staff;
+  }
   const rows = await prisma.location.findMany({ where: { businessId: session.businessId }, orderBy: { createdAt: "asc" } });
   return NextResponse.json({ locations: rows });
 }

@@ -8,6 +8,7 @@ export async function DashboardDock({ locale }: { locale: Locale }) {
   const items: [string, string][] = [
     ["overview", `${prefix}/dashboard`], ["customers", `${prefix}/dashboard/customers`],
     ["transactions", `${prefix}/dashboard/transactions`], ["analytics", `${prefix}/dashboard/analytics`],
+    ["locations", `${prefix}/dashboard/locations`], ["messages", `${prefix}/dashboard/messages`],
     ["designer", `${prefix}/dashboard/designer`], ["settings", `${prefix}/dashboard/settings`],
     ["scanner", `${prefix}/scan`],
   ];
