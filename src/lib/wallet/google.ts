@@ -1,5 +1,5 @@
 import "server-only";
-import { JWT } from "google-auth-library";
+import { JWT, GoogleAuth, Impersonated } from "google-auth-library";
 import { SignJWT, importPKCS8 } from "jose";
 import { logger } from "@/lib/logger";
 import { googleWalletOrigins, PUBLIC_BASE_URL } from "@/lib/urls";
@@ -17,11 +17,51 @@ export function objectId(serialNumber: string): string {
   return `${issuerId()}.${serialNumber}`;
 }
 
-function serviceAccount(): { email: string; key: string } | null {
+type SigningIdentity =
+  | { mode: "key"; email: string; key: string }
+  | { mode: "impersonated"; email: string; client: Impersonated };
+
+/**
+ * Two ways to sign a Wallet JWT:
+ *  - key: the classical service account JSON key (blocked by some org policies).
+ *  - impersonated: keyless Workload Identity Federation ADC -> IAM signBlob.
+ *    Set GOOGLE_WALLET_AUTH=impersonated, GOOGLE_WALLET_SERVICE_ACCOUNT_EMAIL and
+ *    either GOOGLE_EXTERNAL_ACCOUNT_JSON_BASE64 or GOOGLE_APPLICATION_CREDENTIALS.
+ *    The org policy iam.managed.disableServiceAccountKeyCreation does not apply.
+ */
+async function signingIdentity(): Promise<SigningIdentity | null> {
+  const mode = process.env.GOOGLE_WALLET_AUTH ?? "key";
+  if (mode === "impersonated") {
+    const email = process.env.GOOGLE_WALLET_SERVICE_ACCOUNT_EMAIL;
+    const b64 = process.env.GOOGLE_EXTERNAL_ACCOUNT_JSON_BASE64;
+    const keyFilename = process.env.GOOGLE_APPLICATION_CREDENTIALS;
+    if (!email || (!b64 && !keyFilename)) return null;
+    const credentials = b64 ? JSON.parse(Buffer.from(b64, "base64").toString("utf8")) : undefined;
+    const auth = new GoogleAuth({
+      scopes: ["https://www.googleapis.com/auth/cloud-platform"],
+      ...(credentials ? { credentials } : { keyFilename }),
+    });
+    const sourceClient = await auth.getClient();
+    return {
+      mode: "impersonated", email,
+      client: new Impersonated({
+        sourceClient, targetPrincipal: email, delegates: [],
+        targetScopes: ["https://www.googleapis.com/auth/wallet_object.issuer", "https://www.googleapis.com/auth/cloud-platform"],
+      }),
+    };
+  }
   const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
   const key = process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY_BASE64;
   if (!email || !key) return null;
-  return { email, key: Buffer.from(key, "base64").toString("utf8").replace(/\\n/g, "\n") };
+  return { mode: "key", email, key: Buffer.from(key, "base64").toString("utf8").replace(/\\n/g, "\n") };
+}
+
+function saveClaims(email: string, input: PassBuildInput) {
+  return {
+    iss: email, aud: "google", typ: "savetowallet", origins: googleWalletOrigins(),
+    payload: { loyaltyObjects: [{ id: objectId(input.serialNumber) }] },
+    iat: Math.floor(Date.now() / 1000), exp: Math.floor(Date.now() / 1000) + 3600,
+  };
 }
 
 /** Localized strings for the Google Wallet object (one entry per locale). */
@@ -60,10 +100,18 @@ export function buildGoogleLoyaltyObject(input: PassBuildInput): Record<string, 
 
 /** "Add to Google Wallet" JWT save link, signed with the issuer service account. */
 export async function buildGoogleSaveUrl(input: PassBuildInput): Promise<string> {
-  const account = serviceAccount();
+  const account = await signingIdentity();
   if (process.env.WALLETS_MODE !== "live" || !account || !issuerId()) {
     logger.info("wallet.google.mock_save_link", { serial: input.serialNumber });
     return `${PUBLIC_BASE_URL}/api/wallet/google/preview?serial=${encodeURIComponent(input.serialNumber)}&k=${webCardKey(input.serialNumber)}`;
+  }
+  if (account.mode === "impersonated") {
+    const header = Buffer.from(JSON.stringify({ alg: "RS256", typ: "JWT" })).toString("base64url");
+    const body = Buffer.from(JSON.stringify(saveClaims(account.email, input))).toString("base64url");
+    const signingInput = `${header}.${body}`;
+    const { signedBlob } = await account.client.sign(signingInput);
+    const token = `${signingInput}.${Buffer.from(signedBlob, "base64").toString("base64url")}`;
+    return `https://pay.google.com/gp/v/save/${token}`;
   }
   const key = await importPKCS8(account.key, "RS256");
   const token = await new SignJWT({
@@ -84,12 +132,12 @@ export async function buildGoogleSaveUrl(input: PassBuildInput): Promise<string>
 
 /** Patch the Wallet Object after a scan. Google has no push: the object itself changes. */
 export async function updateGoogleObject(input: PassBuildInput): Promise<boolean> {
-  const account = serviceAccount();
+  const account = await signingIdentity();
   if (process.env.WALLETS_MODE !== "live" || !account) {
     logger.info("wallet.google.mock_update", { serial: input.serialNumber });
     return false;
   }
-  const client = new JWT({
+  const client = account.mode === "impersonated" ? account.client : new JWT({
     email: account.email,
     key: account.key,
     scopes: ["https://www.googleapis.com/auth/wallet_object.issuer"],

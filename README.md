@@ -269,6 +269,53 @@ complete the steps below and set `APPLE_WALLET_ENABLED=true` in `/opt/chicle/pun
 5. Test mode allows a limited set of test users; request **publishing access** before going live.
 6. `GOOGLE_WALLET_CLASS_SUFFIX` forms the Loyalty Class id: `<issuerId>.<suffix>`.
 
+### If key creation is blocked (`iam.managed.disableServiceAccountKeyCreation`)
+
+Google's Wallet REST API and the `savetowallet` JWT require a service-account signing
+identity. Your organization's "Secure by Default" org policy blocks creating SA *keys*,
+so the OAuth installed-app client cannot substitute. Three ways forward, best first:
+
+1. **Org policy exception (least engineering work).** An Org Policy Administrator can
+   allow the constraint for just this project (smallest blast radius) or org-wide:
+   ```
+   # project-scoped override
+   cat > allow-wallet-key.yaml <<'EOF'
+   constraint: constraints/iam.managed.disableServiceAccountKeyCreation
+   booleanPolicy:
+     enforced: false
+   EOF
+   gcloud org-policies set-policy allow-wallet-key.yaml --project=PROJECT_ID
+   # or org-wide: gcloud org-policies disable-enforce constraints/iam.managed.disableServiceAccountKeyCreation --organization=ORG_ID
+   ```
+   Then create the SA key as above and run `npm run wallet:credentials`.
+
+2. **Different GCP organization.** Create the service account/key in a project outside
+   the enforcing organization (e.g. a project on a standalone Google account), enable
+   the Wallet Objects API there, and authorize that service account email in the
+   Google Pay & Wallet Console for your issuer. Then use option 1's env vars.
+
+3. **Keyless Workload Identity Federation + service account impersonation.** This is the
+   "more secure alternative" the error message recommends, and Punchy supports it
+   (`GOOGLE_WALLET_AUTH=impersonated`). No SA key is ever created:
+   - Create a Workload Identity Pool + OIDC provider for your deployment identity,
+     enable the IAM Credentials API, and grant the WIF principal
+     `roles/iam.workloadIdentityUser` plus `roles/iam.serviceAccountTokenCreator` on the
+     Wallet service account (the latter lets it call IAM `signBlob`).
+   - Download the **external_account** credential config JSON (not a key).
+   - Configure:
+     ```
+     npm run wallet:credentials -- /path/to/wif-config.json <issuerId> /opt/chicle/punchy/.env <wallet-sa@...iam.gserviceaccount.com>
+     ```
+     This sets `GOOGLE_WALLET_AUTH=impersonated`,
+     `GOOGLE_WALLET_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_EXTERNAL_ACCOUNT_JSON_BASE64`
+     (or `GOOGLE_APPLICATION_CREDENTIALS` pointing at the config) and the issuer ID.
+   - `buildGoogleSaveUrl()` signs the JWT through IAM `signBlob` and
+     `updateGoogleObject()` calls the REST API with the impersonated token.
+   - Set `WALLETS_MODE=live` and recreate the container.
+
+Until one of these is done, `walletAvailability().google` stays false and the card page
+shows the translated "coming soon" state; the QR + web card remain fully functional.
+
 ---
 
 ## 9. Stripe setup

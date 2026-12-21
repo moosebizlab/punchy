@@ -1,11 +1,17 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { walletAvailability } from "../src/lib/wallet/availability";
 
-const original = { ...process.env };
+const keys = [
+  "APPLE_WALLET_ENABLED", "WALLETS_MODE", "GOOGLE_WALLET_ISSUER_ID", "GOOGLE_WALLET_AUTH",
+  "GOOGLE_SERVICE_ACCOUNT_EMAIL", "GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY_BASE64",
+  "GOOGLE_WALLET_SERVICE_ACCOUNT_EMAIL", "GOOGLE_EXTERNAL_ACCOUNT_JSON_BASE64", "GOOGLE_APPLICATION_CREDENTIALS",
+];
+const original = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
 afterEach(() => {
-  process.env.APPLE_WALLET_ENABLED = original.APPLE_WALLET_ENABLED;
-  process.env.WALLETS_MODE = original.WALLETS_MODE;
-  process.env.GOOGLE_WALLET_ISSUER_ID = original.GOOGLE_WALLET_ISSUER_ID;
+  for (const k of keys) {
+    if (original[k] === undefined) delete process.env[k];
+    else process.env[k] = original[k];
+  }
 });
 
 describe("wallet availability", () => {
@@ -21,11 +27,31 @@ describe("wallet availability", () => {
     process.env.APPLE_WALLET_ENABLED = "false";
     expect(walletAvailability().apple).toBe(false);
   });
-  it("requires live mode + an issuer id for real Google Wallet objects", () => {
+  it("requires live mode + issuer id + a service account key in key mode", () => {
     process.env.WALLETS_MODE = "mock";
     expect(walletAvailability().google).toBe(false);
     process.env.WALLETS_MODE = "live";
     process.env.GOOGLE_WALLET_ISSUER_ID = "123456";
+    delete process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
+    delete process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY_BASE64;
+    expect(walletAvailability().google).toBe(false);
+    process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL = "sa@project.iam.gserviceaccount.com";
+    process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY_BASE64 = "a2V5";
+    expect(walletAvailability().google).toBe(true);
+  });
+  it("supports keyless WIF impersonation when SA key creation is blocked by org policy", () => {
+    process.env.WALLETS_MODE = "live";
+    process.env.GOOGLE_WALLET_ISSUER_ID = "123456";
+    process.env.GOOGLE_WALLET_AUTH = "impersonated";
+    delete process.env.GOOGLE_WALLET_SERVICE_ACCOUNT_EMAIL;
+    delete process.env.GOOGLE_EXTERNAL_ACCOUNT_JSON_BASE64;
+    delete process.env.GOOGLE_APPLICATION_CREDENTIALS;
+    expect(walletAvailability().google).toBe(false);
+    process.env.GOOGLE_WALLET_SERVICE_ACCOUNT_EMAIL = "wallet@project.iam.gserviceaccount.com";
+    process.env.GOOGLE_EXTERNAL_ACCOUNT_JSON_BASE64 = "eyJ0eXBlIjoiZXh0ZXJuYWxfYWNjb3VudCJ9";
+    expect(walletAvailability().google).toBe(true);
+    delete process.env.GOOGLE_EXTERNAL_ACCOUNT_JSON_BASE64;
+    process.env.GOOGLE_APPLICATION_CREDENTIALS = "/etc/punchy/wif.json";
     expect(walletAvailability().google).toBe(true);
   });
 });
