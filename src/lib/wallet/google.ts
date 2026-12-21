@@ -105,10 +105,11 @@ function apiClient(account: SigningIdentity) {
   });
 }
 
-function objectBody(input: PassBuildInput) {
+function objectBody(input: PassBuildInput, includeLogo = true) {
   const body = buildGoogleLoyaltyObject(input);
   delete body._localized;
   delete body._origins;
+  if (!includeLogo) delete body.heroImage;
   return body;
 }
 
@@ -141,12 +142,25 @@ export async function ensureGooglePass(input: PassBuildInput): Promise<void> {
     logger.info("wallet.google.class_created", { classId: classId() });
   }
   const objectUrl = `${base}/loyaltyObject/${encodeURIComponent(objectId(input.serialNumber))}`;
+  const insertObject = async (includeLogo: boolean) => {
+    try {
+      await client.request({ url: `${base}/loyaltyObject`, method: "POST", data: objectBody(input, includeLogo) });
+      return true;
+    } catch (error) {
+      if (includeLogo && input.design.logoUrl) {
+        // Google fetches heroImage server-side; a stale/unreachable logo must not block the pass.
+        logger.warn("wallet.google.object_insert_retry_without_logo", { error: String(error) });
+        return insertObject(false);
+      }
+      throw error;
+    }
+  };
   try {
     const existing = await client.request({ url: objectUrl, method: "GET" });
     if (existing.status !== 200) throw new Error("object missing");
-    await client.request({ url: objectUrl, method: "PATCH", data: objectBody(input) });
+    await client.request({ url: objectUrl, method: "PATCH", data: objectBody(input, false) });
   } catch {
-    await client.request({ url: `${base}/loyaltyObject`, method: "POST", data: objectBody(input) });
+    await insertObject(true);
     logger.info("wallet.google.object_created", { objectId: objectId(input.serialNumber) });
   }
 }
