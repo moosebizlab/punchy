@@ -87,7 +87,14 @@ def backup(path: str) -> str:
     return dest
 
 
-def write_fresh(path: str, text: str) -> None:
+def write_fresh(path: str, text: str, in_place: bool = False) -> None:
+    if in_place:
+        # nginx/chicle.conf is a SINGLE-FILE bind mount into chicle-nginx. Replacing
+        # the inode (os.replace) leaves the container holding the old file. Truncate
+        # and write the SAME inode so the bind mount sees the new config.
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+        return
     tmp = f"{path}.punchy-tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(text)
@@ -138,7 +145,7 @@ def setup_nginx(path: str) -> bool:
         print("nginx: /punchy 301 already present")
 
     if changed:
-        write_fresh(path, text)
+        write_fresh(path, text, in_place=True)
     cert = "/etc/letsencrypt/live/punchy.chicle.ca/fullchain.pem"
     if not os.path.isfile(cert):
         print(f"WARNING: {cert} not found on this host — run certbot before nginx -t")

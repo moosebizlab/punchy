@@ -27,7 +27,7 @@ done
 docker compose exec -T punchy npx prisma migrate deploy
 
 echo "== 5. reload nginx with the new config =="
-docker compose up -d nginx
+docker compose up -d --force-recreate nginx
 
 echo "== 6. health =="
 sleep 5

@@ -11,3 +11,6 @@ tsconfig.tsbuildinfo
 .prisma/
 public/uploads/
 .hallmark/
+
+__pycache__/
+*.pyc
