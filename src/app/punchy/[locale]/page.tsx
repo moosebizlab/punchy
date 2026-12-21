@@ -108,7 +108,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
-      <section className="band field-pink" id="pricing">
+      <section className="band pricing-band" id="pricing">
         <div className="container">
           <div className="section-head">
             <h2>{t("landing.pricing.title")}</h2>

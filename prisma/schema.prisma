@@ -313,6 +313,8 @@ model Subscription {
   currentPeriodEnd     DateTime?
   cancelAtPeriodEnd    Boolean            @default(false)
   pastDueSince         DateTime?
+  // Complimentary account: full plan, never billed, no trial/read-only state.
+  comped               Boolean            @default(false)
   createdAt            DateTime           @default(now())
   updatedAt            DateTime           @updatedAt
 }

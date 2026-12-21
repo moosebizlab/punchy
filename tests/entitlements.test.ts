@@ -48,6 +48,22 @@ describe("entitlements — the central plan authority", () => {
     expect(late.readOnly).toBe(true);
   });
 
+  it("a comped account stays fully open on Pro with no trial, billing or expiry state", () => {
+    const e = entitlements({ plan: "PRO", status: "EXPIRED", trialEndsAt: new Date(now.getTime() - 30 * day), comped: true, now });
+    expect(e.comped).toBe(true);
+    expect(e.status).toBe("EXPIRED");
+    expect(e.readOnly).toBe(false);
+    expect(e.canReward).toBe(true); // comp overrides even a stale EXPIRED status
+  });
+  it("a comped ACTIVE account never shows trial, past-due or reactivate prompts", () => {
+    const e = entitlements({ plan: "PRO", status: "ACTIVE", comped: true, now });
+    expect(e.comped).toBe(true);
+    expect(e.canReward).toBe(true);
+    expect(e.showTrialBanner).toBe(false);
+    expect(e.showReactivatePrompt).toBe(false);
+    expect(e.isTrial).toBe(false);
+    expect(e.caps.cards).toBe(PLANS.PRO.caps.cards);
+  });
   it("canceled/expired is read-only (cards still render, rewarding blocked)", () => {
     for (const status of ["CANCELED", "EXPIRED"] as const) {
       const e = entitlements({ plan: "ELITE", status, now });

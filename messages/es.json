@@ -386,7 +386,19 @@
       "save": "Guardar",
       "saved": "Guardado",
       "promoNote": "¿Tienes un código promo de bienvenida? Ingrésalo al pagar."
-    }
+    },
+    "quickActions": "Acciones rápidas",
+    "shareCard": "Compartir enlace de registro",
+    "openScanner": "Abrir el escáner del equipo",
+    "editCard": "Editar la tarjeta",
+    "yourCard": "Tu tarjeta",
+    "noCard": "Completa la configuración para crear tu primera tarjeta",
+    "recentActivity": "Actividad reciente",
+    "noActivity": "Aún no hay escaneos. Comparte tu enlace de registro.",
+    "recentCustomers": "Nuevos clientes",
+    "viewAll": "Ver todo",
+    "compedNote": "Cuenta de cortesía: todo Pro está abierto, sin cargos, nunca.",
+    "compedBadge": "Pro · sin cargos"
   },
   "billing": {
     "statuses": {

@@ -23,6 +23,7 @@ export async function POST(request: Request) {
   if (!parsed.success || !PLAN_ORDER.includes(parsed.data.plan)) return NextResponse.json({ error: "VALIDATION" }, { status: 400 });
   const business = await prisma.business.findUnique({ where: { id: session.businessId }, include: { subscription: true } });
   if (!business) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
+  if (business.subscription?.comped) return NextResponse.redirect(absoluteUrl("/dashboard/settings?billing=comped"), 303);
   const customerId = business.stripeCustomerId;
   if (!customerId || !process.env.STRIPE_SECRET_KEY) {
     return NextResponse.redirect(absoluteUrl("/dashboard/settings?billing=unconfigured"), 303);

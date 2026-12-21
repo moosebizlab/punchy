@@ -386,7 +386,19 @@
       "save": "Save",
       "saved": "Saved",
       "promoNote": "Have a welcome promo code? Enter it at checkout."
-    }
+    },
+    "quickActions": "Quick actions",
+    "shareCard": "Share join link",
+    "openScanner": "Open staff scanner",
+    "editCard": "Edit card design",
+    "yourCard": "Your card",
+    "noCard": "Finish onboarding to create your first card",
+    "recentActivity": "Recent activity",
+    "noActivity": "No scans yet. Share your join link to get started.",
+    "recentCustomers": "New customers",
+    "viewAll": "View all",
+    "compedNote": "Comped account: everything on Pro is open, with no charges, ever.",
+    "compedBadge": "Pro · no charges"
   },
   "billing": {
     "statuses": {

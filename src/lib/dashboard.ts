@@ -21,6 +21,7 @@ export async function dashboardContext(): Promise<{
     trialEndsAt: business.subscription?.trialEndsAt,
     pastDueSince: business.subscription?.pastDueSince,
     graceDays: Number(process.env.STRIPE_GRACE_DAYS ?? 7),
+    comped: business.subscription?.comped ?? false,
   });
   return { session, business, ent };
 }

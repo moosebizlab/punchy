@@ -386,7 +386,19 @@
       "save": "Enregistrer",
       "saved": "Enregistré",
       "promoNote": "Vous avez un code promo de bienvenue? Saisissez-le à la commande."
-    }
+    },
+    "quickActions": "Actions rapides",
+    "shareCard": "Partager le lien d'inscription",
+    "openScanner": "Ouvrir le scanneur de l'équipe",
+    "editCard": "Modifier la carte",
+    "yourCard": "Votre carte",
+    "noCard": "Terminez la configuration pour créer votre première carte",
+    "recentActivity": "Activité récente",
+    "noActivity": "Aucun scan pour l'instant. Partagez votre lien d'inscription.",
+    "recentCustomers": "Nouveaux clients",
+    "viewAll": "Tout voir",
+    "compedNote": "Compte offert : toutes les fonctions Pro sont ouvertes, sans jamais de frais.",
+    "compedBadge": "Pro · sans frais"
   },
   "billing": {
     "statuses": {

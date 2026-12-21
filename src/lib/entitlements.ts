@@ -9,6 +9,7 @@ export interface EntitlementInput {
   pastDueSince?: Date | string | null;
   currentPeriodEnd?: Date | string | null;
   graceDays?: number;
+  comped?: boolean;
   now?: Date;
 }
 
@@ -24,6 +25,7 @@ export interface Entitlements {
   showTrialBanner: boolean;
   showReactivatePrompt: boolean;
   pastDueGraceDaysLeft: number;
+  comped: boolean;
 }
 
 function toDate(value?: Date | string | null): Date | null {
@@ -42,7 +44,9 @@ export function entitlements(input: EntitlementInput): Entitlements {
   const graceDays = input.graceDays ?? 7;
   const trialEndsAt = toDate(input.trialEndsAt);
   const pastDueSince = toDate(input.pastDueSince);
-  const inTrial = input.status === "TRIALING";
+  // A comped account is active on its plan forever, never trialing, never billed.
+  const comped = input.comped === true;
+  const inTrial = !comped && input.status === "TRIALING";
   const effectivePlan: PlanSlug = inTrial ? "PRO" : input.plan;
 
   // A trial that has run out but whose webhook hasn't landed yet is expired.
@@ -51,7 +55,7 @@ export function entitlements(input: EntitlementInput): Entitlements {
     input.status === "PAST_DUE" && pastDueSince !== null &&
     pastDueSince.getTime() + graceDays * 86_400_000 <= now.getTime();
 
-  const terminal = input.status === "CANCELED" || input.status === "EXPIRED" || trialExpired || graceExpired;
+  const terminal = !comped && (input.status === "CANCELED" || input.status === "EXPIRED" || trialExpired || graceExpired);
   const readOnly = terminal;
   const canReward = !readOnly;
 
@@ -71,9 +75,10 @@ export function entitlements(input: EntitlementInput): Entitlements {
     canReward,
     isTrial: inTrial && !trialExpired,
     trialDaysLeft,
-    showTrialBanner: inTrial && !trialExpired,
+    showTrialBanner: inTrial && !trialExpired && !comped,
     showReactivatePrompt: terminal,
     pastDueGraceDaysLeft,
+    comped,
   };
 }
 
