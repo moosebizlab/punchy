@@ -318,6 +318,25 @@ shows the translated "coming soon" state; the QR + web card remain fully functio
 
 ---
 
+## 8b. Phase 2 features
+
+| Feature | Where | Plan gate |
+|---|---|---|
+| Multiple locations | `/dashboard/locations`, `/api/locations` (GET owner/staff, POST/PATCH/DELETE owner) | all plans |
+| Proximity / geofence | `POST /api/proximity/check?k=...` with `{lat,lng,serialNumber}`; `src/lib/geo.ts` (haversine) | `proximityMessages` (Growth+) |
+| Push & email promos | `/dashboard/messages`, `POST /api/messages`; `addGoogleWalletMessage()` uses Google's `addMessage` endpoint, Apple passes get an APNs refresh | `pushMessagesPerMonth` (Growth 1/mo, Pro unlimited) |
+| Per-language delivery | `src/lib/messages.ts` picks customer `preferredLocale` then business default then `en`; `MessageDelivery` records the language actually used | — |
+| CSV export | `GET /api/export/customers?lang=fr`, `GET /api/export/transactions?lang=es` | `dataExport` (Pro/trial) |
+| Branded receipts | `sendReceiptEmail()` on every successful scan, in the customer's language | — |
+
+Marketing audience is **only** customers with `marketingConsent=true` (CASL); unsubscribe sets it
+false. Email promos always carry the unsubscribe link. Scans accept an optional `locationId` and
+store it on the transaction; the staff scanner lets staff pick a location. Migration:
+`20261221215648_phase2_messages_locations`. Phase 3 (automated birthday/win-back campaigns,
+SMS, API keys, NFC) is still on the roadmap and labeled "coming soon".
+
+---
+
 ## 9. Stripe setup
 
 ### Products and prices

@@ -5,6 +5,25 @@ Two parts: automated checks (run on every change) and a manual QA script you rep
 
 ---
 
+## Phase 2 manual QA (repeat in EN, FR, ES)
+
+1. Sign in as an owner, open **Locations** (`/dashboard/locations`) and add a store with
+   coordinates and a geofence radius (e.g. 300 m). Edit the radius, then delete and re-add.
+2. Open **Messages** (`/dashboard/messages`). Compose a subject and a body in English,
+   French and Spanish, choose Wallet push, target the location, and send. Confirm the
+   "sent to N customers" notice and the row in Past messages. Consenting customers only.
+3. With a French-joined customer's card, call `POST /api/proximity/check?k=<card key>`
+   with coordinates inside the geofence; verify the returned body is French (`Bonjour`)
+   and `locale=fr`. Repeat outside the radius: no messages.
+4. On Customers and Transactions pages use **Export ... (CSV)**; check headers are in the
+   page's language and that commas/quotes in names are escaped.
+5. Scan a card with a location selected; confirm the transaction carries that location and
+   a receipt email is emitted in the customer's language (`EMAIL_MODE=log` in test mode).
+6. Verify plan gates: on Starter, CSV export and proximity send return 403; Growth allows
+   one push message per month; Pro is unlimited.
+7. Confirm the pricing page no longer labels "Store proximity messages" or
+   "Unlimited push messages" as coming soon; only the Phase 3 roadmap note remains.
+
 ## A. Automated
 
 ```bash
