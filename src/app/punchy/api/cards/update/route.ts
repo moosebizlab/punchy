@@ -47,7 +47,7 @@ export async function POST(request: Request) {
     where: { id: card.id },
     data: {
       name: d.name, type: d.type,
-      design: { brandColor: d.brandColor, backgroundColor: d.backgroundColor, foregroundColor: d.foregroundColor, labelColor: d.labelColor },
+      design: { ...(card.design as object), brandColor: d.brandColor, backgroundColor: d.backgroundColor, foregroundColor: d.foregroundColor, labelColor: d.labelColor },
       rules: { ...(card.rules as object), type: d.type, stampsRequired: d.stampsRequired, pointsPerVisit: d.pointsPerVisit, collectBirthday: d.collectBirthday, collectPhone: d.collectPhone },
     },
   });

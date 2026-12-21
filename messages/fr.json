@@ -286,7 +286,11 @@
       "VOID": "Action annulée"
     },
     "showQr": "Afficher le code QR",
-    "hideQr": "Masquer le code QR"
+    "hideQr": "Masquer le code QR",
+    "yourCode": "Code de votre carte",
+    "copyCode": "Copier le code",
+    "codeHint": "Présentez ce code au comptoir si la caméra ne lit pas le QR.",
+    "copied": "Code copié"
   },
   "scanner": {
     "title": "Scan pour l'équipe",
@@ -321,7 +325,12 @@
       "nothingToVoid": "Rien à annuler."
     },
     "logout": "Se déconnecter",
-    "installHint": "Ajoutez cette page à votre écran d'accueil pour y accéder rapidement."
+    "installHint": "Ajoutez cette page à votre écran d'accueil pour y accéder rapidement.",
+    "cameraReady": "Caméra activée — présentez le code QR",
+    "cameraDenied": "Accès à la caméra bloqué. Saisissez le code de la carte ci-dessous.",
+    "scanning": "Recherche d'un code QR…",
+    "codeLabel": "Code de la carte (saisie manuelle)",
+    "businessLabel": "Identifiant du commerce"
   },
   "dashboard": {
     "title": "Tableau de bord",
@@ -398,7 +407,10 @@
     "recentCustomers": "Nouveaux clients",
     "viewAll": "Tout voir",
     "compedNote": "Compte offert : toutes les fonctions Pro sont ouvertes, sans jamais de frais.",
-    "compedBadge": "Pro · sans frais"
+    "compedBadge": "Pro · sans frais",
+    "chartTitle": "Visites cette semaine",
+    "totalCustomers": "Clients sur votre carte",
+    "thisWeek": "7 derniers jours"
   },
   "billing": {
     "statuses": {
@@ -491,7 +503,8 @@
   },
   "wallet": {
     "appleComingSoon": "Bientôt disponible",
-    "appleDisabled": "La prise en charge d'Apple Wallet arrive bientôt. Utilisez Google Wallet ou la carte Web pour l'instant."
+    "appleDisabled": "La prise en charge d'Apple Wallet arrive bientôt. Utilisez Google Wallet ou la carte Web pour l'instant.",
+    "googleDisabled": "La prise en charge de Google Wallet arrive bientôt. Présentez le QR ou le code de la carte au comptoir pour l'instant."
   },
   "staffPanel": {
     "title": "Équipe et scanneur",

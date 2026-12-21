@@ -6,6 +6,7 @@ import { computeState, rewardReady, type CardRules, type TxLike } from "@/lib/re
 import { formatDateTime } from "@/lib/format";
 import { qrDataUrl } from "@/lib/qr";
 import { CardPreview } from "@/components/CardPreview";
+import { CardCode } from "@/components/CardCode";
 import { walletAvailability } from "@/lib/wallet/availability";
 import type { Locale } from "@/i18n/config";
 
@@ -36,9 +37,10 @@ export default async function WebCardPage({ params, searchParams }: {
   const text = pass.card.texts.find((x) => x.locale === locale) ?? pass.card.texts.find((x) => x.locale === pass.card.defaultLocale);
   const qr = await qrDataUrl(serial);
   const design = pass.card.design as Record<string, string>;
+  const logoUrl = design.logoUrl ?? pass.business.logoUrl;
 
   return (
-    <div className="container" style={{ padding: "40px 0" }}>
+    <div className="container" style={{ padding: "40px 0", maxWidth: 900 }}>
       <h1 style={{ fontSize: "2rem" }}>{t("title")}</h1>
       <div className="grid-2">
         <div>
@@ -47,25 +49,29 @@ export default async function WebCardPage({ params, searchParams }: {
             brandColor={design.brandColor ?? pass.business.brandColor}
             stamps={state.stamps} required={rules.stampsRequired ?? 10}
             rewardText={text?.rewardDescription ?? ""} locale={locale}
+            logoUrl={logoUrl} qrSrc={qr} code={serial} codeLabel={t("yourCode")}
           />
           {ready && <div className="notice notice-ok"><strong>{t("rewardReady")}</strong><p>{t("rewardReadyBody")}</p></div>}
-          <div className="panel" style={{ marginTop: 18 }}>
+          <CardCode code={serial} label={t("yourCode")} copyLabel={t("copyCode")} hint={t("codeHint")} />
+        </div>
+        <div>
+          <div className="panel">
             <p className="small"><strong>{t("member")}:</strong> {pass.customer.name}</p>
             <p className="small"><strong>{t("points")}:</strong> {state.points}</p>
             <p className="small muted">{t("lastUpdate")}: {formatDateTime(pass.lastUpdatedAt, locale)}</p>
           </div>
-        </div>
-        <div>
-          <div className="qr-box"><img src={qr} alt={t("showQr")} /></div>
-          <h3 style={{ marginTop: 22 }}>{join("walletTitle")}</h3>
+          <h3 style={{ marginTop: 24 }}>{join("walletTitle")}</h3>
           <div className="row">
             {availability.apple
               ? <a className="btn btn-primary" href={`/api/wallet/download?serial=${encodeURIComponent(serial)}&wallet=APPLE&k=${encodeURIComponent(k ?? "")}`}>{join("apple")}</a>
               : <span className="btn btn-quiet" aria-disabled="true" title={walletT("appleDisabled")}>{join("apple")} · {walletT("appleComingSoon")}</span>}
-            <a className="btn btn-ghost" href={`/api/wallet/google?serial=${encodeURIComponent(serial)}&k=${encodeURIComponent(k ?? "")}`}>{join("google")}</a>
+            {availability.google
+              ? <a className="btn btn-ghost" href={`/api/wallet/google?serial=${encodeURIComponent(serial)}&k=${encodeURIComponent(k ?? "")}`}>{join("google")}</a>
+              : <span className="btn btn-quiet" aria-disabled="true" title={walletT("googleDisabled")}>{join("google")} · {walletT("appleComingSoon")}</span>}
           </div>
           <p className="small muted" style={{ marginTop: 8 }}>{join("webFallback")}</p>
           {!availability.apple && <p className="small muted">{walletT("appleDisabled")}</p>}
+          {!availability.google && <p className="small muted">{walletT("googleDisabled")}</p>}
           <h3 style={{ marginTop: 28 }}>{t("historyTitle")}</h3>
           {rows.length === 0 ? <p className="muted">{t("noHistory")}</p> : (
             <div className="scroll-x"><table><tbody>

@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { dashboardContext } from "@/lib/dashboard";
-import { overview } from "@/lib/analytics";
+import { overview, visitsByDay } from "@/lib/analytics";
 import { prisma } from "@/lib/db";
 import { CardPreview } from "@/components/CardPreview";
 import { joinUrl, posterUrl } from "@/lib/urls";
@@ -16,8 +16,9 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
   const t = await getTranslations({ locale: loc, namespace: "dashboard" });
   const tx = await getTranslations({ locale: loc, namespace: "card.tx" });
   const prefix = loc === "en" ? "" : `/${loc}`;
-  const [data, recent, activity, card] = await Promise.all([
+  const [data, chart, recent, activity, card] = await Promise.all([
     overview(ctx.business.id),
+    visitsByDay(ctx.business.id),
     prisma.customer.findMany({ where: { businessId: ctx.business.id }, orderBy: { createdAt: "desc" }, take: 5 }),
     prisma.transaction.findMany({ where: { businessId: ctx.business.id }, orderBy: { createdAt: "desc" }, take: 6, include: { customer: true } }),
     prisma.card.findFirst({ where: { businessId: ctx.business.id }, include: { texts: true } }),
@@ -45,7 +46,27 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
         <Link className="btn btn-quiet" href={`${prefix}/dashboard/designer`}>{t("editCard")}</Link>
       </div>
 
-      <div className="metrics" style={{ marginTop: 32 }}>
+      <div className="dash-band" data-reveal>
+        <div>
+          <h2>{t("totalCustomers")}</h2>
+          <strong>{data.totalCustomers}</strong>
+          <p className="small" style={{ margin: "8px 0 0" }}>{t("thisWeek")}: {chart.reduce((a, b) => a + b.count, 0)} {t("chartTitle").toLowerCase()}</p>
+        </div>
+        <div style={{ minWidth: 260, flex: 1 }}>
+          <p className="label">{t("chartTitle")}</p>
+          <div className="chart" role="img" aria-label={t("chartTitle")}>
+            {chart.map((d, i) => (
+              <div className="chart-col" key={i}>
+                <span className="small">{d.count || ""}</span>
+                <div className="chart-bar" style={{ height: `${Math.max(2, Math.min(70, d.count * 12))}px` }} />
+                <span className="chart-label">{d.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="metrics" style={{ marginTop: 32 }} data-reveal>
         {[["newMembers", data.newMembers], ["visits", data.visits], ["redemptions", data.redemptions], ["repeatRate", `${Math.round(data.repeatRate * 100)}%`]].map(([key, value]) => (
           <div className="metric" key={key as string}><strong>{value}</strong><span className="small muted">{t(`overview.${key}` as "overview.newMembers")}</span></div>
         ))}

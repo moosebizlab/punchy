@@ -5,7 +5,7 @@ import { entitlements, type Entitlements } from "@/lib/entitlements";
 
 export async function dashboardContext(): Promise<{
   session: { sub: string; businessId: string; locale?: string };
-  business: { id: string; name: string; slug: string; brandColor: string; defaultLocale: string; stripeCustomerId: string | null };
+  business: { id: string; name: string; slug: string; brandColor: string; defaultLocale: string; stripeCustomerId: string | null; logoUrl: string | null };
   ent: Entitlements;
 } | null> {
   const session = await getOwnerSession();

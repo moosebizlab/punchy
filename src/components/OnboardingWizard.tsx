@@ -88,7 +88,7 @@ export function OnboardingWizard({ locale, csrf, labels }: { locale: Locale; csr
         </div>
         <div>
           <h3>{labels.livePreview}</h3>
-          <CardPreview businessName={businessName} cardName={cardName} brandColor={brandColor} stamps={type === "STAMP" ? 3 : 0} required={stampsRequired} rewardText={rewardDescription || labels.reward} locale={defaultLanguage} />
+          <CardPreview businessName={businessName} cardName={cardName} brandColor={brandColor} stamps={type === "STAMP" ? 3 : 0} required={stampsRequired} rewardText={rewardDescription || labels.reward} locale={defaultLanguage} logoUrl={logoUrl} />
           {logoUrl && <p className="small muted">{logoUrl}</p>}
         </div>
       </div>

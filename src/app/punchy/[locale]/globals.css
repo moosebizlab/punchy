@@ -123,6 +123,39 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--pink); }
 .preview-card .mark { aspect-ratio: 1; border-radius: 50%; border: 2px dashed var(--pink-soft); display: grid; place-items: center; }
 .preview-card .mark.on { background: var(--pink); border-style: solid; border-color: var(--pink); }
 .preview-card .foot { margin-top: 16px; font-size: 0.78rem; color: var(--pink-soft); }
+.card-logo { width: 36px; height: 36px; border-radius: var(--radius-sm); object-fit: contain; background: var(--surface); flex: none; }
+.card-qr { margin-top: 20px; padding: 12px; background: var(--surface); border-radius: var(--radius-sm); display: flex; gap: 16px; align-items: center; color: var(--ink); }
+.card-qr img { display: block; width: 92px; height: 92px; flex: none; }
+.card-qr-text { display: grid; gap: 4px; min-width: 0; }
+.card-qr-text .foot { margin-top: 0; color: var(--ink-soft); }
+.card-code { font-size: 0.74rem; color: var(--ink); overflow-wrap: anywhere; }
+.copy-code { margin-top: 12px; }
+
+/* Motion layer (progressive enhancement; content visible without script) */
+.js-motion [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 520ms ease, transform 520ms ease; transition-delay: var(--reveal-delay, 0ms); }
+.js-motion [data-reveal].in-view { opacity: 1; transform: none; }
+.js-motion .hero-photo-frame img { animation: heroDrift 18s ease-in-out infinite alternate; }
+@keyframes heroDrift { from { transform: scale(1); } to { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) {
+  .js-motion [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .js-motion .hero-photo-frame img { animation: none !important; }
+}
+
+/* Dashboard bottom dock */
+.dash-dock { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: min(100% - 24px, 900px); z-index: 40; background: var(--surface); border: 1px solid var(--line); border-bottom: none; border-radius: var(--radius) var(--radius) 0 0; padding: 12px 12px; display: flex; gap: 4px; justify-content: space-around; overflow-x: auto; }
+.dash-dock a { flex: 1 0 auto; text-align: center; text-decoration: none; color: var(--ink); font-size: 0.8rem; font-weight: 600; padding: 8px 12px; border-radius: var(--radius-sm); white-space: nowrap; }
+.dash-dock a:hover { background: var(--pink-soft); color: var(--pink-ink); }
+.dash-dock a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.dash { padding-bottom: 88px; }
+.dash-band { background: var(--ink); color: var(--surface); border-radius: var(--radius); padding: 28px; margin: 24px 0; display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.dash-band h2 { color: var(--surface); margin: 0 0 8px; }
+.dash-band strong { font: 700 2.8rem/1 var(--font-display); color: var(--pink); }
+.chart { display: flex; gap: 8px; align-items: end; height: 90px; }
+.chart-col { display: grid; gap: 8px; justify-items: center; flex: 1; }
+.chart-bar { width: 100%; max-width: 36px; background: var(--pink); border-radius: 6px 6px 0 0; min-height: 2px; transform-origin: bottom; }
+.chart-label { font-size: 0.7rem; color: var(--ink-soft); }
+@media (max-width: 640px) { .dash-band { padding: 20px; } .dash-dock a { font-size: 0.7rem; padding: 8px 8px; } }
+
 
 .price { font: 700 2.1rem/1 var(--font-display); }
 .price small { font: 400 0.9rem/1 var(--font-body); color: var(--ink-soft); }

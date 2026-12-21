@@ -10,8 +10,8 @@ type CardView = {
 };
 type Labels = Record<string, unknown> & { tabs: string[]; types: Record<string, string> };
 
-export function DesignerClient({ locale, csrf, card, brandColor, cardCount, cardLimit, joinUrl, posterUrl, labels }: {
-  locale: Locale; csrf: string; card: CardView | null; brandColor: string;
+export function DesignerClient({ locale, csrf, card, brandColor, cardCount, cardLimit, joinUrl, posterUrl, logoUrl, labels }: {
+  locale: Locale; csrf: string; card: CardView | null; brandColor: string; logoUrl?: string | null;
   cardCount: number; cardLimit: number; joinUrl: string; posterUrl: string; labels: Labels;
 }) {
   const [tab, setTab] = useState(0);
@@ -96,7 +96,7 @@ export function DesignerClient({ locale, csrf, card, brandColor, cardCount, card
         </div>
         <div>
           <h3>{t("preview")}</h3>
-          <CardPreview businessName={name} cardName={name} brandColor={color} stamps={3} required={required} rewardText={current.rewardDescription} locale={textLocale} />
+          <CardPreview businessName={name} cardName={name} brandColor={color} stamps={3} required={required} rewardText={current.rewardDescription} locale={textLocale} logoUrl={card?.design.logoUrl ?? logoUrl} />
         </div>
       </div>
     </div>

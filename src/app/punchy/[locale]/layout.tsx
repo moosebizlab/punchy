@@ -6,6 +6,7 @@ import { getMessages, intlLocale, locales, defaultLocale, type Locale } from "@/
 import { absoluteUrl, localeUrl } from "@/lib/urls";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { MotionLayer } from "@/components/MotionLayer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -41,6 +42,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <html lang={intlLocale[locale]}>
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
+          <MotionLayer />
           {bare ? <main id="main" className="bare-flow">{children}</main> : <>
             <SiteHeader locale={locale} publicPath={publicPath} />
             <main id="main">{children}</main>

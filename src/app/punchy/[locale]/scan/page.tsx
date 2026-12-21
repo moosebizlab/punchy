@@ -22,5 +22,7 @@ export default async function ScanPage({ params }: { params: Promise<{ locale: s
       nothingToVoid: t("messages.nothingToVoid"),
     },
     logout: t("logout"), installHint: t("installHint"), validation: common("error"),
+    cameraReady: t("cameraReady"), cameraDenied: t("cameraDenied"), scanning: t("scanning"),
+    codeLabel: t("codeLabel"), businessLabel: t("businessLabel"),
   }} />;
 }

@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   const card = await prisma.card.create({
     data: {
       businessId: business.id, name: d.cardName, slug, type: d.type, defaultLocale: d.defaultLanguage,
-      design: { brandColor: d.brandColor, backgroundColor: "#1B1B1F", foregroundColor: "#FFFFFF", labelColor: d.brandColor },
+      design: { brandColor: d.brandColor, backgroundColor: "#1B1B1F", foregroundColor: "#FFFFFF", labelColor: d.brandColor, ...(d.logoUrl ? { logoUrl: d.logoUrl } : {}) },
       rules: { type: d.type, stampsRequired: d.stampsRequired, pointsPerVisit: d.pointsPerVisit, collectBirthday: true, collectPhone: false, rewardTiers: d.type === "POINTS" ? [{ points: 100, name: d.rewardDescription || d.cardName }] : [] },
       texts: { create: [{ businessId: business.id, locale: d.defaultLanguage, headerTitle: d.cardName, rewardDescription: d.rewardDescription || d.cardName, terms: d.terms }] },
     },

@@ -286,7 +286,11 @@
       "VOID": "Action undone"
     },
     "showQr": "Show QR code",
-    "hideQr": "Hide QR code"
+    "hideQr": "Hide QR code",
+    "yourCode": "Your card code",
+    "copyCode": "Copy code",
+    "codeHint": "Show this code at the counter if the camera can't read the QR.",
+    "copied": "Code copied"
   },
   "scanner": {
     "title": "Staff scanner",
@@ -321,7 +325,12 @@
       "nothingToVoid": "Nothing to undo."
     },
     "logout": "Sign out",
-    "installHint": "Add this page to your home screen for quick access."
+    "installHint": "Add this page to your home screen for quick access.",
+    "cameraReady": "Camera on — hold the QR code in view",
+    "cameraDenied": "Camera access was blocked. Enter the card code manually below.",
+    "scanning": "Looking for a QR code…",
+    "codeLabel": "Card code (manual entry)",
+    "businessLabel": "Business slug"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -398,7 +407,10 @@
     "recentCustomers": "New customers",
     "viewAll": "View all",
     "compedNote": "Comped account: everything on Pro is open, with no charges, ever.",
-    "compedBadge": "Pro · no charges"
+    "compedBadge": "Pro · no charges",
+    "chartTitle": "Visits this week",
+    "totalCustomers": "Customers on your card",
+    "thisWeek": "Last 7 days"
   },
   "billing": {
     "statuses": {
@@ -491,7 +503,8 @@
   },
   "wallet": {
     "appleComingSoon": "Coming soon",
-    "appleDisabled": "Apple Wallet support is coming soon. Use Google Wallet or the web card for now."
+    "appleDisabled": "Apple Wallet support is coming soon. Use Google Wallet or the web card for now.",
+    "googleDisabled": "Google Wallet support is coming soon. Show the QR or card code at the counter for now."
   },
   "staffPanel": {
     "title": "Staff & scanner",

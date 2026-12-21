@@ -25,7 +25,7 @@ export default async function DesignerPage({ params }: { params: Promise<{ local
   } : null;
   return <DesignerClient
     locale={locale as Locale} csrf={csrf} card={cardView} brandColor={ctx.business.brandColor}
-    cardCount={cards.length} cardLimit={ctx.ent.caps.cards as number}
+    cardCount={cards.length} cardLimit={ctx.ent.caps.cards as number} logoUrl={ctx.business.logoUrl}
     joinUrl={card ? joinUrl(card.slug, locale as Locale) : ""}
     posterUrl={card ? posterUrl(card.slug, locale as Locale) : ""}
     labels={{

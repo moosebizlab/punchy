@@ -2,23 +2,37 @@ import type { Locale } from "@/i18n/config";
 
 export function CardPreview({
   businessName, cardName, brandColor = "#FF3D7F", stamps = 0, required = 10,
-  rewardText = "", locale = "en",
+  rewardText = "", locale = "en", logoUrl, qrSrc, code, codeLabel,
 }: {
   businessName: string; cardName: string; brandColor?: string; stamps?: number;
   required?: number; rewardText?: string; locale?: Locale;
+  logoUrl?: string | null; qrSrc?: string; code?: string; codeLabel?: string;
 }) {
   const marks = Array.from({ length: Math.min(required, 15) }, (_, i) => i < stamps);
   return (
     <div className="preview-card" style={{ background: "var(--ink)", borderTop: `6px solid ${brandColor}` }} lang={locale}>
-      <div className="row" style={{ justifyContent: "space-between" }}>
-        <span className="brand">{businessName}</span>
+      <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start" }}>
+        <div className="row" style={{ gap: 10 }}>
+          {logoUrl && <img src={logoUrl} alt="" className="card-logo" width={36} height={36} />}
+          <span className="brand">{businessName}</span>
+        </div>
         <span className="tag" style={{ background: brandColor, color: "var(--surface)" }}>{cardName}</span>
       </div>
-      <p className="reward" style={{ marginTop: 14 }}>{rewardText}</p>
+      {rewardText && <p className="reward" style={{ marginTop: 14 }}>{rewardText}</p>}
       <div className="marks" aria-label={`${stamps}/${required}`}>
         {marks.map((on, i) => <span key={i} className={`mark${on ? " on" : ""}`} style={on ? { background: brandColor, borderColor: brandColor } : undefined}>{on ? "✦" : ""}</span>)}
       </div>
-      <p className="foot">{stamps}/{required} · Punchy</p>
+      {qrSrc && (
+        <div className="card-qr">
+          <img src={qrSrc} alt={codeLabel ?? "QR code"} width={92} height={92} />
+          <div className="card-qr-text">
+            {codeLabel && <span className="small">{codeLabel}</span>}
+            {code && <code className="card-code">{code}</code>}
+            <span className="foot">{stamps}/{required}</span>
+          </div>
+        </div>
+      )}
+      {!qrSrc && <p className="foot">{stamps}/{required} · Punchy</p>}
     </div>
   );
 }

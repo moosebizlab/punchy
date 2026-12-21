@@ -286,7 +286,11 @@
       "VOID": "Acción deshecha"
     },
     "showQr": "Mostrar código QR",
-    "hideQr": "Ocultar código QR"
+    "hideQr": "Ocultar código QR",
+    "yourCode": "Código de tu tarjeta",
+    "copyCode": "Copiar código",
+    "codeHint": "Muestra este código en el mostrador si la cámara no lee el QR.",
+    "copied": "Código copiado"
   },
   "scanner": {
     "title": "Escáner del equipo",
@@ -321,7 +325,12 @@
       "nothingToVoid": "Nada que deshacer."
     },
     "logout": "Cerrar sesión",
-    "installHint": "Agrega esta página a tu pantalla de inicio para acceder rápido."
+    "installHint": "Agrega esta página a tu pantalla de inicio para acceder rápido.",
+    "cameraReady": "Cámara activada — muestra el código QR",
+    "cameraDenied": "Acceso a la cámara bloqueado. Ingresa el código de la tarjeta abajo.",
+    "scanning": "Buscando un código QR…",
+    "codeLabel": "Código de la tarjeta (ingreso manual)",
+    "businessLabel": "Identificador del negocio"
   },
   "dashboard": {
     "title": "Panel",
@@ -398,7 +407,10 @@
     "recentCustomers": "Nuevos clientes",
     "viewAll": "Ver todo",
     "compedNote": "Cuenta de cortesía: todo Pro está abierto, sin cargos, nunca.",
-    "compedBadge": "Pro · sin cargos"
+    "compedBadge": "Pro · sin cargos",
+    "chartTitle": "Visitas de esta semana",
+    "totalCustomers": "Clientes en tu tarjeta",
+    "thisWeek": "Últimos 7 días"
   },
   "billing": {
     "statuses": {
@@ -491,7 +503,8 @@
   },
   "wallet": {
     "appleComingSoon": "Próximamente",
-    "appleDisabled": "La compatibilidad con Apple Wallet llega pronto. Usa Google Wallet o la tarjeta web por ahora."
+    "appleDisabled": "La compatibilidad con Apple Wallet llega pronto. Usa Google Wallet o la tarjeta web por ahora.",
+    "googleDisabled": "La compatibilidad con Google Wallet llega pronto. Muestra el QR o el código de la tarjeta en el mostrador por ahora."
   },
   "staffPanel": {
     "title": "Equipo y escáner",
