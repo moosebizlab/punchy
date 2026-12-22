@@ -252,7 +252,12 @@
       "heart": "Heart",
       "star": "Star"
     },
-    "nfcLink": "NFC tag link"
+    "nfcLink": "NFC tag link",
+    "suggestedTerms": "Stamps and points have no cash value and are not transferable. One scan per visit. Rewards may change or end at any time. By joining you agree to our privacy policy.",
+    "useSuggestedTerms": "Use suggested terms",
+    "heroUpload": "Upload hero image (wide banner)",
+    "websiteLink": "Website link on the pass",
+    "passFieldsNote": "On the Android pass: the logo circle uses your logo, the QR shows the 6-digit code, the stamps row shows progress, and the bottom fields come from Texts (reward, terms) and the website link above."
   },
   "join": {
     "title": "Join {business}",
@@ -366,7 +371,7 @@
       "settings": "Settings",
       "scanner": "Staff scanner",
       "locations": "Locations",
-      "messages": "Messages",
+      "messages": "Promos",
       "automations": "Automations"
     },
     "overview": {
@@ -430,7 +435,11 @@
     "compedBadge": "Pro · no charges",
     "chartTitle": "Visits this week",
     "totalCustomers": "Customers on your card",
-    "thisWeek": "Last 7 days"
+    "thisWeek": "Last 7 days",
+    "manage": "Manage",
+    "grow": "Grow",
+    "configure": "Configure",
+    "logout": "Sign out"
   },
   "billing": {
     "statuses": {
@@ -582,7 +591,7 @@
     "coordsHint": "Find coordinates with Google Maps: right-click your store, then copy the numbers."
   },
   "messageUi": {
-    "title": "Messages",
+    "title": "Promos",
     "sub": "Send a promo to your customers in their own language.",
     "subject": "Subject",
     "bodies": "Message text",

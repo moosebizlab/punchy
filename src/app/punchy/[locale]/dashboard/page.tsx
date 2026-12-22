@@ -66,9 +66,12 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
         </div>
       </div>
 
-      <div className="metrics" style={{ marginTop: 32 }} data-reveal>
-        {[["newMembers", data.newMembers], ["visits", data.visits], ["redemptions", data.redemptions], ["repeatRate", `${Math.round(data.repeatRate * 100)}%`]].map(([key, value]) => (
-          <div className="metric" key={key as string}><strong>{value}</strong><span className="small muted">{t(`overview.${key}` as "overview.newMembers")}</span></div>
+      <div className="stat-grid" data-reveal>
+        {[["newMembers", data.newMembers, "◉"], ["visits", data.visits, "↗"], ["redemptions", data.redemptions, "★"], ["repeatRate", `${Math.round(data.repeatRate * 100)}%`, "↺"]].map(([key, value, icon]) => (
+          <div className="stat-card" key={key as string}>
+            <span className="stat-icon" aria-hidden="true">{icon}</span>
+            <div><strong>{value}</strong><span>{t(`overview.${key}` as "overview.newMembers")}</span></div>
+          </div>
         ))}
       </div>
 

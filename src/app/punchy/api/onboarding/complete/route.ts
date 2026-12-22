@@ -5,6 +5,7 @@ import { requireOwner } from "@/lib/auth";
 import { entitlements, withinCap } from "@/lib/entitlements";
 import { audit } from "@/lib/audit";
 import { localeUrl } from "@/lib/urls";
+import { translate } from "@/lib/i18n-server";
 import { z } from "zod";
 import { cardTypeSchema, localeSchema } from "@/lib/validation";
 
@@ -52,7 +53,11 @@ export async function POST(request: Request) {
       businessId: business.id, name: d.cardName, slug, type: d.type, defaultLocale: d.defaultLanguage,
       design: { brandColor: d.brandColor, backgroundColor: "#1B1B1F", foregroundColor: "#FFFFFF", labelColor: d.brandColor, ...(d.logoUrl ? { logoUrl: d.logoUrl } : {}) },
       rules: { type: d.type, stampsRequired: d.stampsRequired, pointsPerVisit: d.pointsPerVisit, collectBirthday: true, collectPhone: false, rewardTiers: d.type === "POINTS" ? [{ points: 100, name: d.rewardDescription || d.cardName }] : [] },
-      texts: { create: [{ businessId: business.id, locale: d.defaultLanguage, headerTitle: d.cardName, rewardDescription: d.rewardDescription || d.cardName, terms: d.terms }] },
+      texts: { create: await Promise.all((["en", "fr", "es"] as const).map(async (loc) => ({
+        businessId: business.id, locale: loc, headerTitle: d.cardName,
+        rewardDescription: d.rewardDescription || d.cardName,
+        terms: d.terms || (loc === d.defaultLanguage ? d.terms : await translate(loc, "designer.suggestedTerms")),
+      }))) },
     },
   });
   await audit({ businessId: business.id, actorType: "owner", actorId: session.sub, action: "card.created", targetType: "Card", targetId: card.id });

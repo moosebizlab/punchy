@@ -252,7 +252,12 @@
       "heart": "Cœur",
       "star": "Étoile"
     },
-    "nfcLink": "Lien pour étiquette NFC"
+    "nfcLink": "Lien pour étiquette NFC",
+    "suggestedTerms": "Les timbres et les points n'ont aucune valeur monétaire et ne sont pas transférables. Un scan par visite. Les récompenses peuvent être modifiées ou retirées en tout temps. En vous inscrivant, vous acceptez notre politique de confidentialité.",
+    "useSuggestedTerms": "Utiliser les conditions suggérées",
+    "heroUpload": "Téléverser l'image de bannière",
+    "websiteLink": "Lien du site sur la carte",
+    "passFieldsNote": "Sur la carte Android : le cercle du logo utilise votre logo, le QR affiche le code à 6 chiffres, la rangée de timbres montre la progression, et les champs du bas viennent de Textes (récompense, conditions) et du lien du site ci-dessus."
   },
   "join": {
     "title": "Rejoindre {business}",
@@ -366,7 +371,7 @@
       "settings": "Paramètres",
       "scanner": "Scan pour l'équipe",
       "locations": "Emplacements",
-      "messages": "Messages",
+      "messages": "Promos",
       "automations": "Automatismes"
     },
     "overview": {
@@ -430,7 +435,11 @@
     "compedBadge": "Pro · sans frais",
     "chartTitle": "Visites cette semaine",
     "totalCustomers": "Clients sur votre carte",
-    "thisWeek": "7 derniers jours"
+    "thisWeek": "7 derniers jours",
+    "manage": "Gestion",
+    "grow": "Fidélisation",
+    "configure": "Configuration",
+    "logout": "Déconnexion"
   },
   "billing": {
     "statuses": {
@@ -582,7 +591,7 @@
     "coordsHint": "Trouvez les coordonnées dans Google Maps : clic droit sur votre commerce, puis copiez les chiffres."
   },
   "messageUi": {
-    "title": "Messages",
+    "title": "Promos",
     "sub": "Envoyez une promotion à vos clients dans leur langue.",
     "subject": "Objet",
     "bodies": "Texte du message",

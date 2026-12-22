@@ -86,6 +86,8 @@ export async function loadPassBuildInput(serialNumber: string, authToken?: strin
       foregroundColor: design.foregroundColor,
       labelColor: design.labelColor,
       logoUrl: design.logoUrl ?? pass.business.logoUrl,
+      heroImageUrl: design.heroImageUrl ?? null,
+      linkUrl: design.linkUrl ?? null,
     },
     texts,
     defaultLocale: pass.card.defaultLocale as Locale,

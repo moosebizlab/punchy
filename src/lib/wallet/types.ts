@@ -12,6 +12,8 @@ export interface PassDesign {
   foregroundColor?: string;
   labelColor?: string;
   logoUrl?: string | null;
+  heroImageUrl?: string | null;
+  linkUrl?: string | null;
 }
 
 export interface PassBuildInput {

@@ -7,6 +7,7 @@ import { webCardKey } from "@/lib/web-card-key";
 import type { BuiltPass, PassBuildInput } from "./types";
 import type { Locale } from "@/i18n/config";
 import { localizedBodiesForWallet, type LocalizedBodies } from "@/lib/messages";
+import { shortCodeFor } from "@/lib/short-code";
 
 export function issuerId(): string {
   return process.env.GOOGLE_WALLET_ISSUER_ID ?? "";
@@ -76,6 +77,14 @@ export function localizedStrings(input: PassBuildInput): Record<string, { header
   return out;
 }
 
+/** Google Wallet has no native stamp grid; render progress as a row of marks in a text module. */
+export function stampVisual(input: PassBuildInput): string {
+  if (input.cardType === "POINTS") return `${input.points} points`;
+  const required = Math.min(input.stampsRequired || 10, 15);
+  const filled = Math.min(input.stamps, required);
+  return "●".repeat(filled) + "○".repeat(required - filled) + `  ${filled}/${required}`;
+}
+
 export function buildGoogleLoyaltyObject(input: PassBuildInput): Record<string, unknown> {
   return {
     id: objectId(input.serialNumber),
@@ -87,12 +96,14 @@ export function buildGoogleLoyaltyObject(input: PassBuildInput): Record<string, 
       balance: { int: input.cardType === "POINTS" ? input.points : input.stamps },
     },
     textModulesData: [
+      { id: "stamps", header: input.cardType === "POINTS" ? "Points" : "Stamps", body: stampVisual(input) },
+      { id: "code", header: "Card code", body: shortCodeFor(input.serialNumber) },
       { id: "reward", header: "Reward", body: input.texts[input.defaultLocale]?.rewardDescription ?? "" },
       { id: "terms", header: "Terms", body: input.texts[input.defaultLocale]?.terms ?? "" },
     ],
-    linksModuleData: { uris: [{ uri: `${PUBLIC_BASE_URL}/card/${input.serialNumber}?k=${webCardKey(input.serialNumber)}`, description: "Web card" }] },
-    barcode: { type: "QR_CODE", value: input.serialNumber, alternateText: input.serialNumber },
-    heroImage: input.design.logoUrl ? { sourceUri: { uri: input.design.logoUrl } } : undefined,
+    linksModuleData: { uris: [{ uri: input.design.linkUrl ?? `${PUBLIC_BASE_URL}/card/${input.serialNumber}?k=${webCardKey(input.serialNumber)}`, description: input.businessName }] },
+    barcode: { type: "QR_CODE", value: input.serialNumber, alternateText: shortCodeFor(input.serialNumber) },
+    heroImage: (input.design.heroImageUrl ?? input.design.logoUrl) ? { sourceUri: { uri: input.design.heroImageUrl ?? input.design.logoUrl } } : undefined,
     hexBackgroundColor: input.design.brandColor,
     _localized: localizedStrings(input),
     _origins: googleWalletOrigins(),
@@ -124,6 +135,12 @@ export async function ensureGooglePass(input: PassBuildInput): Promise<void> {
   try {
     const existing = await client.request({ url: classUrl, method: "GET" });
     if (existing.status !== 200) throw new Error("class missing");
+    const currentLogo = (existing.data as { programLogo?: { sourceUri?: { uri?: string } } })?.programLogo?.sourceUri?.uri;
+    if (input.design.logoUrl && currentLogo !== input.design.logoUrl) {
+      await client.request({ url: classUrl, method: "PATCH", data: {
+        programLogo: { sourceUri: { uri: input.design.logoUrl }, contentDescription: { defaultValue: { language: input.defaultLocale, value: input.businessName } } },
+      } }).catch((error) => logger.warn("wallet.google.class_logo_patch", { error: String(error) }));
+    }
   } catch {
     const classBody: Record<string, unknown> = {
       id: classId(), programName: input.businessName, issuerName: input.businessName,
@@ -159,7 +176,14 @@ export async function ensureGooglePass(input: PassBuildInput): Promise<void> {
   try {
     const existing = await client.request({ url: objectUrl, method: "GET" });
     if (existing.status !== 200) throw new Error("object missing");
-    await client.request({ url: objectUrl, method: "PATCH", data: objectBody(input, false) });
+    const body = { ...objectBody(input, false), notifyPreference: "notifyOnUpdate" };
+    try { await client.request({ url: objectUrl, method: "PATCH", data: body }); }
+    catch (error) {
+      // loyaltyPoints.balance is a supported field; quota can still be exceeded.
+      logger.warn("wallet.google.update_notify_quota", { serial: input.serialNumber, error: String(error) });
+      delete (body as Record<string, unknown>).notifyPreference;
+      await client.request({ url: objectUrl, method: "PATCH", data: body });
+    }
   } catch {
     await insertObject(true);
     logger.info("wallet.google.object_created", { objectId: objectId(input.serialNumber) });
@@ -221,8 +245,11 @@ export async function addGoogleWalletMessage(input: PassBuildInput, bodies: Loca
   const localized = localizedBodiesForWallet(bodies, input.defaultLocale);
   const first = localized[input.defaultLocale] ?? localized.en;
   if (!first) return false;
-  const message = {
-    messageType: "TEXT",
+  // TEXT only adds a message to the pass details; TEXT_AND_NOTIFY also sends a real
+  // push notification. Google caps these at 3 per pass per 24h.
+  const buildMessage = (notify: boolean) => ({
+    messageType: notify ? "TEXT_AND_NOTIFY" : "TEXT",
+    id: `msg-${input.serialNumber}-${Date.now()}`,
     header: input.businessName,
     body: first.body,
     localizedHeader: { defaultValue: { language: input.defaultLocale, value: input.businessName } },
@@ -230,11 +257,19 @@ export async function addGoogleWalletMessage(input: PassBuildInput, bodies: Loca
       defaultValue: { language: input.defaultLocale, value: first.body },
       translatedValues: Object.entries(localized).map(([language, v]) => ({ language, value: v.body })),
     },
-  };
+  });
   const client = apiClient(account);
   const url = `https://walletobjects.googleapis.com/walletobjects/v1/loyaltyObject/${encodeURIComponent(objectId(input.serialNumber))}/addMessage`;
-  await client.request({ url, method: "POST", data: { message } });
-  return true;
+  try {
+    await client.request({ url, method: "POST", data: { message: buildMessage(true) } });
+    logger.info("wallet.google.message_notified", { serial: input.serialNumber });
+    return true;
+  } catch (error) {
+    // QuotaExceededException (3 push notifications / 24h / pass): still add the message.
+    logger.warn("wallet.google.notify_quota", { serial: input.serialNumber, error: String(error) });
+    await client.request({ url, method: "POST", data: { message: buildMessage(false) } });
+    return false;
+  }
 }
 
 export function buildGooglePass(input: PassBuildInput): BuiltPass {

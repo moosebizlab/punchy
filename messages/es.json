@@ -252,7 +252,12 @@
       "heart": "Corazón",
       "star": "Estrella"
     },
-    "nfcLink": "Enlace para etiqueta NFC"
+    "nfcLink": "Enlace para etiqueta NFC",
+    "suggestedTerms": "Los sellos y puntos no tienen valor en efectivo y no son transferibles. Un escaneo por visita. Las recompensas pueden cambiar o finalizar en cualquier momento. Al registrarte aceptas nuestra política de privacidad.",
+    "useSuggestedTerms": "Usar términos sugeridos",
+    "heroUpload": "Subir imagen de cabecera",
+    "websiteLink": "Enlace del sitio en la tarjeta",
+    "passFieldsNote": "En la tarjeta Android: el círculo usa tu logo, el QR muestra el código de 6 dígitos, la fila de sellos muestra el progreso y los campos inferiores vienen de Textos (premio, términos) y del enlace del sitio."
   },
   "join": {
     "title": "Únete a {business}",
@@ -366,7 +371,7 @@
       "settings": "Ajustes",
       "scanner": "Escáner del equipo",
       "locations": "Ubicaciones",
-      "messages": "Mensajes",
+      "messages": "Promos",
       "automations": "Automatizaciones"
     },
     "overview": {
@@ -430,7 +435,11 @@
     "compedBadge": "Pro · sin cargos",
     "chartTitle": "Visitas de esta semana",
     "totalCustomers": "Clientes en tu tarjeta",
-    "thisWeek": "Últimos 7 días"
+    "thisWeek": "Últimos 7 días",
+    "manage": "Gestión",
+    "grow": "Crecimiento",
+    "configure": "Configuración",
+    "logout": "Cerrar sesión"
   },
   "billing": {
     "statuses": {
@@ -582,7 +591,7 @@
     "coordsHint": "Encuentra las coordenadas en Google Maps: clic derecho en tu local y copia los números."
   },
   "messageUi": {
-    "title": "Mensajes",
+    "title": "Promos",
     "sub": "Envía una promo a tus clientes en su propio idioma.",
     "subject": "Asunto",
     "bodies": "Texto del mensaje",
