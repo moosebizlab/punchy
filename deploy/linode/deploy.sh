@@ -13,11 +13,11 @@ python3 ./punchy/deploy/linode/setup.py \
   --nginx-conf ./nginx/chicle.conf \
   --compose ./docker-compose.yml
 
-echo "== 2. nginx config validation =="
-docker compose exec -T nginx nginx -t
-
-echo "== 3. build + start Punchy =="
+echo "== 2. build + start Punchy (nginx -t needs the upstream to resolve) =="
 docker compose up -d --build punchy
+
+echo "== 3. nginx config validation =="
+docker compose exec -T nginx nginx -t
 
 echo "== 4. database migrations =="
 for i in 1 2 3 4 5 6 7 8 9 10; do
