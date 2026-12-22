@@ -403,7 +403,7 @@ It creates four products, monthly and annual (10× monthly = 2 months free) MXN 
 | Pro | CA$42 | CA$420 | 3 cards, collection fields, unlimited push, export, hide "Powered by", remote rewards |
 | Elite | CA$89 | CA$890 | 10 cards, automated messages, SMS option, API access |
 
-It also creates the "10% off 3 months" coupon + `WELCOME10` promotion code. Paste the eight
+It also creates the "10% de descuento 3 meses" coupon + `BIENVENIDO10` promotion code. Paste the eight
 `STRIPE_PRICE_*` IDs and `STRIPE_WELCOME_PROMO_CODE_ID` into `.env.local` / `/opt/chicle/punchy/.env`. Never
 hardcode price IDs in code — `src/lib/plans.ts` reads them from env.
 
@@ -424,7 +424,7 @@ hardcode price IDs in code — `src/lib/plans.ts` reads them from env.
   reactivate prompt. No data is ever deleted.
 - Customer Portal (`/api/stripe/portal`) handles upgrades, downgrades, invoices, payment method
   and cancellation. Stripe Checkout/Portal get `locale` = `en`/`fr`/`es`.
-- Stripe Tax must be enabled with a Canadian GST/HST/PST registration in the Stripe dashboard
+- Stripe Tax must be enabled with the Mexican IVA 16% registration (Agencia Chikleh SAS, RFC ACH261207KB9) in the Stripe dashboard
   (owner action). Prices are shown in MXN with IVA 16% noted.
 
 ### Webhook testing locally
