@@ -4,7 +4,7 @@ Punchy is a multi-tenant SaaS for local businesses: owners design a loyalty card
 save it to Apple Wallet or Google Wallet with no app download, and staff reward visits by
 scanning the pass QR. Wallet passes update live after every scan.
 
-This repository is **Phase 1 (MVP)**, in English, Canadian French and Latin American Spanish.
+This repository is **Phase 1 (MVP)**, in Mexican Spanish (es-MX) only. This is the `mx` branch, deployed at https://punchy.kormexai.com/.
 
 > Hosting note: `app.chicle.ca` is the existing Chicle Studio **Laravel/Inertia app on Linode**.
 > Punchy runs as its OWN container on that same Linode, in a separate folder
@@ -31,7 +31,7 @@ This repository is **Phase 1 (MVP)**, in English, Canadian French and Latin Amer
 | Google Wallet | Wallet Objects API (`loyaltyClass`/`loyaltyObject`), service-account JWT |
 | Email | Resend (log-mode fallback for local dev) |
 | Storage | S3-compatible (local FS adapter for dev) |
-| Billing | Stripe Billing / Checkout / Customer Portal / Stripe Tax, CAD |
+| Billing | Stripe Billing / Checkout / Customer Portal / Stripe Tax, MXN + IVA 16% |
 | Jobs | host crontab → `deploy/linode/cron.sh` → `/api/cron/subscriptions` (daily) |
 | Observability | structured JSON logs + optional Sentry (`instrumentation.ts`) |
 | Tests | Vitest (unit) + a Postgres integration suite |
@@ -381,7 +381,7 @@ Migration: `20261221221847_phase3_automations`.
   text module renders progress as a row of marks (`●●●○○○… 3/10`). Reward/terms text modules
   come from the designer **Texts** tab; the bottom link comes from `design.linkUrl` (designer
   **Design** tab → "Website link on the pass"). `accountId` is the member ID.
-- **Suggested terms**: designer **Texts** tab has "Use suggested terms" (EN/FR/ES), and new
+- **Suggested terms**: designer **Texts** tab has "Use suggested terms" (es-MX), and new
   cards created through onboarding get localized default terms.
 
 ---
@@ -394,7 +394,7 @@ Migration: `20261221221847_phase3_automations`.
 npm run stripe:seed
 ```
 The script is idempotent (searches products by `metadata.punchy_plan` and reuses prices).
-It creates four products, monthly and annual (10× monthly = 2 months free) CAD prices:
+It creates four products, monthly and annual (10× monthly = 2 months free) MXN prices:
 
 | Plan | Monthly | Annual | Key limits |
 | --- | --- | --- | --- |
@@ -425,7 +425,7 @@ hardcode price IDs in code — `src/lib/plans.ts` reads them from env.
 - Customer Portal (`/api/stripe/portal`) handles upgrades, downgrades, invoices, payment method
   and cancellation. Stripe Checkout/Portal get `locale` = `en`/`fr`/`es`.
 - Stripe Tax must be enabled with a Canadian GST/HST/PST registration in the Stripe dashboard
-  (owner action). Prices are shown in CAD with taxes noted.
+  (owner action). Prices are shown in MXN with IVA 16% noted.
 
 ### Webhook testing locally
 ```bash
@@ -468,7 +468,7 @@ nothing. Test cards: `4242 4242 4242 4242` (success), `4000 0000 0000 0341` (fai
   in your deployment doc before launch.
 - **Quebec / French**: fr-CA is a full first-class experience (customer pages, dashboard,
   emails, wallet strings, poster PDF, terms). `npm run i18n:check` fails CI on any missing key.
-- Prices are CAD with GST/HST/PST noted and calculated by Stripe Tax.
+- Prices are MXN with IVA 16% noted and calculated by Stripe Tax.
 
 ---
 
@@ -505,4 +505,4 @@ Cron endpoint 401 without `CRON_SECRET`.
 
 The Prisma schema already carries `Location`, `Message`, `Reward` and `AuditLog` for those phases.
 
-`TESTING.md` contains the manual QA script in EN/FR/ES.
+`TESTING.md` contains the manual QA script in es-MX.
