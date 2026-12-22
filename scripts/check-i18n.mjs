@@ -5,7 +5,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const locales = ["en", "fr", "es"];
+const locales = ["en", "fr"];
 
 function flatten(obj, prefix = "", out = []) {
   for (const [key, value] of Object.entries(obj)) {

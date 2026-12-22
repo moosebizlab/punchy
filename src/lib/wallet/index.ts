@@ -4,7 +4,7 @@ import { prisma } from "@/lib/db";
 import { createPassAuthToken, passTokenHash } from "@/lib/auth";
 import { computeState, rewardReady, type CardRules, type TxLike } from "@/lib/rewards";
 import { logger } from "@/lib/logger";
-import type { Locale } from "@/i18n/config";
+import { locales, type Locale } from "@/i18n/config";
 import type { LocalizedCardText, PassBuildInput, PassDesign } from "./types";
 import { buildApplePass } from "./apple";
 import { pushApplePass } from "./apns";
@@ -72,7 +72,7 @@ export async function loadPassBuildInput(serialNumber: string, authToken?: strin
     texts[t.locale as Locale] = { headerTitle: t.headerTitle, rewardDescription: t.rewardDescription, terms: t.terms };
   }
   const fallback = texts[pass.card.defaultLocale as Locale] ?? { headerTitle: pass.card.name, rewardDescription: "", terms: "" };
-  for (const loc of ["en", "fr", "es"] as Locale[]) if (!texts[loc]) texts[loc] = fallback;
+  for (const loc of locales) if (!texts[loc]) texts[loc] = fallback;
   const stampsRequired = rules.stampsRequired ?? 10;
   return {
     serialNumber: pass.serialNumber,

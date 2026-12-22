@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { locales } from "@/i18n/config";
 
 type Automation = { id: string; type: string; enabled: boolean; delayDays: number; localizedBodies: Record<string, string>; lastRunAt: string | null };
 type Labels = Record<string, string>;
@@ -50,7 +51,7 @@ export function AutomationsClient({ labels, initial }: { labels: Labels; initial
           </div>
           <p className="small muted">{labels[titleKey[type] + "Hint"]}</p>
           <div className="grid-3">
-            {(["en", "fr", "es"] as const).map((k) => (
+            {locales.map((k) => (
               <div className="field" key={k}><label className="label" htmlFor={`${type}-${k}`}>{labels[`body${k[0].toUpperCase() + k.slice(1)}`]}</label>
                 <textarea id={`${type}-${k}`} rows={2} value={f[k]} onChange={(e) => setForm({ ...form, [type]: { ...f, [k]: e.target.value } })} /></div>
             ))}

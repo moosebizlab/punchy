@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db";
 import { entitlements } from "@/lib/entitlements";
 import { audit } from "@/lib/audit";
 import { cardTypeSchema, localeSchema } from "@/lib/validation";
+import { isLocale } from "@/i18n/config";
 
 const schema = z.object({
   cardId: z.string().min(1),
@@ -56,10 +57,10 @@ export async function POST(request: Request) {
     },
   });
   for (const [loc, text] of Object.entries(d.texts)) {
-    if (!["en", "fr", "es"].includes(loc)) continue;
+    if (!isLocale(loc)) continue;
     await prisma.cardText.upsert({
-      where: { cardId_locale: { cardId: card.id, locale: loc as "en" | "fr" | "es" } },
-      create: { businessId: business.id, cardId: card.id, locale: loc as "en" | "fr" | "es", ...text },
+      where: { cardId_locale: { cardId: card.id, locale: loc } },
+      create: { businessId: business.id, cardId: card.id, locale: loc, ...text },
       update: text,
     });
   }

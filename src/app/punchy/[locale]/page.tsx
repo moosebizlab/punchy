@@ -13,6 +13,8 @@ const PHOTOS = {
   owner: "photo-1764173039506-c5cc7b8ec14b",
   pastry: "photo-1583338917451-face2751d8d5",
   hands: "photo-1507915135761-41a0a222c709",
+  bleedCafe: "photo-1554118811-1e0d58224f24",
+  bleedBarista: "photo-1521017432531-fbd92d768814",
 };
 
 function photo(id: string, w: number) {
@@ -82,6 +84,17 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
+
+      <section className="full-bleed" aria-labelledby="bleed-title">
+        <div className="bleed-media" data-parallax data-parallax-speed="0.16">
+          <img {...photo(PHOTOS.bleedCafe, 1920)} alt={x("altBleed")} sizes="100vw" loading="lazy" decoding="async" />
+        </div>
+        <div className="container bleed-copy">
+          <h2 id="bleed-title" data-reveal>{x("bleedTitle")}</h2>
+          <p data-reveal>{x("bleedBody")}</p>
+        </div>
+      </section>
+
       <section className="band" id="features">
         <div className="container story-row">
           <div className="story-copy" data-reveal>
@@ -102,9 +115,9 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
 
       <section className="band-tight">
         <div className="container grid-3">
-          <img className="photo photo-43" {...photo(PHOTOS.owner, 700)} alt={x("altOwner")} sizes="(max-width: 640px) 100vw, 33vw" loading="lazy" decoding="async" />
-          <img className="photo photo-43" {...photo(PHOTOS.pastry, 700)} alt={x("altPastry")} sizes="(max-width: 640px) 100vw, 33vw" loading="lazy" decoding="async" />
-          <img className="photo photo-43" {...photo(PHOTOS.hands, 700)} alt={x("altHands")} sizes="(max-width: 640px) 100vw, 33vw" loading="lazy" decoding="async" />
+          <img className="photo photo-43" data-reveal {...photo(PHOTOS.owner, 700)} alt={x("altOwner")} sizes="(max-width: 640px) 100vw, 33vw" loading="lazy" decoding="async" />
+          <img className="photo photo-43" data-reveal {...photo(PHOTOS.pastry, 700)} alt={x("altPastry")} sizes="(max-width: 640px) 100vw, 33vw" loading="lazy" decoding="async" />
+          <img className="photo photo-43" data-reveal {...photo(PHOTOS.hands, 700)} alt={x("altHands")} sizes="(max-width: 640px) 100vw, 33vw" loading="lazy" decoding="async" />
         </div>
       </section>
 
@@ -133,6 +146,18 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
           </div>
           <p className="small" style={{ marginTop: 24 }}>{t("landing.pricing.taxNote")} {t("compliance.taxesNote")}</p>
           <p className="small">{x("comingSoon")}: {x("comingSoonNote")}</p>
+        </div>
+      </section>
+
+
+      <section className="full-bleed full-bleed-end" aria-labelledby="bleed2-title">
+        <div className="bleed-media" data-parallax data-parallax-speed="0.12">
+          <img {...photo(PHOTOS.bleedBarista, 1920)} alt={x("altBleed2")} sizes="100vw" loading="lazy" decoding="async" />
+        </div>
+        <div className="container bleed-copy">
+          <h2 id="bleed2-title" data-reveal>{x("bleed2Title")}</h2>
+          <p data-reveal>{x("bleed2Body")}</p>
+          <div className="row" data-reveal><Link className="btn btn-primary" href={`${prefix}/signup`}>{t("landing.hero.cta")}</Link></div>
         </div>
       </section>
 

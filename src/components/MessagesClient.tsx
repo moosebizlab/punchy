@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { locales } from "@/i18n/config";
 
 type Location = { id: string; name: string };
 type Message = { id: string; subject: string; channel: string; status: string; sentAt: string | null; sentCount: number; location: { name: string } | null };
@@ -46,7 +47,7 @@ export function MessagesClient({ labels, locations, audience, cap }: {
       <div className="surface" style={{ marginTop: 20 }}>
         <div className="field"><label className="label" htmlFor="m-subject">{labels.subject}</label><input id="m-subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} /></div>
         <h3>{labels.bodies}</h3>
-        {(["en", "fr", "es"] as const).map((k) => (
+        {locales.map((k) => (
           <div className="field" key={k}><label className="label" htmlFor={`m-${k}`}>{labels[`body${k[0].toUpperCase() + k.slice(1)}`]}</label>
             <textarea id={`m-${k}`} rows={2} value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} /></div>
         ))}

@@ -5,7 +5,7 @@ const base = "https://punchy.chicle.ca";
 
 describe("single PUBLIC_BASE_URL authority", () => {
   it("never leaks the /punchy internal prefix into a public URL", () => {
-    for (const url of [absoluteUrl("/", base), joinUrl("coffee-club", "fr", base), stripeWebhookUrl(base), passkitWebServiceURL(base), posterUrl("coffee-club", "es", base)]) {
+    for (const url of [absoluteUrl("/", base), joinUrl("coffee-club", "fr", base), stripeWebhookUrl(base), passkitWebServiceURL(base), posterUrl("coffee-club", "fr", base)]) {
       expect(url.startsWith(base)).toBe(true);
       expect(new URL(url).pathname.startsWith("/punchy")).toBe(false);
     }
@@ -16,10 +16,10 @@ describe("single PUBLIC_BASE_URL authority", () => {
     expect(stripeWebhookUrl(base)).toBe(`${base}/api/stripe/webhook`);
   });
 
-  it("prefixes fr/es but never en", () => {
+  it("prefixes fr but never en", () => {
     expect(localeUrl("en", "/pricing", base)).toBe(`${base}/pricing`);
     expect(localeUrl("fr", "/pricing", base)).toBe(`${base}/fr/pricing`);
-    expect(joinUrl("coffee-club", "es", base)).toBe(`${base}/es/join/coffee-club`);
+    expect(joinUrl("coffee-club", "fr", base)).toBe(`${base}/fr/join/coffee-club`);
   });
 
   it("derives Stripe return URLs, origins and the web card URL from the same base", () => {

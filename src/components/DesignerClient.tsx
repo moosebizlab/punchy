@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { CardPreview } from "./CardPreview";
 import { StampIcon, STAMP_ICON_IDS, type StampIconId } from "./StampIcon";
-import type { Locale } from "@/i18n/config";
+import { locales, localeLabels, type Locale } from "@/i18n/config";
 
 type CardView = {
   id: string; name: string; slug: string; type: string;
@@ -111,7 +111,7 @@ export function DesignerClient({ locale, csrf, card, brandColor, cardCount, card
           {tab === 2 && <>
             <div className="field"><label className="label" htmlFor="tlang">{t("localizedTexts")}</label>
               <select id="tlang" value={textLocale} onChange={(e) => setTextLocale(e.target.value as Locale)}>
-                <option value="en">English</option><option value="fr">Français</option><option value="es">Español</option>
+                {locales.map((loc) => <option key={loc} value={loc}>{localeLabels[loc]}</option>)}
               </select></div>
             {(["headerTitle", "rewardDescription", "terms"] as const).map((field) => (
               <div className="field" key={field}><label className="label" htmlFor={field}>{t(field)}</label>

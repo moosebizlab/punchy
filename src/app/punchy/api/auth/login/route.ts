@@ -6,6 +6,7 @@ import { checkPassword, signSession, OWNER_COOKIE, cookieOptions } from "@/lib/a
 import { rateLimit, clientIp } from "@/lib/rate-limit";
 import { absoluteUrl } from "@/lib/urls";
 import { isSecureRequest } from "@/lib/request";
+import type { Locale } from "@/i18n/config";
 
 export async function POST(request: Request) {
   const form = await request.formData();
@@ -20,7 +21,7 @@ export async function POST(request: Request) {
   if (!user?.passwordHash || !(await checkPassword(parsed.data.password, user.passwordHash))) {
     return NextResponse.redirect(absoluteUrl("/login?error=invalidCredentials"), 303);
   }
-  const locale = user.locale as "en" | "fr" | "es";
+  const locale = user.locale as Locale;
   const token = await signSession({ sub: user.id, businessId: user.businessId, kind: "owner", locale });
   const res = NextResponse.redirect(absoluteUrl(locale === "en" ? "/dashboard" : `/${locale}/dashboard`), 303);
   res.cookies.set(OWNER_COOKIE, token, cookieOptions(undefined, isSecureRequest(request)));

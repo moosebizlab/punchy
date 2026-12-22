@@ -4,7 +4,7 @@ import { locales, localeLabels, type Locale } from "@/i18n/config";
 
 export function LocaleSwitcher({ locale, publicPath }: { locale: Locale; publicPath: string }) {
   const t = useTranslations("languageSwitcher");
-  const clean = publicPath.replace(/^\/(fr|es)(?=\/|$)/, "") || "/";
+  const clean = publicPath.replace(/^\/fr(?=\/|$)/, "") || "/";
   return (
     <label className="row small" style={{ gap: 6 }}>
       <span className="small">{t("label")}</span>

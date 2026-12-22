@@ -6,7 +6,7 @@ import { prisma } from "@/lib/db";
 import { toCsv } from "@/lib/csv";
 import { translate } from "@/lib/i18n-server";
 import { audit } from "@/lib/audit";
-import type { Locale } from "@/i18n/config";
+import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 
 export const runtime = "nodejs";
 
@@ -20,7 +20,7 @@ export async function GET(request: Request) {
   if (!ctx) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   if (!canExport(ctx.ent)) return NextResponse.json({ error: "UPGRADE_REQUIRED" }, { status: 403 });
   const lang = (new URL(request.url).searchParams.get("lang") ?? ctx.business.defaultLocale ?? "en") as Locale;
-  const locale: Locale = ["en", "fr", "es"].includes(lang) ? lang : "en";
+  const locale: Locale = isLocale(lang) ? lang : defaultLocale;
   const rows = await prisma.transaction.findMany({
     where: { businessId: ctx.business.id }, orderBy: { createdAt: "asc" },
     include: { customer: true, location: true }, take: 100000,

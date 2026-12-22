@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n/config";
 import type { LocalizedBodies } from "./messages";
 
 export type AutomationType = "BIRTHDAY" | "WIN_BACK" | "NEAR_REWARD";
@@ -6,7 +7,7 @@ export interface Candidate {
   id: string;
   email: string;
   name: string;
-  preferredLocale: "en" | "fr" | "es";
+  preferredLocale: Locale;
   marketingConsent: boolean;
   birthday?: Date | null;
   lastScanAt?: Date | null;

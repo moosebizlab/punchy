@@ -5,7 +5,7 @@ import { logger } from "@/lib/logger";
 import { googleWalletOrigins, PUBLIC_BASE_URL } from "@/lib/urls";
 import { webCardKey } from "@/lib/web-card-key";
 import type { BuiltPass, PassBuildInput } from "./types";
-import type { Locale } from "@/i18n/config";
+import { locales, type Locale } from "@/i18n/config";
 import { localizedBodiesForWallet, type LocalizedBodies } from "@/lib/messages";
 import { shortCodeFor } from "@/lib/short-code";
 
@@ -69,7 +69,7 @@ function saveClaims(email: string, input: PassBuildInput) {
 /** Localized strings for the Google Wallet object (one entry per locale). */
 export function localizedStrings(input: PassBuildInput): Record<string, { header: string; reward: string; terms: string }> {
   const out: Record<string, { header: string; reward: string; terms: string }> = {};
-  for (const locale of ["en", "fr", "es"] as Locale[]) {
+  for (const locale of locales) {
     const text = input.texts[locale];
     if (!text) continue;
     out[locale] = { header: text.headerTitle, reward: text.rewardDescription, terms: text.terms };

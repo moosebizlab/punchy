@@ -5,11 +5,10 @@ describe("message localization", () => {
   const bodies = { en: "Hello", fr: "Bonjour", es: "Hola" };
   it("uses the customer's language", () => {
     expect(pickBody(bodies, "fr", "en")).toEqual({ locale: "fr", body: "Bonjour" });
-    expect(pickBody(bodies, "es", "en")).toEqual({ locale: "es", body: "Hola" });
   });
   it("falls back to business default then English", () => {
     expect(pickBody({ en: "Hello" }, "fr", "en")).toEqual({ locale: "en", body: "Hello" });
-    expect(pickBody({ fr: "Bonjour" }, "es", "fr")).toEqual({ locale: "fr", body: "Bonjour" });
+    expect(pickBody({ fr: "Bonjour" }, "en", "fr")).toEqual({ locale: "fr", body: "Bonjour" });
   });
   it("never returns an empty body", () => {
     expect(pickBody({}, "en", "en")).toBeNull();
@@ -17,7 +16,7 @@ describe("message localization", () => {
   });
   it("builds one wallet string per locale", () => {
     const out = localizedBodiesForWallet(bodies, "en");
-    expect(Object.keys(out)).toEqual(["en", "fr", "es"]);
+    expect(Object.keys(out)).toEqual(["en", "fr"]);
     expect(out.fr.body).toBe("Bonjour");
   });
 });

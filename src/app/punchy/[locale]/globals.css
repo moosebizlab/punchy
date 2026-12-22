@@ -25,6 +25,8 @@
   --container: 1120px;
   --gap: 24px;
   --shadow: 0 10px 30px rgba(27, 27, 31, 0.08);
+  --veil-top: rgba(27, 27, 31, 0.10);
+  --veil-bottom: rgba(27, 27, 31, 0.78);
 }
 
 html, body { overflow-x: clip; }
@@ -140,10 +142,16 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--pink); }
 .js-motion [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 520ms ease, transform 520ms ease; transition-delay: var(--reveal-delay, 0ms); }
 .js-motion [data-reveal].in-view { opacity: 1; transform: none; }
 .js-motion .hero-photo-frame img { animation: heroDrift 18s ease-in-out infinite alternate; }
+.js-motion .live-card { animation: cardFloat 6s ease-in-out infinite alternate; }
+.js-motion .bleed-media img { animation: bleedDrift 26s ease-in-out infinite alternate; }
+.js-motion [data-parallax] { transform: translate3d(0, var(--parallax-y, 0px), 0); will-change: transform; }
 @keyframes heroDrift { from { transform: scale(1); } to { transform: scale(1.06); } }
+@keyframes cardFloat { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+@keyframes bleedDrift { from { transform: scale(1.02) translate3d(-1%, -1%, 0); } to { transform: scale(1.12) translate3d(1%, 1%, 0); } }
 @media (prefers-reduced-motion: reduce) {
   .js-motion [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .js-motion .hero-photo-frame img { animation: none !important; }
+  .js-motion .hero-photo-frame img, .js-motion .live-card, .js-motion .bleed-media img { animation: none !important; }
+  .js-motion [data-parallax] { transform: none !important; }
 }
 
 /* Dashboard bottom dock */
@@ -191,6 +199,16 @@ th { font-weight: 600; font-size: 0.88rem; color: var(--ink-soft); }
 .photo-11 { aspect-ratio: 1 / 1; }
 .photo-32 { aspect-ratio: 3 / 2; }
 .photo-caption { font-size: 0.8rem; color: var(--ink-soft); margin-top: 8px; }
+/* Full-screen photographic chapters with a scroll-linked parallax layer. */
+.full-bleed { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: clip; background: var(--ink); color: var(--surface); }
+.bleed-media { position: absolute; inset: -12% 0; }
+.bleed-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.full-bleed::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--veil-top), var(--veil-bottom)); }
+.bleed-copy { position: relative; z-index: 1; padding-bottom: clamp(48px, 8vw, 104px); }
+.bleed-copy h2 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.04; max-width: 18ch; color: var(--surface); }
+.bleed-copy p { font-size: 1.15rem; max-width: 52ch; }
+.bleed-copy .btn-primary { margin-top: 8px; }
+@media (max-width: 640px) { .full-bleed { min-height: 78svh; } }
 .field-pink { background: var(--pink); color: var(--ink); }
 .field-pink h2, .field-pink a { color: var(--ink); }
 .field-pink .btn-ghost { border-color: var(--ink); color: var(--ink); }

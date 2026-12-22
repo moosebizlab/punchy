@@ -1,6 +1,7 @@
 /** Local dev seed: one business, owner, staff PIN, one stamp card, one location. */
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import type { Locale } from "../src/i18n/config";
 
 const prisma = new PrismaClient();
 
@@ -35,10 +36,9 @@ async function main() {
   for (const [locale, text] of Object.entries({
     en: { headerTitle: "Coffee Club", rewardDescription: "Buy 9 coffees, the 10th is on us", terms: "Valid at Demo Café only." },
     fr: { headerTitle: "Club Café", rewardDescription: "9 cafés achetés, le 10e est offert", terms: "Valable uniquement au Café Démo." },
-    es: { headerTitle: "Club Café", rewardDescription: "Compra 9 cafés, el 10º es cortesía", terms: "Válido solo en Café Demo." },
   })) {
     await prisma.cardText.create({
-      data: { businessId: business.id, cardId: card.id, locale: locale as "en" | "fr" | "es", ...text },
+      data: { businessId: business.id, cardId: card.id, locale: locale as Locale, ...text },
     });
   }
   console.log("seed: created", { business: business.id, email, password: "punchy123", staffPin: "1234", card: card.slug });

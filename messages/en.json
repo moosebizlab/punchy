@@ -1,4 +1,17 @@
 {
+  "seo": {
+    "title": "Punchy — digital loyalty cards for local businesses",
+    "description": "Digital loyalty cards for local businesses. Customers save a card to Google Wallet, staff reward visits with one QR scan, and the balance updates on the phone. No app, no hassle.",
+    "keywords": "digital loyalty card|loyalty program for small business|Google Wallet loyalty card|QR code stamp card|coffee shop rewards|customer retention Canada",
+    "breadcrumbHome": "Home",
+    "pages": {
+      "signup": { "title": "Start your free trial", "description": "Create a Punchy loyalty card in minutes. 7-day free trial, no credit card required." },
+      "login": { "title": "Sign in", "description": "Sign in to your Punchy dashboard to manage cards, customers and staff scanners." },
+      "scan": { "title": "Staff scanner", "description": "Scan a customer's Punchy card to add a stamp or points at the counter." },
+      "privacy": { "title": "Privacy policy", "description": "How Punchy collects, stores and lets you export or delete personal data." },
+      "terms": { "title": "Terms of service", "description": "Punchy's trial, subscription, pricing and acceptable-use terms." }
+    }
+  },
   "common": {
     "appName": "Punchy",
     "byLine": "by chicle.ca",
@@ -68,7 +81,7 @@
       "scannerBody": "Camera scanning, PIN login, stamp, redeem and undo, with anti-abuse cooldowns.",
       "analyticsTitle": "Useful numbers",
       "analyticsBody": "New members, visits, redemptions and repeat rate at a glance.",
-      "languagesTitle": "English, French, Spanish",
+      "languagesTitle": "English, French",
       "languagesBody": "Customer pages, emails and passes in the customer's own language.",
       "billingTitle": "Try before you pay",
       "billingBody": "Seven days of full access, no card required at signup."
@@ -133,7 +146,7 @@
       "q2": "What happens when the trial ends?",
       "a2": "You pick a plan and add a card in Stripe Checkout. If you do not subscribe, existing wallet cards stay visible but rewarding is paused. Your data is never deleted.",
       "q3": "Which languages are supported?",
-      "a3": "English, Canadian French and Latin American Spanish, across customer pages, emails, wallet messages and legal pages.",
+      "a3": "English and Canadian French, across customer pages, emails, wallet messages and legal pages.",
       "q4": "How do wallet cards update?",
       "a4": "Each scan updates the pass: Apple through the PassKit web service and APNs push, Google through the Wallet Objects API.",
       "q5": "Is marketing consent CASL-compliant?",
@@ -567,7 +580,13 @@
     "altScan": "A customer paying at the counter with a phone",
     "altOwner": "A local shop owner in their store",
     "altPastry": "A display of pastries in a bakery",
-    "altHands": "Hands holding a cup of coffee"
+    "altHands": "Hands holding a cup of coffee",
+    "bleedTitle": "A card they actually keep",
+    "bleedBody": "No app to download, no paper to lose. The pass sits beside their payment cards and updates after every visit.",
+    "bleed2Title": "Made for the counter",
+    "bleed2Body": "One scan at the till. The stamp lands on their phone before they walk out the door.",
+    "altBleed": "A café interior with chairs, plants and a chalkboard menu",
+    "altBleed2": "A café interior with long wooden tables and hanging lamps"
   },
   "joinExtra": {
     "birthday": "Birthday (optional)",

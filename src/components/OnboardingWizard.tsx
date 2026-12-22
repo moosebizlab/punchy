@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { CardPreview } from "./CardPreview";
-import type { Locale } from "@/i18n/config";
+import { locales, localeLabels, type Locale } from "@/i18n/config";
 
 type Labels = {
   title: string; sub: string; steps: string[]; businessName: string; logo: string; logoHint: string;
@@ -76,7 +76,7 @@ export function OnboardingWizard({ locale, csrf, labels }: { locale: Locale; csr
           </>}
           {step === 3 && <div className="field"><label className="label" htmlFor="lang">{labels.defaultLanguage}</label>
             <select id="lang" value={defaultLanguage} onChange={(e) => setDefaultLanguage(e.target.value as Locale)}>
-              <option value="en">English</option><option value="fr">Français</option><option value="es">Español</option>
+              {locales.map((loc) => <option key={loc} value={loc}>{localeLabels[loc]}</option>)}
             </select></div>}
           {error && <div className="notice notice-warn">{error}</div>}
           <div className="row" style={{ marginTop: 18 }}>

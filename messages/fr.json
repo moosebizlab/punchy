@@ -1,4 +1,17 @@
 {
+  "seo": {
+    "title": "Punchy — cartes de fidélité numériques pour les commerces de proximité",
+    "description": "Cartes de fidélité numériques pour les commerces de proximité. Les clients enregistrent une carte dans Google Wallet, le personnel récompense les visites d'un seul balayage QR, et le solde se met à jour sur le téléphone. Sans application, sans complication.",
+    "keywords": "carte de fidélité numérique|programme de fidélité PME|carte de fidélité Google Wallet|carte à tampons QR|récompenses café|fidélisation client Canada",
+    "breadcrumbHome": "Accueil",
+    "pages": {
+      "signup": { "title": "Commencer l'essai gratuit", "description": "Créez une carte de fidélité Punchy en quelques minutes. Essai gratuit de 7 jours, sans carte de crédit." },
+      "login": { "title": "Se connecter", "description": "Connectez-vous au tableau de bord Punchy pour gérer les cartes, les clients et les lecteurs du personnel." },
+      "scan": { "title": "Lecteur du personnel", "description": "Balayez la carte Punchy d'un client pour ajouter un tampon ou des points au comptoir." },
+      "privacy": { "title": "Politique de confidentialité", "description": "Comment Punchy collecte, conserve et vous permet d'exporter ou de supprimer vos données personnelles." },
+      "terms": { "title": "Conditions d'utilisation", "description": "Conditions d'essai, d'abonnement, de tarification et d'utilisation de Punchy." }
+    }
+  },
   "common": {
     "appName": "Punchy",
     "byLine": "par chicle.ca",
@@ -68,7 +81,7 @@
       "scannerBody": "Scan par caméra, connexion par NIP, timbres, récompenses et annulation, avec délai anti-abus.",
       "analyticsTitle": "Des chiffres utiles",
       "analyticsBody": "Nouveaux membres, visites, récompenses et taux de fidélité en un coup d'œil.",
-      "languagesTitle": "Français, anglais, espagnol",
+      "languagesTitle": "Français, anglais",
       "languagesBody": "Pages clients, courriels et cartes dans la langue de chaque client.",
       "billingTitle": "Essayez avant de payer",
       "billingBody": "Sept jours d'accès complet, sans carte de crédit à l'inscription."
@@ -133,7 +146,7 @@
       "q2": "Que se passe-t-il à la fin de l'essai?",
       "a2": "Vous choisissez un forfait et ajoutez une carte dans Stripe Checkout. Sans abonnement, les cartes existantes restent visibles, mais les récompenses sont en pause. Vos données ne sont jamais supprimées.",
       "q3": "Quelles langues sont offertes?",
-      "a3": "Le français canadien, l'anglais et l'espagnol d'Amérique latine, pour les pages clients, les courriels, les messages des cartes et les pages juridiques.",
+      "a3": "Le français canadien et l'anglais, pour les pages clients, les courriels, les messages des cartes et les pages juridiques.",
       "q4": "Comment les cartes se mettent-elles à jour?",
       "a4": "Chaque scan met la carte à jour : Apple via le service Web PassKit et les notifications APNs, Google via l'API Wallet Objects.",
       "q5": "Le consentement marketing est-il conforme à la LCAP?",
@@ -567,7 +580,13 @@
     "altScan": "Un client payant au comptoir avec son téléphone",
     "altOwner": "Une commerçante dans son magasin",
     "altPastry": "Une vitrine de pâtisseries dans une boulangerie",
-    "altHands": "Des mains tenant une tasse de café"
+    "altHands": "Des mains tenant une tasse de café",
+    "bleedTitle": "Une carte qu'ils gardent vraiment",
+    "bleedBody": "Aucune application à télécharger, aucun carton à perdre. La carte se range avec leurs cartes de paiement et se met à jour après chaque visite.",
+    "bleed2Title": "Pensée pour le comptoir",
+    "bleed2Body": "Un seul balayage à la caisse. Le tampon apparaît sur leur téléphone avant qu'ils ne sortent.",
+    "altBleed": "L'intérieur d'un café avec chaises, plantes et menu sur ardoise",
+    "altBleed2": "L'intérieur d'un café avec longues tables en bois et lampes suspendues"
   },
   "joinExtra": {
     "birthday": "Date de naissance (facultative)",

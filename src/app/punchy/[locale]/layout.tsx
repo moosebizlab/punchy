@@ -2,27 +2,20 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
-import { getMessages, intlLocale, locales, defaultLocale, type Locale } from "@/i18n/config";
-import { absoluteUrl, localeUrl } from "@/lib/urls";
+import { getMessages, intlLocale, locales, type Locale } from "@/i18n/config";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MotionLayer } from "@/components/MotionLayer";
+import { buildMetadata, cleanPublicPath, jsonLdGraph, jsonLdScript } from "@/lib/seo";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(absoluteUrl("/")),
-  title: { default: "Punchy — digital loyalty cards", template: "%s · Punchy" },
-  description: "Digital loyalty cards for local businesses. No app. No hassle.",
-  alternates: {
-    canonical: absoluteUrl("/"),
-    languages: {
-      "en-CA": absoluteUrl("/"),
-      "fr-CA": localeUrl("fr", "/"),
-      "es-419": localeUrl("es", "/"),
-      "x-default": absoluteUrl("/"),
-    },
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const h = await headers();
+  const publicPath = h.get("x-punchy-public-path") ?? "/";
+  const rawLocale = h.get("x-punchy-locale");
+  const locale: Locale = hasLocale(locales, rawLocale) ? rawLocale : "en";
+  return buildMetadata(locale, cleanPublicPath(publicPath));
+}
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -34,12 +27,17 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const locale = raw as Locale;
   const h = await headers();
   const publicPath = h.get("x-punchy-public-path") ?? "/";
+  const path = cleanPublicPath(publicPath);
   // QR-scanned customer flows get ONLY the card information: no nav, no footer.
   const bare = /^\/(join|card)\//.test(publicPath);
   const messages = await getMessages(locale);
+  const graph = await jsonLdGraph(locale, path);
 
   return (
     <html lang={intlLocale[locale]}>
+      <head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(graph)} />
+      </head>
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <MotionLayer />

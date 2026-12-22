@@ -7,7 +7,7 @@ const APP_HOST = process.env.APP_CHICLE_HOST ?? "app.chicle.ca";
 const INTERNAL_PREFIX = "/punchy";
 const LOCALE_COOKIE = "punchy_locale"; // host-only: never set a Domain attribute
 const CSRF_COOKIE = "punchy_csrf";
-const NON_PAGE = new Set(["/sitemap.xml", "/robots.txt", "/manifest.webmanifest"]);
+const NON_PAGE = new Set(["/sitemap.xml", "/robots.txt", "/manifest.webmanifest", "/llms.txt", "/llms-full.txt", "/index.md"]);
 
 function hostnameOf(request: NextRequest): string {
   return (request.headers.get("host") ?? "").toLowerCase().split(":")[0];
@@ -56,6 +56,11 @@ export function middleware(request: NextRequest) {
 
   // 2. Internal rewrite for the public host. No basePath is used anywhere.
   if (host === PUNCHY_HOST && !pathname.startsWith(INTERNAL_PREFIX)) {
+    // Spanish was retired on this host: keep old indexed /es/* URLs out of a 404.
+    if (pathname === "/es" || pathname.startsWith("/es/")) {
+      const rest = pathname.replace(/^\/es(?=\/|$)/, "") || "/";
+      return NextResponse.redirect(new URL(`${rest}${search}`, PUBLIC_BASE), 301);
+    }
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("x-punchy-public-path", `${pathname}${search}`);
     requestHeaders.set("x-punchy-public-host", host);

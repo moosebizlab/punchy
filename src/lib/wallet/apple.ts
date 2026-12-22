@@ -4,7 +4,7 @@ import { passkitWebServiceURL, PUBLIC_BASE_URL } from "@/lib/urls";
 import { webCardKey } from "@/lib/web-card-key";
 import { logger } from "@/lib/logger";
 import type { BuiltPass, LocalizedCardText, PassBuildInput } from "./types";
-import type { Locale } from "@/i18n/config";
+import { locales, type Locale } from "@/i18n/config";
 
 const passType = () => process.env.APPLE_PASS_TYPE_IDENTIFIER ?? "pass.ca.chicle.punchy.loyalty";
 const teamId = () => process.env.APPLE_TEAM_IDENTIFIER ?? "";
@@ -89,7 +89,7 @@ export async function buildApplePass(input: PassBuildInput): Promise<BuiltPass> 
   const passJson = buildApplePassJson(input);
   const payload: Record<string, unknown> = { ...passJson, _lproj: {} };
   const buffers: Record<string, Buffer> = { "pass.json": Buffer.from(JSON.stringify(passJson)) };
-  for (const locale of ["en", "fr", "es"] as Locale[]) {
+  for (const locale of locales) {
     const text = input.texts[locale];
     if (!text) continue;
     const strings = passStrings(text, input.stamps, input.points, input.stampsRequired);

@@ -55,7 +55,6 @@ export default async function SettingsPage({ params, searchParams }: {
             <select id="lang" name="locale">
               <option value="en" selected={locale === "en"}>English</option>
               <option value="fr" selected={locale === "fr"}>Français</option>
-              <option value="es" selected={locale === "es"}>Español</option>
             </select>
             <button className="btn btn-quiet" type="submit">{t("save")}</button>
           </form>

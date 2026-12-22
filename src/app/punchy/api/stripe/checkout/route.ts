@@ -6,11 +6,12 @@ import { createCheckoutSession } from "@/lib/stripe";
 import { PLAN_ORDER } from "@/lib/plans";
 import { absoluteUrl } from "@/lib/urls";
 import { z } from "zod";
+import { locales } from "@/i18n/config";
 
 const schema = z.object({
   plan: z.enum(["STARTER", "GROWTH", "PRO", "ELITE"]),
   interval: z.enum(["monthly", "annual"]),
-  locale: z.enum(["en", "fr", "es"]).default("en"),
+  locale: z.enum(locales).default("en"),
 });
 
 export async function POST(request: Request) {

@@ -1,43 +1,39 @@
 import type { AbstractIntlMessages } from "next-intl";
 
-export const locales = ["en", "fr", "es"] as const;
+/** The single source of truth for languages. Everything else imports `locales`. */
+export const locales = ["en", "fr"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
-/** French is Canadian French; Spanish is neutral Latin American Spanish. */
+/** French is Canadian French. */
 export const intlLocale: Record<Locale, string> = {
   en: "en-CA",
   fr: "fr-CA",
-  es: "es-419",
 };
 
 export const localeLabels: Record<Locale, string> = {
   en: "English",
   fr: "Français",
-  es: "Español",
 };
 
 /** Stripe Checkout / Customer Portal locale values. */
-export const stripeLocale: Record<Locale, "en" | "fr" | "es"> = {
+export const stripeLocale: Record<Locale, "en" | "fr"> = {
   en: "en",
   fr: "fr",
-  es: "es",
 };
 
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (locales as readonly string[]).includes(value);
 }
 
+/** Static loaders keep the catalogs in the server bundle (no runtime fs). */
+const loaders: Record<Locale, () => Promise<{ default: AbstractIntlMessages }>> = {
+  en: () => import("../../messages/en.json"),
+  fr: () => import("../../messages/fr.json"),
+};
+
 export async function getMessages(locale: Locale): Promise<AbstractIntlMessages> {
-  // Static imports keep all three catalogs in the server bundle (no runtime fs).
-  switch (locale) {
-    case "fr":
-      return (await import("../../messages/fr.json")).default;
-    case "es":
-      return (await import("../../messages/es.json")).default;
-    default:
-      return (await import("../../messages/en.json")).default;
-  }
+  return (await loaders[locale]()).default;
 }
 
 /** Best match from an Accept-Language header. Deterministic, no dependencies. */
@@ -54,9 +50,9 @@ export function localeFromAcceptLanguage(header: string | null | undefined): Loc
     .filter((entry) => entry.quality > 0)
     .sort((a, b) => b.quality - a.quality);
   for (const { tag } of ranked) {
-    if (tag === "fr" || tag.startsWith("fr-")) return "fr";
-    if (tag === "es" || tag.startsWith("es-")) return "es";
-    if (tag === "en" || tag.startsWith("en-")) return "en";
+    for (const locale of locales) {
+      if (tag === locale || tag.startsWith(`${locale}-`)) return locale;
+    }
   }
   return defaultLocale;
 }
