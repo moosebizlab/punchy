@@ -4,7 +4,7 @@ Punchy is a multi-tenant SaaS for local businesses: owners design a loyalty card
 save it to Apple Wallet or Google Wallet with no app download, and staff reward visits by
 scanning the pass QR. Wallet passes update live after every scan.
 
-This repository is **Phase 1 (MVP)**, in English, Canadian French and Latin American Spanish.
+This repository is **Phase 1 (MVP)**, in English (en-CA) and Canadian French (fr-CA). Spanish was retired; a separate Spanish-only MXN instance lives on the `mx` branch at https://punchy.kormexai.com/.
 
 > Hosting note: `app.chicle.ca` is the existing Chicle Studio **Laravel/Inertia app on Linode**.
 > Punchy runs as its OWN container on that same Linode, in a separate folder
@@ -381,7 +381,7 @@ Migration: `20261221221847_phase3_automations`.
   text module renders progress as a row of marks (`●●●○○○… 3/10`). Reward/terms text modules
   come from the designer **Texts** tab; the bottom link comes from `design.linkUrl` (designer
   **Design** tab → "Website link on the pass"). `accountId` is the member ID.
-- **Suggested terms**: designer **Texts** tab has "Use suggested terms" (EN/FR/ES), and new
+- **Suggested terms**: designer **Texts** tab has "Use suggested terms" (EN/FR), and new
   cards created through onboarding get localized default terms.
 
 ---
@@ -505,4 +505,4 @@ Cron endpoint 401 without `CRON_SECRET`.
 
 The Prisma schema already carries `Location`, `Message`, `Reward` and `AuditLog` for those phases.
 
-`TESTING.md` contains the manual QA script in EN/FR/ES.
+`TESTING.md` contains the manual QA script in EN/FR.

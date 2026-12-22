@@ -105,7 +105,7 @@ no live keys are configured. Your own account is comped PRO with no charges ever
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | Landing EN/FR/ES, signup/login, onboarding + live preview, designer + join + QR poster PDF, wallets, staff PWA scanner, dashboard/analytics, Stripe trial/billing | Built, deployed, verified |
+| 1 | Landing EN/FR, signup/login, onboarding + live preview, designer + join + QR poster PDF, wallets, staff PWA scanner, dashboard/analytics, Stripe trial/billing | Built, deployed, verified |
 | 2 | Localized push/email promos, geofence proximity, CSV export, multiple locations, branded receipts | Built, deployed, verified |
 | 3 | Automated birthday/win-back/near-reward, NFC tap links; plus borrowed ideas (welcome stamp, configurable cooldown, 6-digit short code, audited segments, hero/logo/link on the Android pass, suggested terms) | Built, deployed, verified |
 | 3 (excluded) | Twilio SMS, API keys + webhooks | **Not built** — your instruction: "I don't want to get into SMS and API" |
@@ -203,8 +203,8 @@ Rule: secrets live 0600 in `/opt/chicle/punchy/.env` on the Linode and in
    DNS-only records are required because Cloudflare proxying previously produced 1016.
 2. `PUBLIC_BASE_URL` is stable from the first issued pass (Apple bakes in
    `webServiceURL`), so it must never change after launch.
-3. French is fr-CA and Spanish is neutral Latin American; all three catalogs must stay
-   at identical key sets (CI gate).
+3. French is fr-CA; the en and fr catalogs must stay at identical key sets (CI gate).
+   Spanish was retired here — see the `mx` branch for the es-MX / MXN instance.
 4. Elite plan, SMS and API access are excluded at your explicit request. Comped
    accounts keep full access forever with no Stripe subscription.
 5. The design uses the pink/cream chicle.ca palette and follows Hallmark anti-slop
