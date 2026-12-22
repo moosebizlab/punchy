@@ -372,7 +372,10 @@
       "scanner": "Scan pour l'équipe",
       "locations": "Emplacements",
       "messages": "Promos",
-      "automations": "Automatismes"
+      "automations": "Automatismes",
+      "manage": "Gestion",
+      "grow": "Fidélisation",
+      "configure": "Configuration"
     },
     "overview": {
       "newMembers": "Nouveaux membres",
@@ -436,9 +439,6 @@
     "chartTitle": "Visites cette semaine",
     "totalCustomers": "Clients sur votre carte",
     "thisWeek": "7 derniers jours",
-    "manage": "Gestion",
-    "grow": "Fidélisation",
-    "configure": "Configuration",
     "logout": "Déconnexion"
   },
   "billing": {

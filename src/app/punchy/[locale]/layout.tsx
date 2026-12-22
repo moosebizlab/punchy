@@ -43,7 +43,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <MotionLayer />
-          {bare ? <main id="main" className="bare-flow">{children}</main> : <>
+          {(bare || publicPath.startsWith("/dashboard")) ? <main id="main" className="bare-flow">{children}</main> : <>
             <SiteHeader locale={locale} publicPath={publicPath} />
             <main id="main">{children}</main>
             <SiteFooter locale={locale} publicPath={publicPath} />

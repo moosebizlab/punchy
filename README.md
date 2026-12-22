@@ -365,6 +365,27 @@ Migration: `20261221221847_phase3_automations`.
 
 ---
 
+## 8d. Admin shell, pass layout and notifications
+
+- Dashboard is a **Voler-style admin layout** (`DashboardShell`): fixed left sidebar with
+  grouped nav + icons, top bar with language switcher and sign-out, content column with stat
+  cards and charts. The earlier bottom dock was removed. Sidebar label "Promos" replaces
+  "Messages" in all locales.
+- **Real push notifications**: `addGoogleWalletMessage()` uses `TEXT_AND_NOTIFY` (not `TEXT`,
+  which only adds a message to the pass details). Google caps these at 3 per pass per 24h, so
+  a quota error falls back to `TEXT`; a 404 means no Wallet object exists for that serial and
+  is ignored. Stamp scans also PATCH with `notifyPreference: notifyOnUpdate`.
+- **Android pass layout** (`buildGoogleLoyaltyObject`): `programLogo` comes from the card logo,
+  `heroImage` from a separate `design.heroImageUrl` (falls back to the logo), the QR's
+  `alternateText` and a "Card code" text module show the 6-digit short code, and a "Stamps"
+  text module renders progress as a row of marks (`●●●○○○… 3/10`). Reward/terms text modules
+  come from the designer **Texts** tab; the bottom link comes from `design.linkUrl` (designer
+  **Design** tab → "Website link on the pass"). `accountId` is the member ID.
+- **Suggested terms**: designer **Texts** tab has "Use suggested terms" (EN/FR/ES), and new
+  cards created through onboarding get localized default terms.
+
+---
+
 ## 9. Stripe setup
 
 ### Products and prices
