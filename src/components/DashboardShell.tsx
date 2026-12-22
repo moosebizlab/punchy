@@ -62,7 +62,7 @@ export async function DashboardShell({ locale, ent, publicPath, children }: {
           <strong>{t("title")}</strong>
           <div className="row" style={{ gap: 12 }}>
             <LocaleSwitcher locale={locale} publicPath={publicPath} />
-            <Link className="btn btn-quiet" style={{ padding: "6px 12px" }} href="/api/auth/logout">{t("logout")}</Link>
+            <form action="/api/auth/logout" method="post"><button className="btn btn-quiet" style={{ padding: "6px 12px" }} type="submit">{t("logout")}</button></form>
           </div>
         </header>
         <main className="admin-content">

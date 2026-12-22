@@ -197,30 +197,38 @@ export async function buildGoogleSaveUrl(input: PassBuildInput): Promise<string>
     logger.info("wallet.google.mock_save_link", { serial: input.serialNumber });
     return `${PUBLIC_BASE_URL}/api/wallet/google/preview?serial=${encodeURIComponent(input.serialNumber)}&k=${webCardKey(input.serialNumber)}`;
   }
-  await ensureGooglePass(input);
-  if (account.mode === "impersonated") {
-    const header = Buffer.from(JSON.stringify({ alg: "RS256", typ: "JWT" })).toString("base64url");
-    const body = Buffer.from(JSON.stringify(saveClaims(account.email, input))).toString("base64url");
-    const signingInput = `${header}.${body}`;
-    const { signedBlob } = await account.client.sign(signingInput);
-    const token = `${signingInput}.${Buffer.from(signedBlob, "base64").toString("base64url")}`;
+  try {
+    await ensureGooglePass(input);
+    if (account.mode === "impersonated") {
+      const header = Buffer.from(JSON.stringify({ alg: "RS256", typ: "JWT" })).toString("base64url");
+      const body = Buffer.from(JSON.stringify(saveClaims(account.email, input))).toString("base64url");
+      const signingInput = `${header}.${body}`;
+      const { signedBlob } = await account.client.sign(signingInput);
+      const token = `${signingInput}.${Buffer.from(signedBlob, "base64").toString("base64url")}`;
+      return `https://pay.google.com/gp/v/save/${token}`;
+    }
+    const key = await importPKCS8(account.key, "RS256");
+    const token = await new SignJWT({
+      iss: account.email,
+      aud: "google",
+      typ: "savetowallet",
+      origins: googleWalletOrigins(),
+      payload: { loyaltyObjects: [{ id: objectId(input.serialNumber) }] },
+    })
+      .setProtectedHeader({ alg: "RS256", typ: "JWT" })
+      .setIssuedAt()
+      .setIssuer(account.email)
+      .setAudience("google")
+      .setExpirationTime("1h")
+      .sign(key);
     return `https://pay.google.com/gp/v/save/${token}`;
+  } catch (error) {
+    // An expired ADC refresh token (invalid_grant / invalid_rapt) or a Wallet API
+    // outage must not turn "Add to Google Wallet" into a 500. The web card is the
+    // documented fallback and remains fully usable at the counter.
+    logger.error("wallet.google.save_link_fallback", { serial: input.serialNumber, error: String(error) });
+    return `${PUBLIC_BASE_URL}/card/${encodeURIComponent(input.serialNumber)}?k=${webCardKey(input.serialNumber)}`;
   }
-  const key = await importPKCS8(account.key, "RS256");
-  const token = await new SignJWT({
-    iss: account.email,
-    aud: "google",
-    typ: "savetowallet",
-    origins: googleWalletOrigins(),
-    payload: { loyaltyObjects: [{ id: objectId(input.serialNumber) }] },
-  })
-    .setProtectedHeader({ alg: "RS256", typ: "JWT" })
-    .setIssuedAt()
-    .setIssuer(account.email)
-    .setAudience("google")
-    .setExpirationTime("1h")
-    .sign(key);
-  return `https://pay.google.com/gp/v/save/${token}`;
 }
 
 /** Patch the Wallet Object after a scan. Google has no push: the object itself changes. */
