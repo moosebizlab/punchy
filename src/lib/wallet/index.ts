@@ -118,7 +118,11 @@ export async function sendWalletMessage(serialNumber: string, bodies: LocalizedB
   const passes = await prisma.pass.findMany({ where: { serialNumber } });
   if (!input || passes.length === 0) return { google: false, apple: false };
   let google = false; let apple = false;
-  try { google = await addGoogleWalletMessage(input, bodies); } catch (error) { logger.warn("wallet.message_google_failed", { serialNumber, error: String(error) }); }
+  // Only saved Google Wallet objects can receive addMessage notifications; web fallback
+  // passes have no object and would 404. Apple passes are refreshed separately below.
+  if (passes.some((p) => p.walletType === "GOOGLE")) {
+    try { google = await addGoogleWalletMessage(input, bodies); } catch (error) { logger.warn("wallet.message_google_failed", { serialNumber, error: String(error) }); }
+  }
   const applePass = passes.find((p) => p.walletType === "APPLE");
   if (applePass) { try { apple = Boolean(await pushApplePass(applePass.id)); } catch (error) { logger.warn("wallet.message_apple_failed", { serialNumber, error: String(error) }); } }
   return { google, apple };
