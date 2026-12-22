@@ -52,7 +52,7 @@ export async function POST(request: Request) {
     const location = await prisma.location.findFirst({ where: { id: d.locationId, businessId: ctx.business.id } });
     if (!location) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
   }
-  // CASL: explicit, unchecked-by-default consent is the ONLY audience for marketing.
+  // LFPDPPP: explicit, unchecked-by-default consent is the ONLY audience for marketing.
   const card = await prisma.card.findFirst({ where: { businessId: ctx.business.id } });
   const required = Number((card?.rules as Record<string, unknown> | null)?.stampsRequired ?? 10);
   const allCustomers = await prisma.customer.findMany({

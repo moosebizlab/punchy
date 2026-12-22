@@ -3,8 +3,6 @@ import { getStaffSession } from "@/lib/auth";
 import { ScannerClient } from "@/components/ScannerClient";
 import type { Locale } from "@/i18n/config";
 
-export const metadata = { title: "Staff scanner", manifest: "/manifest.webmanifest" };
-
 export default async function ScanPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale: locale as Locale, namespace: "scanner" });

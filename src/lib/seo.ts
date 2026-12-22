@@ -161,7 +161,7 @@ export async function jsonLdGraph(locale: Locale, path: string): Promise<Record<
       publisher: { "@id": `${base}#organization` },
       offers: PLAN_ORDER.filter((p) => p !== "ELITE").map((p) => ({
         "@type": "Offer",
-        name: p[0] + p.slice(1).toLowerCase(),
+        name: { STARTER: "Inicio", GROWTH: "Crecimiento", PRO: "Pro", ELITE: "Élite" }[p],
         price: PLANS[p].monthlyMxn.toFixed(2),
         priceCurrency: "MXN",
         priceSpecification: { "@type": "UnitPriceSpecification", price: PLANS[p].monthlyMxn.toFixed(2), priceCurrency: "MXN", unitCode: "MON", billingDuration: 1 },

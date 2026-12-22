@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 import { translate } from "@/lib/i18n-server";
 import type { Locale } from "@/i18n/config";
 
-/** CASL: every marketing message carries this link. */
+/** LFPDPPP: every marketing message carries this link. */
 export async function GET(request: Request) {
   const token = new URL(request.url).searchParams.get("token");
   const customer = token ? await prisma.customer.findUnique({ where: { unsubscribeToken: token } }) : null;

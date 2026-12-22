@@ -13,8 +13,10 @@ export const KEY_PAGES: { path: string; label: string; blurb: string }[] = [
   { path: "/legal/terms", label: "Términos del servicio", blurb: "Condiciones de prueba, suscripción, precios y uso." },
 ];
 
+const PLAN_NAMES: Record<string, string> = { STARTER: "Inicio", GROWTH: "Crecimiento", PRO: "Pro", ELITE: "Élite" };
+
 const priceLines = () => PLAN_ORDER.filter((p) => p !== "ELITE").map((p) =>
-  `- ${p[0] + p.slice(1).toLowerCase()}: MXN $${PLANS[p].monthlyMxn}/mes o MXN $${PLANS[p].annualMxn}/año (2 meses gratis).`,
+  `- ${PLAN_NAMES[p]}: MXN $${PLANS[p].monthlyMxn}/mes o MXN $${PLANS[p].annualMxn}/año (2 meses gratis).`,
 ).join("\n");
 
 export const FACT_LINES = [

@@ -6,8 +6,8 @@ import { absoluteUrl } from "@/lib/urls";
  * application surfaces are disallowed.
  */
 export async function GET() {
-  const body = `# Punchy — crawler access policy
-# AI search / citation crawlers are welcome; this site publishes llms.txt.
+  const body = `# Punchy — política de acceso para rastreadores
+# Los motores de respuesta e IA son bienvenidos; este sitio publica llms.txt.
 
 User-agent: *
 Allow: /
@@ -18,7 +18,7 @@ Disallow: /join/
 Disallow: /card/
 Disallow: /t/
 
-# AI answer engines and browsing agents (explicit allow)
+# Motores de respuesta y agentes de IA (permitidos explícitamente)
 User-agent: GPTBot
 Allow: /
 
@@ -46,7 +46,7 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-# Aggressive scraper (business decision: decline)
+# Scraper agresivo (decisión de negocio: bloqueado)
 User-agent: Bytespider
 Disallow: /
 

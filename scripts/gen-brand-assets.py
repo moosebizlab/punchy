@@ -33,16 +33,16 @@ def og_image():
     d.rectangle((48, 48, w - 48, h - 48), outline=LINE, width=2)
     d.rectangle((48, 48, 96, h - 48), fill=PINK)
     d.text((150, 132), "Punchy.", font=font(BOLD, 108), fill=INK)
-    d.text((155, 268), "Digital loyalty cards", font=font(BOLD, 54), fill=INK)
-    d.text((155, 336), "for local businesses.", font=font(BOLD, 54), fill=INK)
-    d.text((155, 432), "No app. No hassle.", font=font(REG, 34), fill="#5A5A66")
+    d.text((155, 268), "Tarjetas de lealtad", font=font(BOLD, 54), fill=INK)
+    d.text((155, 336), "para negocios locales.", font=font(BOLD, 54), fill=INK)
+    d.text((155, 432), "Sin app. Sin complicaciones.", font=font(REG, 34), fill="#5A5A66")
     # Ten stamp marks: the product's actual reward device.
     for i in range(10):
         x0 = 155 + i * 62
         d.ellipse((x0, 510, x0 + 42, 552), outline=PINK_DEEP, width=4)
         if i < 7:
             d.ellipse((x0 + 9, 519, x0 + 33, 543), fill=PINK)
-    d.text((900, 522), "by kormexAI", font=font(REG, 26), fill="#5A5A66")
+    d.text((900, 522), "por kormexAI", font=font(REG, 26), fill="#5A5A66")
     im.save(OUT / "og-image.png", optimize=True)
 
 

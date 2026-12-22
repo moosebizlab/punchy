@@ -6,7 +6,7 @@ import { logger } from "@/lib/logger";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/** https://punchy.chicle.ca/api/stripe/webhook — signature verification + idempotency. */
+/** https://punchy.kormexai.com/api/stripe/webhook — signature verification + idempotency. */
 export async function POST(request: Request) {
   const signature = request.headers.get("stripe-signature");
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
