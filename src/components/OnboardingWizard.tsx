@@ -15,7 +15,7 @@ export function OnboardingWizard({ locale, csrf, labels }: { locale: Locale; csr
   const [step, setStep] = useState(0);
   const [businessName, setBusinessName] = useState("My Business");
   const [cardName, setCardName] = useState("Loyalty card");
-  const [brandColor, setBrandColor] = useState("#FF3D7F");
+  const [brandColor, setBrandColor] = useState("#00C2FF");
   const [type, setType] = useState("STAMP");
   const [stampsRequired, setStampsRequired] = useState(10);
   const [pointsPerVisit, setPointsPerVisit] = useState(1);

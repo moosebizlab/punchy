@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
@@ -8,6 +8,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { MotionLayer } from "@/components/MotionLayer";
 import { buildMetadata, cleanPublicPath, jsonLdGraph, jsonLdScript } from "@/lib/seo";
 import "./globals.css";
+
+export const viewport: Viewport = { themeColor: "#081226", colorScheme: "dark" };
 
 export async function generateMetadata(): Promise<Metadata> {
   const h = await headers();

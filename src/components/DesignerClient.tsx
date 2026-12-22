@@ -18,9 +18,9 @@ export function DesignerClient({ locale, csrf, card, brandColor, cardCount, card
   const [tab, setTab] = useState(0);
   const [name, setName] = useState(card?.name ?? "");
   const [color, setColor] = useState(card?.design.brandColor ?? brandColor);
-  const [background, setBackground] = useState(card?.design.backgroundColor ?? "#1B1B1F");
-  const [foreground, setForeground] = useState(card?.design.foregroundColor ?? "#FFFFFF");
-  const [labelColor, setLabelColor] = useState(card?.design.labelColor ?? "#FFFFFF");
+  const [background, setBackground] = useState(card?.design.backgroundColor ?? "#101C36");
+  const [foreground, setForeground] = useState(card?.design.foregroundColor ?? "#F5F9FF");
+  const [labelColor, setLabelColor] = useState(card?.design.labelColor ?? "#A8BEE0");
   const [type, setType] = useState(card?.type ?? "STAMP");
   const [required, setRequired] = useState(Number(card?.rules.stampsRequired ?? 10));
   const [ppv, setPpv] = useState(Number(card?.rules.pointsPerVisit ?? 1));

@@ -40,7 +40,7 @@ export async function sendEmail(params: {
     links.push(`<a href="${absoluteUrl(`/api/privacy/unsubscribe${token}`)}">${unsubscribeLabel}</a>`);
   }
   const html = `<div lang="${locale}" style="font-family:system-ui,sans-serif;max-width:560px;margin:auto">
-    <h1 style="color:#FF3D7F">${subject}</h1><p>${body}</p>
+    <h1 style="color:#00C2FF">${subject}</h1><p>${body}</p>
     <p>${links.join(" · ")}</p><hr/><p style="font-size:12px;color:#666">${footer}</p></div>`;
 
   if (process.env.EMAIL_MODE !== "live" || !process.env.RESEND_API_KEY) {

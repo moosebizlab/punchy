@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/config";
 import { StampIcon, type StampIconId } from "@/components/StampIcon";
 
 export function CardPreview({
-  businessName, cardName, brandColor = "#FF3D7F", stamps = 0, required = 10,
+  businessName, cardName, brandColor = "#00C2FF", stamps = 0, required = 10,
   rewardText = "", locale = "es", logoUrl, qrSrc, code, codeLabel, stampIcon = "star",
 }: {
   businessName: string; cardName: string; brandColor?: string; stamps?: number;

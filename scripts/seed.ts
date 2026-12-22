@@ -15,7 +15,7 @@ async function main() {
   const trialEndsAt = new Date(Date.now() + 7 * 86_400_000);
   const business = await prisma.business.create({
     data: {
-      name: "Demo Café", slug: "demo-cafe", defaultLocale: "en", brandColor: "#FF3D7F",
+      name: "Demo Café", slug: "demo-cafe", defaultLocale: "es", brandColor: "#00C2FF",
       trialEndsAt,
       users: { create: { email, name: "Demo Owner", passwordHash: await bcrypt.hash("punchy123", 12) } },
       staff: { create: { name: "Counter", pinHash: await bcrypt.hash("1234", 10) } },
@@ -24,9 +24,9 @@ async function main() {
       cards: {
         create: {
           name: "Coffee Club", slug: "coffee-club", type: "STAMP",
-          design: { brandColor: "#FF3D7F", backgroundColor: "#1B1B1F", foregroundColor: "#FFFFFF", labelColor: "#FFB8D0" },
+          design: { brandColor: "#00C2FF", backgroundColor: "#101C36", foregroundColor: "#F5F9FF", labelColor: "#A8BEE0" },
           rules: { type: "STAMP", stampsRequired: 10, pointsPerVisit: 1, collectBirthday: true, collectPhone: false, rewardTiers: [] },
-          defaultLocale: "en",
+          defaultLocale: "es",
         },
       },
     },

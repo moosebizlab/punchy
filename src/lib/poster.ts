@@ -19,13 +19,14 @@ export async function buildPosterPdf(params: { slug: string; businessName: strin
   const page = pdf.addPage([595.28, 841.89]); // A4
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
-  const pink = rgb(1, 0.239, 0.498); // #FF3D7F
-  const ink = rgb(0.106, 0.106, 0.122);
+  const cyan = rgb(0, 0.761, 1); // #00C2FF
+  const deep = rgb(0.043, 0.341, 0.788); // #0B57C9
+  const ink = rgb(0.031, 0.071, 0.149); // #081226
   const { width, height } = page.getSize();
 
-  page.drawRectangle({ x: 0, y: height - 150, width, height: 150, color: pink });
-  page.drawText(businessName.slice(0, 40), { x: 48, y: height - 70, size: 16, font: bold, color: rgb(1, 1, 1) });
-  page.drawText(title.slice(0, 60), { x: 48, y: height - 110, size: 27, font: bold, color: rgb(1, 1, 1) });
+  page.drawRectangle({ x: 0, y: height - 150, width, height: 150, color: cyan });
+  page.drawText(businessName.slice(0, 40), { x: 48, y: height - 70, size: 16, font: bold, color: ink });
+  page.drawText(title.slice(0, 60), { x: 48, y: height - 110, size: 27, font: bold, color: ink });
 
   const png = await qrPng(url, 900);
   const qr = await pdf.embedPng(png);
@@ -34,10 +35,10 @@ export async function buildPosterPdf(params: { slug: string; businessName: strin
 
   page.drawText(scanMe, { x: 48, y: height - 595, size: 22, font: bold, color: ink });
   wrapText(page, instructions, 48, height - 630, 500, 15, font, 13, ink);
-  page.drawText(url, { x: 48, y: height - 700, size: 11, font, color: pink });
+  page.drawText(url, { x: 48, y: height - 700, size: 11, font, color: deep });
   page.drawText(noApp, { x: 48, y: 90, size: 12, font, color: ink });
-  page.drawText(poweredBy, { x: 48, y: 55, size: 10, font, color: rgb(0.45, 0.45, 0.45) });
-  page.drawText("kormexai.com", { x: width - 110, y: 55, size: 10, font: bold, color: pink });
+  page.drawText(poweredBy, { x: 48, y: 55, size: 10, font, color: rgb(0.443, 0.522, 0.706) }); // #7189B4
+  page.drawText("kormexai.com", { x: width - 110, y: 55, size: 10, font: bold, color: deep });
   return Buffer.from(await pdf.save());
 }
 
