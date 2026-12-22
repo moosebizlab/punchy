@@ -12,13 +12,13 @@ export function CardPreview({
 }) {
   const marks = Array.from({ length: Math.min(required, 15) }, (_, i) => i < stamps);
   return (
-    <div className="preview-card" style={{ background: "var(--ink)", borderTop: `6px solid ${brandColor}` }} lang={locale}>
+    <div className="preview-card" style={{ background: "var(--surface-2)", borderTop: `6px solid ${brandColor}` }} lang={locale}>
       <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start" }}>
         <div className="row" style={{ gap: 10 }}>
           {logoUrl && <img src={logoUrl} alt="" className="card-logo" width={36} height={36} />}
           <span className="brand">{businessName}</span>
         </div>
-        <span className="tag" style={{ background: brandColor, color: "var(--surface)" }}>{cardName}</span>
+        <span className="tag" style={{ background: brandColor, color: "var(--bg)" }}>{cardName}</span>
       </div>
       {rewardText && <p className="reward" style={{ marginTop: 14 }}>{rewardText}</p>}
       <div className="marks" aria-label={`${stamps}/${required}`}>

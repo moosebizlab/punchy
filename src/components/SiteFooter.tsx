@@ -10,7 +10,7 @@ export async function SiteFooter({ locale, publicPath }: { locale: Locale; publi
     <footer className="site-footer">
       <div className="container grid-3">
         <div>
-          <span className="wordmark" style={{ color: "var(--surface)" }}>Punchy<span>.</span></span>
+          <span className="wordmark" style={{ color: "var(--text)" }}>Punchy<span>.</span></span>
           <p className="small">{t("tagline")}</p>
           <p className="small">{t("madeBy")}</p>
         </div>

@@ -80,7 +80,7 @@
       "annual": "Anual",
       "annualNote": "2 meses gratis",
       "perMonth": "/mes",
-      "taxNote": "Precios en MXN. El IVA del 16% se agrega al pagar.",
+      "taxNote": "Precios en MXN.",
       "trialNote": "No se requiere tarjeta de crédito para empezar.",
       "choosePlan": "Elegir plan",
       "plans": {
@@ -530,7 +530,7 @@
   "compliance": {
     "consentLabel": "Consentimiento de marketing",
     "unsubscribeNote": "Puedes darte de baja cuando quieras.",
-    "taxesNote": "IVA del 16% al pagar"
+    "taxesNote": "El IVA del 16% se calcula al pagar."
   },
   "wallet": {
     "appleComingSoon": "Próximamente",

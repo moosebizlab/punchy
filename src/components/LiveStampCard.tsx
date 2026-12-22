@@ -11,7 +11,7 @@ export function LiveStampCard({
   const [stamps, setStamps] = useState(3);
   const ready = stamps >= size;
   return (
-    <div className="preview-card" style={{ maxWidth: "100%", boxShadow: "none", border: "2px solid var(--pink-soft)" }}>
+    <div className="preview-card" style={{ maxWidth: "100%", boxShadow: "none", border: "2px solid var(--line-strong)" }}>
       <div className="row" style={{ justifyContent: "space-between" }}>
         <span className="brand">{businessName}</span>
         <span className="tag">{cardName}</span>
@@ -25,7 +25,7 @@ export function LiveStampCard({
             className={`mark${i < stamps ? " on" : ""}`}
             aria-label={`${i < stamps ? readyLabel : tapLabel} ${i + 1}`}
             onClick={() => setStamps((s) => (s >= size ? 0 : Math.min(size, i + 1)))}
-            style={{ cursor: "pointer", color: "var(--surface)", fontSize: "1.1rem", lineHeight: 1 }}
+            style={{ cursor: "pointer", color: "var(--text)", fontSize: "1.1rem", lineHeight: 1 }}
           >{i < stamps ? "✦" : ""}</button>
         ))}
       </div>
