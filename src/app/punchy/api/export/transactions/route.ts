@@ -19,7 +19,7 @@ export async function GET(request: Request) {
   const ctx = await gate();
   if (!ctx) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   if (!canExport(ctx.ent)) return NextResponse.json({ error: "UPGRADE_REQUIRED" }, { status: 403 });
-  const lang = (new URL(request.url).searchParams.get("lang") ?? ctx.business.defaultLocale ?? "en") as Locale;
+  const lang = (new URL(request.url).searchParams.get("lang") ?? ctx.business.defaultLocale ?? "es") as Locale;
   const locale: Locale = isLocale(lang) ? lang : defaultLocale;
   const rows = await prisma.transaction.findMany({
     where: { businessId: ctx.business.id }, orderBy: { createdAt: "asc" },

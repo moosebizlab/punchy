@@ -3,7 +3,7 @@ import { locales, type Locale } from "@/i18n/config";
 export interface LocalizedBodies { en?: string; fr?: string; es?: string }
 
 /** Customer's language first, then business default, then English. Never send an empty body. */
-export function pickBody(bodies: LocalizedBodies, preferred: Locale, fallback: Locale = "en"): { locale: Locale; body: string } | null {
+export function pickBody(bodies: LocalizedBodies, preferred: Locale, fallback: Locale = "es"): { locale: Locale; body: string } | null {
   const order: Locale[] = [preferred, fallback, ...locales];
   for (const loc of order) {
     const value = bodies[loc];

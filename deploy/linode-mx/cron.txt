@@ -1,0 +1,2 @@
+# Root crontab entry for the Mexican Punchy instance (separate from the CA one):
+0 7 * * * /opt/chicle/punchy-mx/deploy/linode-mx/cron.sh >> /var/log/punchy-mx-cron.log 2>&1

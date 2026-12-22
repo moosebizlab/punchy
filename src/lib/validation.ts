@@ -10,7 +10,7 @@ export const signupSchema = z.object({
   email: z.string().trim().toLowerCase().email(),
   password: z.string().min(8).max(128),
   businessName: z.string().trim().min(2).max(120),
-  locale: localeSchema.default("en"),
+  locale: localeSchema.default("es"),
 });
 
 export const loginSchema = z.object({
@@ -30,7 +30,7 @@ export const cardDesignSchema = z.object({
   pointsPerVisit: z.number().int().min(1).max(1000).optional(),
   rewardDescription: z.string().max(500).optional(),
   terms: z.string().max(1000).optional(),
-  defaultLocale: localeSchema.default("en"),
+  defaultLocale: localeSchema.default("es"),
 });
 
 export const joinSchema = z.object({
@@ -40,7 +40,7 @@ export const joinSchema = z.object({
   birthday: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   marketingConsent: z.boolean().default(false),
   wallet: z.enum(["APPLE", "GOOGLE", "WEB"]).default("WEB"),
-  locale: localeSchema.default("en"),
+  locale: localeSchema.default("es"),
   consentSource: z.enum(["JOIN_LINK", "QR_POSTER", "NFC_TAG", "IMPORT", "API"]).default("JOIN_LINK"),
 });
 

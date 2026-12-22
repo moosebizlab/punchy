@@ -3,7 +3,7 @@ import { StampIcon, type StampIconId } from "@/components/StampIcon";
 
 export function CardPreview({
   businessName, cardName, brandColor = "#FF3D7F", stamps = 0, required = 10,
-  rewardText = "", locale = "en", logoUrl, qrSrc, code, codeLabel, stampIcon = "star",
+  rewardText = "", locale = "es", logoUrl, qrSrc, code, codeLabel, stampIcon = "star",
 }: {
   businessName: string; cardName: string; brandColor?: string; stamps?: number;
   required?: number; rewardText?: string; locale?: Locale;

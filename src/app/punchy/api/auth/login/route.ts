@@ -23,7 +23,7 @@ export async function POST(request: Request) {
   }
   const locale = user.locale as Locale;
   const token = await signSession({ sub: user.id, businessId: user.businessId, kind: "owner", locale });
-  const res = NextResponse.redirect(absoluteUrl(locale === "en" ? "/dashboard" : `/${locale}/dashboard`), 303);
+  const res = NextResponse.redirect(absoluteUrl(locale === "es" ? "/dashboard" : `/${locale}/dashboard`), 303);
   res.cookies.set(OWNER_COOKIE, token, cookieOptions(undefined, isSecureRequest(request)));
   return res;
 }

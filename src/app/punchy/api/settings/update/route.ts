@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   await prisma.user.update({ where: { id: session.sub }, data: { locale: parsed.data } });
   await prisma.business.update({ where: { id: session.businessId }, data: { defaultLocale: parsed.data } });
   await audit({ businessId: session.businessId, actorType: "owner", actorId: session.sub, action: "settings.locale", targetType: "Business", targetId: session.businessId });
-  const res = NextResponse.redirect(absoluteUrl(parsed.data === "en" ? "/dashboard/settings?saved=1" : `/${parsed.data}/dashboard/settings?saved=1`), 303);
+  const res = NextResponse.redirect(absoluteUrl("/dashboard/settings?saved=1"), 303);
   res.cookies.set("punchy_locale", parsed.data, { path: "/", sameSite: "lax", secure: isSecureRequest(request), maxAge: 31536000 });
   return res;
 }

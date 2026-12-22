@@ -2,12 +2,12 @@ import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { getOwnerSession } from "@/lib/auth";
-import type { Locale } from "@/i18n/config";
+import { defaultLocale, type Locale } from "@/i18n/config";
 
 export async function SiteHeader({ locale, publicPath }: { locale: Locale; publicPath: string }) {
   const t = await getTranslations({ locale, namespace: "nav" });
   const session = await getOwnerSession();
-  const prefix = locale === "en" ? "" : `/${locale}`;
+  const prefix = locale === defaultLocale ? "" : `/${locale}`;
   return (
     <header className="site-header">
       <div className="container row">

@@ -15,7 +15,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
   if (!ctx) return null;
   const t = await getTranslations({ locale: loc, namespace: "dashboard" });
   const tx = await getTranslations({ locale: loc, namespace: "card.tx" });
-  const prefix = loc === "en" ? "" : `/${loc}`;
+  const prefix = loc === "es" ? "" : `/${loc}`;
   const [data, chart, recent, activity, card] = await Promise.all([
     overview(ctx.business.id),
     visitsByDay(ctx.business.id),

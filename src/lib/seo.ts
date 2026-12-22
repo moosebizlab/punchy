@@ -10,15 +10,15 @@ import { PLANS, PLAN_ORDER } from "@/lib/plans";
  * The Mexican instance overrides this module's constants on its own branch.
  */
 export const SITE_NAME = "Punchy";
-export const SITE_BYLINE = "by chicle.ca";
-export const ORG_NAME = "Chicle";
-export const ORG_LEGAL_NAME = "Building Moose Agency";
-export const ORG_URL = "https://chicle.ca";
+export const SITE_BYLINE = "por kormexAI";
+export const ORG_NAME = "kormexAI";
+export const ORG_LEGAL_NAME = "Agencia Chikleh SAS";
+export const ORG_URL = "https://kormexai.com";
 export const OG_IMAGE = absoluteUrl("/og-image.png");
-export const OG_IMAGE_ALT = "Punchy — digital loyalty cards for local businesses";
-export const GEO_REGION = "CA-ON";
-export const GEO_PLACENAME = "Mississauga, Ontario, Canada";
-export const GEO_COUNTRY = "CA";
+export const OG_IMAGE_ALT = "Punchy — tarjetas de lealtad digitales para negocios locales";
+export const GEO_REGION = "MX-CMX";
+export const GEO_PLACENAME = "Ciudad de México, México";
+export const GEO_COUNTRY = "MX";
 
 /** Public paths that must never compete with the landing page in search results. */
 const NOINDEX = /^\/(dashboard|onboarding|join|card|t)(\/|$)/;
@@ -131,14 +131,14 @@ export async function jsonLdGraph(locale: Locale, path: string): Promise<Record<
       logo: { "@type": "ImageObject", url: OG_IMAGE, width: 1200, height: 630 },
       address: {
         "@type": "PostalAddress",
-        streetAddress: "3336 Mainsail Cres",
-        addressLocality: "Mississauga",
-        addressRegion: "ON",
-        postalCode: "L5L 1H2",
+        streetAddress: "Anaxágoras 29",
+        addressLocality: "Ciudad de México",
+        addressRegion: "CDMX",
+        postalCode: "03000",
         addressCountry: GEO_COUNTRY,
       },
-      areaServed: { "@type": "Country", name: "Canada" },
-      knowsAbout: ["Digital loyalty cards", "Google Wallet", "QR codes", "Customer retention"],
+      areaServed: { "@type": "Country", name: "México" },
+      knowsAbout: ["Tarjetas de lealtad digitales", "Google Wallet", "Códigos QR", "Fidelización de clientes"],
     },
     {
       "@type": "WebSite",
@@ -162,13 +162,13 @@ export async function jsonLdGraph(locale: Locale, path: string): Promise<Record<
       offers: PLAN_ORDER.filter((p) => p !== "ELITE").map((p) => ({
         "@type": "Offer",
         name: p[0] + p.slice(1).toLowerCase(),
-        price: PLANS[p].monthlyCad.toFixed(2),
-        priceCurrency: "CAD",
-        priceSpecification: { "@type": "UnitPriceSpecification", price: PLANS[p].monthlyCad.toFixed(2), priceCurrency: "CAD", unitCode: "MON", billingDuration: 1 },
+        price: PLANS[p].monthlyMxn.toFixed(2),
+        priceCurrency: "MXN",
+        priceSpecification: { "@type": "UnitPriceSpecification", price: PLANS[p].monthlyMxn.toFixed(2), priceCurrency: "MXN", unitCode: "MON", billingDuration: 1 },
         url: pageUrl(locale, "/#pricing"),
         availability: "https://schema.org/InStock",
       })),
-      featureList: ["Google Wallet passes", "QR-code staff scanner", "Stamp and points cards", "Customer analytics", "Automated campaigns"],
+      featureList: ["Pases de Google Wallet", "Lector QR para el equipo", "Tarjetas de sellos y puntos", "Analítica de clientes", "Campañas automáticas"],
     },
     { "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: s("title"), isPartOf: { "@id": `${base}#website` }, inLanguage: intlLocale[locale] },
   ];

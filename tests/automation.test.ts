@@ -5,7 +5,7 @@ import { canAutomate } from "../src/lib/capabilities";
 import { entitlements } from "../src/lib/entitlements";
 
 const now = new Date("2026-12-21T12:00:00Z");
-const base = { id: "c1", email: "a@b.co", name: "A", preferredLocale: "en" as const, marketingConsent: true };
+const base = { id: "c1", email: "a@b.co", name: "A", preferredLocale: "es" as const, marketingConsent: true };
 
 describe("automation eligibility", () => {
   it("birthday fires on month/day match in UTC", () => {

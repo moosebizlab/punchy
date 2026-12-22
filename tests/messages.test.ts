@@ -2,21 +2,20 @@ import { describe, it, expect } from "vitest";
 import { pickBody, localizedBodiesForWallet } from "../src/lib/messages";
 
 describe("message localization", () => {
-  const bodies = { en: "Hello", fr: "Bonjour", es: "Hola" };
+  const bodies = { es: "Hola" };
   it("uses the customer's language", () => {
-    expect(pickBody(bodies, "fr", "en")).toEqual({ locale: "fr", body: "Bonjour" });
+    expect(pickBody(bodies, "es", "es")).toEqual({ locale: "es", body: "Hola" });
   });
-  it("falls back to business default then English", () => {
-    expect(pickBody({ en: "Hello" }, "fr", "en")).toEqual({ locale: "en", body: "Hello" });
-    expect(pickBody({ fr: "Bonjour" }, "en", "fr")).toEqual({ locale: "fr", body: "Bonjour" });
+  it("falls back to the business default", () => {
+    expect(pickBody({ es: "Hola" }, "es", "es")).toEqual({ locale: "es", body: "Hola" });
   });
   it("never returns an empty body", () => {
-    expect(pickBody({}, "en", "en")).toBeNull();
-    expect(pickBody({ en: "   " }, "en", "en")).toBeNull();
+    expect(pickBody({}, "es", "es")).toBeNull();
+    expect(pickBody({ es: "   " }, "es", "es")).toBeNull();
   });
   it("builds one wallet string per locale", () => {
-    const out = localizedBodiesForWallet(bodies, "en");
-    expect(Object.keys(out)).toEqual(["en", "fr"]);
-    expect(out.fr.body).toBe("Bonjour");
+    const out = localizedBodiesForWallet(bodies, "es");
+    expect(Object.keys(out)).toEqual(["es"]);
+    expect(out.es.body).toBe("Hola");
   });
 });

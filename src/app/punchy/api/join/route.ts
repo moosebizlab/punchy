@@ -12,7 +12,7 @@ import { logger } from "@/lib/logger";
 export async function POST(request: Request) {
   const form = await request.formData();
   const slug = String(form.get("slug") ?? "");
-  const localeRaw = String(form.get("locale") ?? "en");
+  const localeRaw = String(form.get("locale") ?? "es");
   const rl = await rateLimit(`join:${clientIp(request.headers)}`, 20, 600);
   const joinPath = `/join/${encodeURIComponent(slug)}`;
   if (!rl.allowed) return NextResponse.redirect(absoluteUrl(`${joinPath}?error=rateLimited`), 303);

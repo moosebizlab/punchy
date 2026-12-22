@@ -3,7 +3,7 @@
  * Nothing in this app may build an absolute URL from a request host.
  * Apple passes bake webServiceURL in on first issue, so this must be correct from day one.
  */
-export const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL ?? "https://punchy.chicle.ca").replace(/\/$/, "");
+export const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL ?? "https://punchy.kormexai.com").replace(/\/$/, "");
 
 export function absoluteUrl(path: string, base: string = PUBLIC_BASE_URL): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
@@ -11,7 +11,7 @@ export function absoluteUrl(path: string, base: string = PUBLIC_BASE_URL): strin
 }
 
 export function localeUrl(locale: string, path: string, base: string = PUBLIC_BASE_URL): string {
-  const prefix = locale === "en" ? "" : `/${locale}`;
+  const prefix = locale === "es" ? "" : `/${locale}`;
   return absoluteUrl(`${prefix}${path.startsWith("/") ? path : `/${path}`}`, base);
 }
 

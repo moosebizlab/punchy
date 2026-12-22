@@ -1,11 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { LocaleSwitcher } from "./LocaleSwitcher";
-import type { Locale } from "@/i18n/config";
+import { defaultLocale, type Locale } from "@/i18n/config";
 
 export async function SiteFooter({ locale, publicPath }: { locale: Locale; publicPath: string }) {
   const t = await getTranslations({ locale, namespace: "footer" });
-  const prefix = locale === "en" ? "" : `/${locale}`;
+  const prefix = locale === defaultLocale ? "" : `/${locale}`;
   return (
     <footer className="site-footer">
       <div className="container grid-3">

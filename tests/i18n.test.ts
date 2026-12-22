@@ -1,22 +1,20 @@
 import { describe, it, expect } from "vitest";
-import { localeFromAcceptLanguage, intlLocale, stripeLocale, isLocale, locales } from "../src/i18n/config";
-import en from "../messages/en.json";
-import fr from "../messages/fr.json";
+import { localeFromAcceptLanguage, intlLocale, stripeLocale, isLocale, locales, defaultLocale } from "../src/i18n/config";
+import es from "../messages/es.json";
 
 describe("locale negotiation", () => {
-  it("honours quality-ranked Accept-Language", () => {
-    expect(localeFromAcceptLanguage("fr-CA,fr;q=0.9,en;q=0.8")).toBe("fr");
-    expect(localeFromAcceptLanguage("es-419,es;q=0.9,en;q=0.8")).toBe("en");
-    expect(localeFromAcceptLanguage("en-US,en;q=0.9,fr;q=0.7")).toBe("en");
-  });
-  it("falls back to English", () => {
-    expect(localeFromAcceptLanguage(null)).toBe("en");
-    expect(localeFromAcceptLanguage("de-DE,de;q=0.9")).toBe("en");
-  });
-  it("uses Canadian French + correct Stripe locales", () => {
-    expect(intlLocale.fr).toBe("fr-CA");
-    expect(stripeLocale).toEqual({ en: "en", fr: "fr" });
+  it("is Spanish-only (es-MX)", () => {
+    expect(locales).toEqual(["es"]);
+    expect(defaultLocale).toBe("es");
+    expect(intlLocale.es).toBe("es-MX");
+    expect(stripeLocale).toEqual({ es: "es" });
     expect(locales.every(isLocale)).toBe(true);
+  });
+  it("always resolves to Spanish, however the browser asks", () => {
+    expect(localeFromAcceptLanguage("es-MX,es;q=0.9,en;q=0.8")).toBe("es");
+    expect(localeFromAcceptLanguage("en-US,en;q=0.9,fr;q=0.7")).toBe("es");
+    expect(localeFromAcceptLanguage(null)).toBe("es");
+    expect(localeFromAcceptLanguage("de-DE,de;q=0.9")).toBe("es");
   });
 });
 
@@ -29,16 +27,14 @@ function flatten(obj: unknown, prefix = "", out: string[] = []): string[] {
   return out;
 }
 
-describe("message catalogs", () => {
-  const keys = flatten(en).sort();
-  it("has identical, non-empty keys in fr", () => {
-    for (const catalog of [fr]) {
-      expect(flatten(catalog).sort()).toEqual(keys);
-      for (const value of Object.values(flatten(catalog))) expect(value.length).toBeGreaterThan(0);
-    }
+describe("message catalog", () => {
+  it("has non-empty values everywhere", () => {
+    expect(flatten(es).length).toBeGreaterThan(500);
+    for (const value of Object.values(flatten(es))) expect(value.length).toBeGreaterThan(0);
   });
-  it("actually translates French (no English copy-paste)", () => {
-    expect(fr.landing.hero.headline).not.toBe(en.landing.hero.headline);
-    expect(fr.join.consent).not.toBe(en.join.consent);
+  it("carries the SEO namespace and Mexican legal wording", () => {
+    expect(es.seo.title).toContain("Punchy");
+    expect(es.legal.terms2).toContain("pesos mexicanos");
+    expect(es.legal.terms1).toContain("Agencia Chikleh SAS");
   });
 });

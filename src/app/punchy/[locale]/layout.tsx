@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
-import { getMessages, intlLocale, locales, type Locale } from "@/i18n/config";
+import { getMessages, intlLocale, locales, defaultLocale, type Locale } from "@/i18n/config";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MotionLayer } from "@/components/MotionLayer";
@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const h = await headers();
   const publicPath = h.get("x-punchy-public-path") ?? "/";
   const rawLocale = h.get("x-punchy-locale");
-  const locale: Locale = hasLocale(locales, rawLocale) ? rawLocale : "en";
+  const locale: Locale = hasLocale(locales, rawLocale) ? rawLocale : defaultLocale;
   return buildMetadata(locale, cleanPublicPath(publicPath));
 }
 

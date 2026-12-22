@@ -30,7 +30,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
   const locale = raw as Locale;
   const t = await getTranslations({ locale });
   const x = await getTranslations({ locale, namespace: "landingExtra" });
-  const prefix = locale === "en" ? "" : `/${locale}`;
+  const prefix = locale === "es" ? "" : `/${locale}`;
   const visiblePlans = PLAN_ORDER.filter((p) => p !== "ELITE");
   const slugs = { STARTER: "starter", GROWTH: "growth", PRO: "pro" } as const;
 
@@ -134,8 +134,8 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
                   {visiblePlans.map((p) => (
                     <td key={p} data-reveal className={p === "PRO" ? "col-featured" : undefined}>
                       <div className="plan-name">{t(`landing.pricing.plans.${slugs[p]}.name` as "landing.pricing.plans.starter.name")}</div>
-                      <p className="plan-price">{formatMoney(PLANS[p].monthlyCad, locale)} <small>{t("landing.pricing.perMonth")}</small></p>
-                      <p className="plan-note">{t(`landing.pricing.plans.${slugs[p]}.for` as "landing.pricing.plans.starter.for")}<br />{t("landing.pricing.annualNote")}: {formatMoney(PLANS[p].annualCad, locale)}</p>
+                      <p className="plan-price">{formatMoney(PLANS[p].monthlyMxn, locale)} <small>{t("landing.pricing.perMonth")}</small></p>
+                      <p className="plan-note">{t(`landing.pricing.plans.${slugs[p]}.for` as "landing.pricing.plans.starter.for")}<br />{t("landing.pricing.annualNote")}: {formatMoney(PLANS[p].annualMxn, locale)}</p>
                       <ul>{[1, 2, 3, 4, 5, 6].map((n) => <li key={n}>{t(`landing.pricing.plans.${slugs[p]}.f${n}` as "landing.pricing.plans.starter.f1")}</li>)}</ul>
                       <Link className="btn btn-ghost" href={`${prefix}/signup`}>{t("landing.pricing.choosePlan")}</Link>
                     </td>

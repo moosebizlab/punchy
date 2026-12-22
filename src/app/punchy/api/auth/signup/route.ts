@@ -25,7 +25,7 @@ export async function POST(request: Request) {
   }
   const parsed = signupSchema.safeParse({
     name: form.get("name"), email: form.get("email"), password: form.get("password"),
-    businessName: form.get("businessName"), locale: form.get("locale") || "en",
+    businessName: form.get("businessName"), locale: form.get("locale") || "es",
   });
   if (!parsed.success) return NextResponse.redirect(absoluteUrl("/signup?error=validation"), 303);
   const { name, email, password, businessName, locale } = parsed.data;
@@ -54,7 +54,7 @@ export async function POST(request: Request) {
   await sendEmail({ to: email, locale: locale as Locale, template: "welcome", values: { name, date: trialEndsAt.toISOString().slice(0, 10) } });
 
   const token = await signSession({ sub: user.id, businessId: business.id, kind: "owner", locale });
-  const res = NextResponse.redirect(absoluteUrl(locale === "en" ? "/onboarding" : `/${locale}/onboarding`), 303);
+  const res = NextResponse.redirect(absoluteUrl(locale === "es" ? "/onboarding" : `/${locale}/onboarding`), 303);
   res.cookies.set(OWNER_COOKIE, token, cookieOptions(undefined, isSecureRequest(request))); // host-only: no Domain
   return res;
 }

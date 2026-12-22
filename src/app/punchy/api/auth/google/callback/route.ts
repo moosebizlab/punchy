@@ -37,8 +37,8 @@ export async function GET(request: Request) {
   const business = await prisma.business.create({
     data: {
       name: profile.name || profile.email.split("@")[0],
-      slug: `google-${profile.sub.slice(0, 10)}`, defaultLocale: "en", trialEndsAt,
-      users: { create: { email: profile.email, name: profile.name || profile.email, googleId: profile.sub, locale: "en" } },
+      slug: `google-${profile.sub.slice(0, 10)}`, defaultLocale: "es", trialEndsAt,
+      users: { create: { email: profile.email, name: profile.name || profile.email, googleId: profile.sub, locale: "es" } },
       staff: { create: { name: "Staff", pinHash: "" } },
       locations: { create: { name: "Main" } },
       subscription: { create: { plan: "PRO", status: "TRIALING", trialEndsAt } },
@@ -47,8 +47,8 @@ export async function GET(request: Request) {
   });
   const user = business.users[0];
   await createTrialCustomer({ businessId: business.id, email: user.email, name: user.name, businessName: business.name }).catch(() => null);
-  await sendEmail({ to: user.email, locale: "en", template: "welcome", values: { name: user.name, date: trialEndsAt.toISOString().slice(0, 10) } });
-  const token = await signSession({ sub: user.id, businessId: business.id, kind: "owner", locale: "en" });
+  await sendEmail({ to: user.email, locale: "es", template: "welcome", values: { name: user.name, date: trialEndsAt.toISOString().slice(0, 10) } });
+  const token = await signSession({ sub: user.id, businessId: business.id, kind: "owner", locale: "es" });
   const res = NextResponse.redirect(absoluteUrl("/onboarding"), 303);
   res.cookies.set(OWNER_COOKIE, token, cookieOptions(undefined, isSecureRequest(request)));
   return res;

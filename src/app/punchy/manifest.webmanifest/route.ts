@@ -4,16 +4,16 @@ import { SITE_NAME } from "@/lib/seo";
 export async function GET() {
   return Response.json({
     id: "/",
-    name: `${SITE_NAME} Staff Scanner`,
+    name: `${SITE_NAME} — Lector del equipo`,
     short_name: "Punchy Scan",
-    description: "Scan customer loyalty cards to reward visits.",
+    description: "Escanea tarjetas de lealtad para premiar las visitas.",
     start_url: absoluteUrl("/scan"),
     scope: absoluteUrl("/"),
     display: "standalone",
     orientation: "portrait-primary",
     background_color: "#FFF9F2",
     theme_color: "#FF3D7F",
-    lang: "en-CA",
+    lang: "es-MX",
     dir: "ltr",
     categories: ["business", "productivity", "utilities"],
     icons: [

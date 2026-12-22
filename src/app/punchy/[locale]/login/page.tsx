@@ -13,7 +13,7 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
   const nav = await getTranslations({ locale, namespace: "nav" });
   const common = await getTranslations({ locale, namespace: "common" });
   const csrf = await csrfTokenForForm();
-  const prefix = locale === "en" ? "" : `/${locale}`;
+  const prefix = locale === "es" ? "" : `/${locale}`;
   return (
     <div className="container" style={{ maxWidth: 480, padding: "48px 0" }}>
       <div className="surface">

@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/config";
 export async function GET(request: Request) {
   const token = new URL(request.url).searchParams.get("token");
   const customer = token ? await prisma.customer.findUnique({ where: { unsubscribeToken: token } }) : null;
-  const locale = (customer?.preferredLocale ?? new URL(request.url).searchParams.get("lang") ?? "en") as Locale;
+  const locale = (customer?.preferredLocale ?? new URL(request.url).searchParams.get("lang") ?? "es") as Locale;
   if (customer) {
     await prisma.customer.update({ where: { id: customer.id }, data: { marketingConsent: false } });
     await prisma.auditLog.create({

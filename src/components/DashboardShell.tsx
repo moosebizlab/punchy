@@ -26,7 +26,7 @@ export async function DashboardShell({ locale, ent, publicPath, children }: {
 }) {
   const t = await getTranslations({ locale, namespace: "dashboard" });
   const billing = await getTranslations({ locale, namespace: "billing" });
-  const prefix = locale === "en" ? "" : `/${locale}`;
+  const prefix = locale === "es" ? "" : `/${locale}`;
   const groups: { label: string; items: [string, string][] }[] = [
     { label: t("nav.overview"), items: [["overview", ""]] },
     { label: t("nav.manage"), items: [["customers", "customers"], ["transactions", "transactions"], ["analytics", "analytics"], ["locations", "locations"]] },
@@ -39,7 +39,7 @@ export async function DashboardShell({ locale, ent, publicPath, children }: {
       <aside className="admin-sidebar">
         <Link className="admin-brand" href={`${prefix}/dashboard`}>
           <span className="admin-brand-mark">P</span>
-          <span>Punchy<small>by chicle.ca</small></span>
+          <span>Punchy<small>by kormexAI</small></span>
         </Link>
         <nav aria-label="Dashboard">
           {groups.map((g) => (

@@ -35,7 +35,7 @@ async function main() {
   const card = await prisma.card.findFirstOrThrow({ where: { businessId: business.id } });
   for (const [locale, text] of Object.entries({
     en: { headerTitle: "Coffee Club", rewardDescription: "Buy 9 coffees, the 10th is on us", terms: "Valid at Demo Café only." },
-    fr: { headerTitle: "Club Café", rewardDescription: "9 cafés achetés, le 10e est offert", terms: "Valable uniquement au Café Démo." },
+    es: { headerTitle: "Club Café", rewardDescription: "Compra 9 cafés, el 10º es cortesía", terms: "Válido solo en Café Demo." },
   })) {
     await prisma.cardText.create({
       data: { businessId: business.id, cardId: card.id, locale: locale as Locale, ...text },

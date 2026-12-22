@@ -5,7 +5,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const locales = ["en", "fr"];
+const locales = ["es"];
 
 function flatten(obj, prefix = "", out = []) {
   for (const [key, value] of Object.entries(obj)) {
@@ -26,7 +26,7 @@ for (const locale of locales) {
   }
 }
 
-const reference = flatten(catalogs.en).sort();
+const reference = flatten(catalogs[locales[0]]).sort();
 let failed = false;
 for (const locale of locales) {
   const keys = flatten(catalogs[locale]).sort();

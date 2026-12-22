@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/config";
 
 export async function DashboardDock({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "dashboard.nav" });
-  const prefix = locale === "en" ? "" : `/${locale}`;
+  const prefix = locale === "es" ? "" : `/${locale}`;
   const items: [string, string][] = [
     ["overview", `${prefix}/dashboard`], ["customers", `${prefix}/dashboard/customers`],
     ["transactions", `${prefix}/dashboard/transactions`], ["analytics", `${prefix}/dashboard/analytics`],

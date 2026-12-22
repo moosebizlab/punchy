@@ -11,7 +11,7 @@ import { locales } from "@/i18n/config";
 const schema = z.object({
   plan: z.enum(["STARTER", "GROWTH", "PRO", "ELITE"]),
   interval: z.enum(["monthly", "annual"]),
-  locale: z.enum(locales).default("en"),
+  locale: z.enum(locales).default("es"),
 });
 
 export async function POST(request: Request) {
@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   const form = await request.formData();
   try { await assertCsrf(request.method, form.get("csrf")?.toString()); }
   catch { return NextResponse.json({ error: "CSRF" }, { status: 403 }); }
-  const parsed = schema.safeParse({ plan: form.get("plan"), interval: form.get("interval"), locale: form.get("locale") ?? "en" });
+  const parsed = schema.safeParse({ plan: form.get("plan"), interval: form.get("interval"), locale: form.get("locale") ?? "es" });
   if (!parsed.success || !PLAN_ORDER.includes(parsed.data.plan)) return NextResponse.json({ error: "VALIDATION" }, { status: 400 });
   const business = await prisma.business.findUnique({ where: { id: session.businessId }, include: { subscription: true } });
   if (!business) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });

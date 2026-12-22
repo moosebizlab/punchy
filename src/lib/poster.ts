@@ -37,7 +37,7 @@ export async function buildPosterPdf(params: { slug: string; businessName: strin
   page.drawText(url, { x: 48, y: height - 700, size: 11, font, color: pink });
   page.drawText(noApp, { x: 48, y: 90, size: 12, font, color: ink });
   page.drawText(poweredBy, { x: 48, y: 55, size: 10, font, color: rgb(0.45, 0.45, 0.45) });
-  page.drawText("chicle.ca", { x: width - 110, y: 55, size: 10, font: bold, color: pink });
+  page.drawText("kormexai.com", { x: width - 110, y: 55, size: 10, font: bold, color: pink });
   return Buffer.from(await pdf.save());
 }
 

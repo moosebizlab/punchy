@@ -1,4 +1,5 @@
 import "server-only";
+import { PUBLIC_BASE_URL } from "@/lib/urls";
 import { cookies, headers } from "next/headers";
 import { SignJWT, jwtVerify } from "jose";
 import bcrypt from "bcryptjs";
@@ -30,7 +31,7 @@ export async function signSession(payload: SessionPayload): Promise<string> {
   return new SignJWT({ ...payload })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setIssuer("punchy.chicle.ca")
+    .setIssuer(new URL(PUBLIC_BASE_URL).host)
     .setAudience("punchy")
     .setExpirationTime(`${SESSION_TTL_SECONDS}s`)
     .sign(secret());
@@ -39,7 +40,7 @@ export async function signSession(payload: SessionPayload): Promise<string> {
 export async function verifySession(token: string | undefined | null): Promise<SessionPayload | null> {
   if (!token) return null;
   try {
-    const { payload } = await jwtVerify(token, secret(), { issuer: "punchy.chicle.ca", audience: "punchy" });
+    const { payload } = await jwtVerify(token, secret(), { issuer: new URL(PUBLIC_BASE_URL).host, audience: "punchy" });
     if (typeof payload.sub !== "string" || typeof payload.businessId !== "string") return null;
     return {
       sub: payload.sub,
@@ -52,7 +53,7 @@ export async function verifySession(token: string | undefined | null): Promise<S
   }
 }
 
-/** Host-only cookies: no `domain` attribute, so app.chicle.ca never sees them. */
+/** Host-only cookies: no `domain` attribute, so sibling hosts never see them. */
 export function cookieOptions(maxAge = SESSION_TTL_SECONDS, secure = process.env.NODE_ENV === "production") {
   return {
     httpOnly: true as const,

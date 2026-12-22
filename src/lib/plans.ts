@@ -6,8 +6,8 @@ export type CapKey =
 
 export interface PlanDef {
   slug: PlanSlug;
-  monthlyCad: number;
-  annualCad: number; // 2 months free = 10x monthly
+  monthlyMxn: number;
+  annualMxn: number; // 2 months free = 10x monthly
   monthlyPriceEnv: string;
   annualPriceEnv: string;
   caps: Record<CapKey, number | boolean>;
@@ -22,17 +22,17 @@ const baseCaps: Record<CapKey, number | boolean> = {
 
 export const PLANS: Record<PlanSlug, PlanDef> = {
   STARTER: {
-    slug: "STARTER", monthlyCad: 12, annualCad: 120,
+    slug: "STARTER", monthlyMxn: 199, annualMxn: 1990,
     monthlyPriceEnv: "STRIPE_PRICE_STARTER_MONTHLY", annualPriceEnv: "STRIPE_PRICE_STARTER_ANNUAL",
     caps: { ...baseCaps },
   },
   GROWTH: {
-    slug: "GROWTH", monthlyCad: 24, annualCad: 240,
+    slug: "GROWTH", monthlyMxn: 399, annualMxn: 3990,
     monthlyPriceEnv: "STRIPE_PRICE_GROWTH_MONTHLY", annualPriceEnv: "STRIPE_PRICE_GROWTH_ANNUAL",
     caps: { ...baseCaps, cards: 2, customers: Infinity, proximityMessages: true, pushMessagesPerMonth: 1 },
   },
   PRO: {
-    slug: "PRO", monthlyCad: 42, annualCad: 420,
+    slug: "PRO", monthlyMxn: 699, annualMxn: 6990,
     monthlyPriceEnv: "STRIPE_PRICE_PRO_MONTHLY", annualPriceEnv: "STRIPE_PRICE_PRO_ANNUAL",
     caps: {
       ...baseCaps, cards: 3, customers: Infinity, collectionFields: true,
@@ -41,7 +41,7 @@ export const PLANS: Record<PlanSlug, PlanDef> = {
     },
   },
   ELITE: {
-    slug: "ELITE", monthlyCad: 89, annualCad: 890,
+    slug: "ELITE", monthlyMxn: 1299, annualMxn: 12990,
     monthlyPriceEnv: "STRIPE_PRICE_ELITE_MONTHLY", annualPriceEnv: "STRIPE_PRICE_ELITE_ANNUAL",
     caps: {
       ...baseCaps, cards: 10, customers: Infinity, collectionFields: true,
@@ -60,6 +60,6 @@ export function priceIdFor(plan: PlanSlug, interval: "monthly" | "annual"): stri
   return value ?? "";
 }
 
-export function formatCAD(cents: number, locale = "en-CA"): string {
-  return new Intl.NumberFormat(locale, { style: "currency", currency: "CAD" }).format(cents / 100);
+export function formatMXN(pesos: number, locale = "es-MX"): string {
+  return new Intl.NumberFormat(locale, { style: "currency", currency: "MXN" }).format(pesos);
 }

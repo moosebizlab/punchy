@@ -19,7 +19,7 @@ export default async function SettingsPage({ params, searchParams }: {
   const st = await getTranslations({ locale: locale as Locale, namespace: "billing.statuses" });
   const sp = await getTranslations({ locale: locale as Locale, namespace: "staffPanel" });
   const csrf = await csrfTokenForForm();
-  const prefix = locale === "en" ? "" : `/${locale}`;
+  const prefix = locale === "es" ? "" : `/${locale}`;
   const sub = await prisma.subscription.findUnique({ where: { businessId: ctx.business.id } });
   const staff = await prisma.staffMember.findFirst({ where: { businessId: ctx.business.id } });
   return (
@@ -39,7 +39,7 @@ export default async function SettingsPage({ params, searchParams }: {
             <input type="hidden" name="csrf" value={csrf} />
             <input type="hidden" name="locale" value={stripeLocale[locale as Locale]} />
             <label className="sr-only" htmlFor="plan">{b("subscribeTitle")}</label>
-            <select id="plan" name="plan">{PLAN_ORDER.filter((p) => p !== "ELITE").map((p) => <option key={p} value={p}>{p} · {formatMoney(PLANS[p].monthlyCad, locale as Locale)}</option>)}</select>
+            <select id="plan" name="plan">{PLAN_ORDER.filter((p) => p !== "ELITE").map((p) => <option key={p} value={p}>{p} · {formatMoney(PLANS[p].monthlyMxn, locale as Locale)}</option>)}</select>
             <select name="interval"><option value="monthly">{b("monthly")}</option><option value="annual">{b("annual")}</option></select>
             <button className="btn btn-primary" type="submit">{t("subscribe")}</button>
           </form>
@@ -53,7 +53,7 @@ export default async function SettingsPage({ params, searchParams }: {
             <input type="hidden" name="csrf" value={csrf} />
             <label className="sr-only" htmlFor="lang">{t("language")}</label>
             <select id="lang" name="locale">
-              <option value="en" selected={locale === "en"}>English</option>
+              <option value="es" selected={locale === "es"}>Español</option>
               <option value="fr" selected={locale === "fr"}>Français</option>
             </select>
             <button className="btn btn-quiet" type="submit">{t("save")}</button>

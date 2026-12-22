@@ -23,7 +23,7 @@ export default async function JoinPage({ params, searchParams }: {
   const rules = card.rules as Record<string, unknown>;
   const text = card.texts.find((x) => x.locale === locale) ?? card.texts.find((x) => x.locale === card.defaultLocale);
   const qr = await qrDataUrl(joinUrl(slug, locale));
-  const prefix = locale === "en" ? "" : `/${locale}`;
+  const prefix = locale === "es" ? "" : `/${locale}`;
 
   return (
     <div className="container" style={{ padding: "40px 0" }}>

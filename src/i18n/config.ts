@@ -1,26 +1,17 @@
 import type { AbstractIntlMessages } from "next-intl";
 
 /** The single source of truth for languages. Everything else imports `locales`. */
-export const locales = ["en", "fr"] as const;
+export const locales = ["es"] as const;
 export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = "en";
+export const defaultLocale: Locale = "es";
 
-/** French is Canadian French. */
-export const intlLocale: Record<Locale, string> = {
-  en: "en-CA",
-  fr: "fr-CA",
-};
+/** Mexican Spanish. */
+export const intlLocale: Record<Locale, string> = { es: "es-MX" };
 
-export const localeLabels: Record<Locale, string> = {
-  en: "English",
-  fr: "Français",
-};
+export const localeLabels: Record<Locale, string> = { es: "Español" };
 
 /** Stripe Checkout / Customer Portal locale values. */
-export const stripeLocale: Record<Locale, "en" | "fr"> = {
-  en: "en",
-  fr: "fr",
-};
+export const stripeLocale: Record<Locale, "es"> = { es: "es" };
 
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (locales as readonly string[]).includes(value);
@@ -28,8 +19,7 @@ export function isLocale(value: unknown): value is Locale {
 
 /** Static loaders keep the catalogs in the server bundle (no runtime fs). */
 const loaders: Record<Locale, () => Promise<{ default: AbstractIntlMessages }>> = {
-  en: () => import("../../messages/en.json"),
-  fr: () => import("../../messages/fr.json"),
+  es: () => import("../../messages/es.json"),
 };
 
 export async function getMessages(locale: Locale): Promise<AbstractIntlMessages> {

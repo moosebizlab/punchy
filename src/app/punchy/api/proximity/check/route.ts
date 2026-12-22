@@ -33,7 +33,7 @@ export async function POST(request: Request) {
   });
   const out = messages.map((m) => {
     const picked = pickBody(m.localizedBodies as LocalizedBodies, pass.customer.preferredLocale as Locale);
-    return { id: m.id, subject: m.subject, body: picked?.body ?? "", locale: picked?.locale ?? "en", locationId: m.locationId };
+    return { id: m.id, subject: m.subject, body: picked?.body ?? "", locale: picked?.locale ?? "es", locationId: m.locationId };
   }).filter((m) => m.body);
   for (const m of out) {
     await prisma.messageDelivery.upsert({

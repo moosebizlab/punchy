@@ -11,7 +11,7 @@ export type EmailTemplate =
 export interface SentEmail { id: string; delivered: boolean }
 
 /** Every transactional email is sent in the recipient's language. Marketing
- *  messages always carry the unsubscribe link (CASL). */
+ *  messages always carry the unsubscribe link (LFPDPPP). */
 export async function sendEmail(params: {
   to: string;
   locale: Locale;
@@ -49,7 +49,7 @@ export async function sendEmail(params: {
   }
   const resend = new Resend(process.env.RESEND_API_KEY);
   const { data, error } = await resend.emails.send({
-    from: process.env.EMAIL_FROM ?? "Punchy <hello@punchy.chicle.ca>",
+    from: process.env.EMAIL_FROM ?? "Punchy <hola@punchy.kormexai.com>",
     to: params.to,
     subject,
     html,
@@ -63,7 +63,7 @@ export async function sendEmail(params: {
 }
 
 
-/** Branded, owner-supplied marketing copy. CASL: unsubscribe link always included. */
+/** Branded, owner-supplied marketing copy. LFPDPPP: unsubscribe link always included. */
 export async function sendMarketingEmail(params: {
   to: string; locale: Locale; subject: string; body: string;
   businessName: string; brandColor: string; unsubscribeToken: string;
@@ -81,7 +81,7 @@ export async function sendMarketingEmail(params: {
   }
   const resend = new Resend(process.env.RESEND_API_KEY);
   const { data, error } = await resend.emails.send({
-    from: process.env.EMAIL_FROM ?? "Punchy <hello@punchy.chicle.ca>",
+    from: process.env.EMAIL_FROM ?? "Punchy <hola@punchy.kormexai.com>",
     to: params.to, subject: params.subject, html, replyTo: process.env.EMAIL_REPLY_TO,
   });
   if (error) { logger.error("email.failed", { to: params.to, template: "marketing", error: String(error) }); return { id: "error", delivered: false }; }

@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, isLocale, localeFromAcceptLanguage, type Locale } from "@/i18n/config";
 
-const PUBLIC_BASE = process.env.PUBLIC_BASE_URL ?? "https://punchy.chicle.ca";
-const PUNCHY_HOST = process.env.PUNCHY_HOST ?? "punchy.chicle.ca";
+const PUBLIC_BASE = process.env.PUBLIC_BASE_URL ?? "https://punchy.kormexai.com";
+const PUNCHY_HOST = process.env.PUNCHY_HOST ?? "punchy.kormexai.com";
 const APP_HOST = process.env.APP_CHICLE_HOST ?? "app.chicle.ca";
 const INTERNAL_PREFIX = "/punchy";
 const LOCALE_COOKIE = "punchy_locale"; // host-only: never set a Domain attribute
@@ -17,7 +17,7 @@ function isApiOrAsset(pathname: string): boolean {
   return pathname.startsWith("/api/") || pathname === "/api" || NON_PAGE.has(pathname);
 }
 
-/** 301 app.chicle.ca/punchy/* -> https://punchy.chicle.ca/* (canonical) */
+/** 301 app.chicle.ca/punchy/* -> https://punchy.kormexai.com/* (canonical) */
 function canonicalRedirect(pathname: string, search: string): NextResponse {
   const rest = pathname.slice(INTERNAL_PREFIX.length) || "/";
   const target = new URL(rest.startsWith("/") ? rest : `/${rest}`, PUBLIC_BASE);
@@ -32,7 +32,7 @@ function hostOnlyCookie(response: NextResponse, locale: Locale, csrf?: string, s
     sameSite: "lax",
     secure,
     maxAge: 60 * 60 * 24 * 365,
-    // deliberately NO `domain`: cookie is host-only for punchy.chicle.ca
+    // deliberately NO `domain`: cookie is host-only for punchy.kormexai.com
   });
   if (csrf) {
     response.cookies.set(CSRF_COOKIE, csrf, {
@@ -56,9 +56,9 @@ export function middleware(request: NextRequest) {
 
   // 2. Internal rewrite for the public host. No basePath is used anywhere.
   if (host === PUNCHY_HOST && !pathname.startsWith(INTERNAL_PREFIX)) {
-    // Spanish was retired on this host: keep old indexed /es/* URLs out of a 404.
-    if (pathname === "/es" || pathname.startsWith("/es/")) {
-      const rest = pathname.replace(/^\/es(?=\/|$)/, "") || "/";
+    // English and French were retired on this host: keep old indexed URLs out of a 404.
+    if (/^\/(en|fr)(\/|$)/.test(pathname)) {
+      const rest = pathname.replace(/^\/(en|fr)(?=\/|$)/, "") || "/";
       return NextResponse.redirect(new URL(`${rest}${search}`, PUBLIC_BASE), 301);
     }
     const requestHeaders = new Headers(request.headers);

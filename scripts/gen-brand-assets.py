@@ -42,7 +42,7 @@ def og_image():
         d.ellipse((x0, 510, x0 + 42, 552), outline=PINK_DEEP, width=4)
         if i < 7:
             d.ellipse((x0 + 9, 519, x0 + 33, 543), fill=PINK)
-    d.text((900, 522), "by chicle.ca", font=font(REG, 26), fill="#5A5A66")
+    d.text((900, 522), "by kormexAI", font=font(REG, 26), fill="#5A5A66")
     im.save(OUT / "og-image.png", optimize=True)
 
 

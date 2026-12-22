@@ -1,0 +1,36 @@
+# Append under `services:` in /opt/chicle/docker-compose.yml.
+# Same compose project as chicle-nginx so it can resolve "punchy-mx".
+# Each container has its own network namespace, so BOTH Punchy instances listen on 3001.
+  punchy-mx:
+    build:
+      context: ./punchy-mx
+      dockerfile: deploy/linode/Dockerfile
+    image: punchy-mx:local
+    container_name: punchy-mx
+    restart: unless-stopped
+    env_file:
+      - ./punchy-mx/.env
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      GOOGLE_APPLICATION_CREDENTIALS: /app/adc.json
+    volumes:
+      - ./punchy/adc.json:/app/adc.json:ro
+      - ./punchy-mx/uploads:/app/public/uploads
+    expose:
+      - "3001"
+    depends_on:
+      - punchy-mx-db
+
+  punchy-mx-db:
+    image: postgres:16-alpine
+    container_name: punchy-mx-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: punchy
+      POSTGRES_PASSWORD: ${PUNCHY_MX_DB_PASSWORD:?set PUNCHY_MX_DB_PASSWORD in /opt/chicle/.env}
+      POSTGRES_DB: punchy
+    volumes:
+      - ./punchy-mx-db:/var/lib/postgresql/data
+    expose:
+      - "5432"

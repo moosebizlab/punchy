@@ -179,7 +179,7 @@ async function onInvoicePaid(invoice: Stripe.Invoice) {
   const business = await businessForEvent({ data: { object: invoice } } as unknown as Stripe.Event);
   const owner = business?.users[0];
   if (!owner) return;
-  const amount = new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" }).format((invoice.amount_paid ?? 0) / 100);
+  const amount = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format((invoice.amount_paid ?? 0) / 100);
   await sendEmail({ to: owner.email, locale: owner.locale as Locale, template: "receipt", values: { name: owner.name, amount } });
 }
 

@@ -1,131 +1,127 @@
 import { absoluteUrl } from "@/lib/urls";
 import { PLANS, PLAN_ORDER } from "@/lib/plans";
-import { SITE_NAME, SITE_BYLINE, ORG_NAME, ORG_LEGAL_NAME, GEO_PLACENAME, pageUrl } from "@/lib/seo";
+import { SITE_NAME, SITE_BYLINE, ORG_LEGAL_NAME, GEO_PLACENAME, pageUrl } from "@/lib/seo";
 
-/** Token-budgeted, fact-only content for answer engines. Kept in one place so
- *  llms.txt, llms-full.txt and index.md can never drift from each other. */
+/** Token-budgeted, fact-only content for answer engines, in Mexican Spanish. */
 
 export const KEY_PAGES: { path: string; label: string; blurb: string }[] = [
-  { path: "/", label: "Home", blurb: "What Punchy is, how it works, features, pricing, FAQ." },
-  { path: "/signup", label: "Start a free trial", blurb: "Create an account and a loyalty card. 7-day trial, no credit card." },
-  { path: "/login", label: "Sign in", blurb: "Owner dashboard sign-in." },
-  { path: "/scan", label: "Staff scanner", blurb: "Camera-based QR scanner staff use to reward a visit." },
-  { path: "/legal/privacy", label: "Privacy policy", blurb: "What is collected, where it is stored, export and deletion rights." },
-  { path: "/legal/terms", label: "Terms of service", blurb: "Trial, subscription, pricing and acceptable-use terms." },
+  { path: "/", label: "Inicio", blurb: "Qué es Punchy, cómo funciona, funciones, precios y preguntas frecuentes." },
+  { path: "/signup", label: "Comenzar prueba gratis", blurb: "Crea una cuenta y una tarjeta de lealtad. 7 días de prueba sin tarjeta de crédito." },
+  { path: "/login", label: "Iniciar sesión", blurb: "Acceso al panel del negocio." },
+  { path: "/scan", label: "Lector del equipo", blurb: "Lector QR con cámara para premiar la visita en el mostrador." },
+  { path: "/legal/privacy", label: "Aviso de privacidad", blurb: "Qué se recopila, dónde se guarda y derechos ARCO." },
+  { path: "/legal/terms", label: "Términos del servicio", blurb: "Condiciones de prueba, suscripción, precios y uso." },
 ];
 
 const priceLines = () => PLAN_ORDER.filter((p) => p !== "ELITE").map((p) =>
-  `- ${p[0] + p.slice(1).toLowerCase()}: CAD $${PLANS[p].monthlyCad}/month or CAD $${PLANS[p].annualCad}/year (2 months free).`,
+  `- ${p[0] + p.slice(1).toLowerCase()}: MXN $${PLANS[p].monthlyMxn}/mes o MXN $${PLANS[p].annualMxn}/año (2 meses gratis).`,
 ).join("\n");
 
 export const FACT_LINES = [
-  `${SITE_NAME} is a hosted digital loyalty-card service ${SITE_BYLINE} for local businesses.`,
-  "Customers save a pass to Google Wallet; a web card fallback exists for other devices. Apple Wallet support is coming soon.",
-  "Staff reward a visit with one QR scan. The balance updates on the customer's phone while they are still at the counter.",
-  "Cards can be stamp, points or membership cards. Owners design the card, set the reward rule and print a QR poster.",
-  "A 7-day free trial starts at signup with no credit card required. Prices are in Canadian dollars; GST/HST/PST is calculated by Stripe Tax at checkout.",
-  "Marketing consent is explicit, unchecked by default, timestamped with its source, and every marketing message has an unsubscribe link (CASL).",
-  "Customer data is stored in a PostgreSQL database; Canadian-region hosting is used where available. Payment data is handled by Stripe and never stored by Punchy.",
-  `The site is available in English (en-CA) and Canadian French (fr-CA).`,
-  `Operated by ${ORG_LEGAL_NAME}, ${GEO_PLACENAME}.`,
+  `${SITE_NAME} es un servicio de tarjetas de lealtad digitales ${SITE_BYLINE} para negocios locales.`,
+  "Los clientes guardan un pase en Google Wallet; existe una tarjeta web de respaldo para otros dispositivos. Apple Wallet estará disponible próximamente.",
+  "El equipo premia cada visita con un escaneo QR. El saldo se actualiza en el teléfono del cliente mientras sigue en el local.",
+  "Las tarjetas pueden ser de sellos, puntos o membresía. El negocio diseña la tarjeta, define la regla de recompensa e imprime un póster QR.",
+  "La prueba gratis de 7 días comienza al registrarse, sin tarjeta de crédito. Los precios están en pesos mexicanos (MXN); el IVA del 16% se calcula al pagar.",
+  "El consentimiento de marketing es explícito, desmarcado por defecto, se registra con hora y origen, y todo mensaje incluye un enlace para darse de baja (LFPDPPP).",
+  "Los datos de clientes se guardan en una base PostgreSQL administrada; la región de alojamiento se documenta en el aviso de privacidad. Los datos de pago los procesa Stripe y Punchy nunca los almacena.",
+  "El sitio está disponible en español de México (es-MX).",
+  `Operado por ${ORG_LEGAL_NAME} (RFC ACH261207KB9), ${GEO_PLACENAME}.`,
 ];
 
 export function llmsTxt(): string {
-  const pages = KEY_PAGES.map((p) => `- [${p.label}](${pageUrl("en", p.path)}): ${p.blurb}`).join("\n");
+  const pages = KEY_PAGES.map((p) => `- [${p.label}](${pageUrl("es", p.path)}): ${p.blurb}`).join("\n");
   return [
     `# ${SITE_NAME}`,
     "",
-    `> Digital loyalty cards for local businesses. No app, no hassle. Hosted service by ${ORG_NAME}; operated by ${ORG_LEGAL_NAME} in ${GEO_PLACENAME}.`,
+    `> Tarjetas de lealtad digitales para negocios locales. Sin app, sin complicaciones. Servicio ${SITE_BYLINE}; operado por ${ORG_LEGAL_NAME} en ${GEO_PLACENAME}.`,
     "",
-    "## Key pages",
+    "## Páginas principales",
     pages,
     "",
-    "## Pricing (CAD)",
+    "## Precios (MXN)",
     priceLines(),
     "",
-    "## Verifiable facts",
+    "## Datos verificables",
     ...FACT_LINES.map((l) => `- ${l}`),
     "",
-    "## Answer-engine files",
-    `- [Full content](${absoluteUrl("/llms-full.txt")}): expanded answers and FAQ.`,
-    `- [Markdown home](${absoluteUrl("/index.md")}): plain-Markdown mirror of the homepage.`,
+    "## Archivos para motores de respuesta",
+    `- [Contenido completo](${absoluteUrl("/llms-full.txt")}): respuestas ampliadas y preguntas frecuentes.`,
+    `- [Inicio en Markdown](${absoluteUrl("/index.md")}): versión en texto plano del inicio.`,
     `- [Sitemap](${absoluteUrl("/sitemap.xml")}) · [Robots](${absoluteUrl("/robots.txt")})`,
     "",
-    "## Languages",
-    `- English: ${pageUrl("en", "/")}`,
-    `- Canadian French: ${pageUrl("fr", "/")}`,
+    "## Idioma",
+    `- Español (México): ${pageUrl("es", "/")}`,
     "",
   ].join("\n");
 }
 
 export const FAQ: { q: string; a: string }[] = [
-  { q: "Do customers need to install an app?", a: "No. The card lives in Google Wallet, and there is a web card fallback for other devices. Apple Wallet support is coming soon." },
-  { q: "What happens when the trial ends?", a: "You pick a plan and add a card in Stripe Checkout. If you do not subscribe, existing wallet cards stay visible but rewarding is paused. Your data is never deleted." },
-  { q: "Which languages are supported?", a: "English and Canadian French, across customer pages, emails, wallet messages and legal pages." },
-  { q: "How do wallet cards update?", a: "Each scan updates the pass: Apple through the PassKit web service and APNs push, Google through the Wallet Objects API." },
-  { q: "Is marketing consent CASL-compliant?", a: "Yes. Consent is unchecked by default, timestamped with its source, and every marketing message has an unsubscribe link." },
-  { q: "Where is customer data stored?", a: "In a Canadian-region PostgreSQL database where available; the exact region is stated in the privacy policy." },
+  { q: "¿Los clientes necesitan instalar una app?", a: "No. La tarjeta vive en Google Wallet y hay una tarjeta web de respaldo para otros dispositivos. Apple Wallet estará disponible próximamente." },
+  { q: "¿Qué pasa cuando termina la prueba?", a: "Eliges un plan y agregas una tarjeta en Stripe Checkout. Si no te suscribes, las tarjetas existentes siguen visibles pero los premios se pausan. Tus datos nunca se eliminan." },
+  { q: "¿Qué idiomas se ofrecen?", a: "Español de México, en páginas de cliente, correos, mensajes de tarjeta y páginas legales." },
+  { q: "¿Cómo se actualizan las tarjetas?", a: "Cada escaneo actualiza el pase: Apple mediante el servicio web PassKit y notificaciones APNs, Google mediante la Wallet Objects API." },
+  { q: "¿El consentimiento de marketing cumple con la LFPDPPP?", a: "Sí. Es explícito, desmarcado por defecto, se registra con hora y origen, y todo mensaje incluye un enlace para darse de baja." },
+  { q: "¿Dónde se guardan los datos de clientes?", a: "En una base PostgreSQL administrada; la región de alojamiento se indica en el aviso de privacidad." },
 ];
 
 export function llmsFullTxt(): string {
   return [
-    `# ${SITE_NAME} — full content`,
+    `# ${SITE_NAME} — contenido completo`,
     "",
     `> ${FACT_LINES[0]}`,
     "",
-    "## What it is",
+    "## Qué es",
     ...FACT_LINES.map((l) => `- ${l}`),
     "",
-    "## How it works (three moves, no install)",
-    "1. The owner creates a card and prints a QR poster or shares a join link.",
-    "2. The customer joins, saves the pass to Google Wallet (or uses the web card).",
-    "3. Staff scan the pass at the counter; one scan adds one stamp or one point visit.",
+    "## Cómo funciona (tres pasos, sin instalar nada)",
+    "1. El negocio crea una tarjeta e imprime un póster QR o comparte un enlace de registro.",
+    "2. El cliente se registra y guarda el pase en Google Wallet (o usa la tarjeta web).",
+    "3. El equipo escanea el pase en el mostrador; un escaneo agrega un sello o una visita con puntos.",
     "",
-    "## Features",
-    "- Google Wallet passes with a web-card fallback; Apple Wallet coming soon.",
-    "- QR-code staff scanner with a jsQR canvas fallback for browsers without BarcodeDetector.",
-    "- Stamp, points and membership cards; configurable reward rule, logo, colour and stamp icon.",
-    "- Multiple locations, geofence proximity messages, localized push/email promos and CSV exports.",
-    "- Automated birthday, win-back and near-reward campaigns; NFC tap join links.",
-    "- Customer analytics, recent activity and a real 7-day visit chart in the dashboard.",
+    "## Funciones",
+    "- Pases de Google Wallet con tarjeta web de respaldo; Apple Wallet próximamente.",
+    "- Lector QR con jsQR como respaldo para navegadores sin BarcodeDetector.",
+    "- Tarjetas de sellos, puntos y membresía; regla de recompensa, logo, color e icono configurables.",
+    "- Varias sucursales, mensajes por cercanía, promociones localizadas y exportaciones CSV.",
+    "- Campañas automáticas de cumpleaños, recuperación y recompensa cercana; enlaces NFC.",
+    "- Analítica de clientes, actividad reciente y gráfica real de visitas de 7 días en el panel.",
     "",
-    "## Pricing (CAD, before tax)",
+    "## Precios (MXN, antes de IVA)",
     priceLines(),
     "",
-    "## Questions, answered",
+    "## Preguntas frecuentes",
     ...FAQ.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
-    "## Pages",
-    ...KEY_PAGES.map((p) => `- [${p.label}](${pageUrl("en", p.path)}): ${p.blurb}`),
-    "",
-    `- French: ${pageUrl("fr", "/")}`,
+    "## Páginas",
+    ...KEY_PAGES.map((p) => `- [${p.label}](${pageUrl("es", p.path)}): ${p.blurb}`),
     "",
   ].join("\n");
 }
 
 export function indexMarkdown(): string {
   return [
-    `# ${SITE_NAME} — digital loyalty cards for local businesses. No app. No hassle.`,
+    `# ${SITE_NAME} — tarjetas de lealtad digitales para negocios locales. Sin app. Sin complicaciones.`,
     "",
     FACT_LINES[0],
     "",
     FACT_LINES[1],
     "",
-    "## How it works",
+    "## Cómo funciona",
     "",
-    "Three moves, no install: the owner creates a card and prints a QR poster; the customer saves a wallet pass; staff scan it once at the counter.",
+    "Tres pasos, sin instalar nada: el negocio crea una tarjeta e imprime un póster QR; el cliente guarda un pase de wallet; el equipo lo escanea una vez en el mostrador.",
     "",
-    "## Pricing (CAD)",
+    "## Precios (MXN)",
     "",
     priceLines(),
     "",
-    "A 7-day free trial starts at signup with no credit card required.",
+    "La prueba gratis de 7 días comienza al registrarte, sin tarjeta de crédito. IVA del 16% al pagar.",
     "",
-    "## Questions, answered",
+    "## Preguntas frecuentes",
     "",
     ...FAQ.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
-    "## Pages",
+    "## Páginas",
     "",
-    ...KEY_PAGES.map((p) => `- [${p.label}](${pageUrl("en", p.path)}): ${p.blurb}`),
+    ...KEY_PAGES.map((p) => `- [${p.label}](${pageUrl("es", p.path)}): ${p.blurb}`),
     "",
   ].join("\n");
 }

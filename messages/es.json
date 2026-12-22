@@ -1,7 +1,7 @@
 {
   "common": {
     "appName": "Punchy",
-    "byLine": "por chicle.ca",
+    "byLine": "por kormexAI",
     "poweredBy": "Impulsado por Punchy",
     "save": "Guardar",
     "cancel": "Cancelar",
@@ -68,19 +68,19 @@
       "scannerBody": "Escaneo con cámara, acceso con PIN, sellos, canjes y deshacer, con pausas anti-abuso.",
       "analyticsTitle": "Números útiles",
       "analyticsBody": "Nuevos miembros, visitas, canjes y tasa de repetición de un vistazo.",
-      "languagesTitle": "Inglés, francés, español",
-      "languagesBody": "Páginas, correos y mensajes de tarjeta en el idioma de cada cliente.",
+      "languagesTitle": "Español",
+      "languagesBody": "Páginas de cliente, correos y tarjetas en español de México.",
       "billingTitle": "Prueba antes de pagar",
       "billingBody": "Siete días de acceso completo, sin tarjeta al registrarte."
     },
     "pricing": {
-      "title": "Precios simples en dólares canadienses",
+      "title": "Precios simples en pesos mexicanos",
       "sub": "Todos los planes incluyen 7 días de prueba sin tarjeta de crédito.",
       "monthly": "Mensual",
       "annual": "Anual",
       "annualNote": "2 meses gratis",
       "perMonth": "/mes",
-      "taxNote": "Precios en CAD. GST/HST/PST aplicables se agregan al pagar.",
+      "taxNote": "Precios en MXN. El IVA del 16% se agrega al pagar.",
       "trialNote": "No se requiere tarjeta de crédito para empezar.",
       "choosePlan": "Elegir plan",
       "plans": {
@@ -133,13 +133,13 @@
       "q2": "¿Qué pasa al terminar la prueba?",
       "a2": "Eliges un plan y agregas una tarjeta en Stripe Checkout. Si no te suscribes, las tarjetas siguen visibles pero los premios se pausan. Nunca borramos tus datos.",
       "q3": "¿Qué idiomas se admiten?",
-      "a3": "Inglés, francés canadiense y español neutro de Latinoamérica, en páginas de cliente, correos, mensajes de tarjeta y páginas legales.",
+      "a3": "Español de México, en páginas de cliente, correos, mensajes de tarjeta y páginas legales.",
       "q4": "¿Cómo se actualizan las tarjetas?",
       "a4": "Cada escaneo actualiza el pase: Apple mediante el servicio web PassKit y notificaciones APNs, Google mediante la API Wallet Objects.",
       "q5": "¿El consentimiento de marketing cumple con CASL?",
-      "a5": "Sí. Es explícito, desmarcado por defecto, se registra con hora y origen, y todo mensaje incluye un enlace para darse de baja.",
+      "a5": "Sí. Cumple con la LFPDPPP: el consentimiento es explícito, desmarcado por defecto, se registra con hora y origen, y todo mensaje incluye un enlace para darse de baja.",
       "q6": "¿Dónde se guardan los datos de clientes?",
-      "a6": "En una base PostgreSQL. La región de alojamiento se documenta en la política de privacidad; se prefiere región canadiense cuando está disponible."
+      "a6": "En una base PostgreSQL administrada. La región de alojamiento se indica en el aviso de privacidad."
     },
     "cta": {
       "title": "Lanza tu primera tarjeta hoy",
@@ -451,7 +451,7 @@
     },
     "monthly": "Mensual",
     "annual": "Anual (2 meses gratis)",
-    "taxNote": "Impuestos calculados por Stripe Tax.",
+    "taxNote": "IVA del 16% calculado por Stripe Tax.",
     "subscribeTitle": "Elige tu plan",
     "subscribeSub": "Cancela cuando quieras en el portal de cliente.",
     "portalTitle": "Portal de cliente",
@@ -478,21 +478,21 @@
     "visitReceiptBody": "Hola {name}, registramos un {action} en {location} el {when}. Tu saldo ahora es {balance}. ¡Gracias por visitar {business}!"
   },
   "legal": {
-    "privacyTitle": "Política de privacidad",
+    "privacyTitle": "Aviso de privacidad",
     "termsTitle": "Términos del servicio",
-    "privacyIntro": "Esta política explica qué recopila Punchy (por chicle.ca), para qué, dónde se guarda y qué opciones tienes.",
+    "privacyIntro": "Este aviso explica qué recopila Punchy (por kormexAI), para qué, dónde se guarda y qué opciones tienes conforme a la LFPDPPP.",
     "p1": "Recopilamos los datos que entregas a un negocio al unirte a una tarjeta: nombre y correo, y opcionalmente teléfono y cumpleaños si el negocio decidió pedirlos.",
-    "p2": "El consentimiento de marketing es explícito, desmarcado por defecto y se registra con hora y origen. Todo mensaje de marketing incluye un enlace para darse de baja.",
+    "p2": "El consentimiento de marketing es explícito, desmarcado por defecto y se registra con hora y origen. Todo mensaje de marketing incluye un enlace para darse de baja, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.",
     "p3": "Los pases de wallet guardan un número de serie y un token de autenticación firmado para actualizarse tras un escaneo. Las acciones del equipo quedan en un registro de auditoría.",
-    "p4": "Los datos de clientes se guardan en una base PostgreSQL. La región de alojamiento se documenta en la configuración del despliegue; se prefiere una región canadiense cuando está disponible. Los datos de pago los procesa Stripe y Punchy nunca los almacena.",
-    "p5": "Puedes pedir una exportación o eliminación de tus datos personales con los enlaces de abajo. La eliminación quita tus datos personales y conserva totales anónimos de transacciones para el negocio.",
+    "p4": "Los datos de clientes se guardan en una base PostgreSQL administrada; la región de alojamiento se documenta en la configuración del despliegue. Los datos de pago los procesa Stripe y Punchy nunca los almacena.",
+    "p5": "Puedes ejercer tus derechos ARCO (acceso, rectificación, cancelación y oposición) pidiendo una exportación o eliminación de tus datos personales con los enlaces de abajo. La eliminación quita tus datos personales y conserva totales anónimos de transacciones para el negocio.",
     "p6": "Las dudas sobre privacidad pueden enviarse al contacto indicado al pie de página.",
-    "terms1": "Punchy es un servicio alojado de chicle.ca. La prueba gratis de 7 días comienza al registrarte, sin tarjeta de crédito.",
-    "terms2": "Los precios están en dólares canadienses. GST/HST/PST los calcula Stripe Tax al pagar. Las suscripciones se renuevan mensual o anualmente hasta cancelarse.",
+    "terms1": "Punchy es un servicio alojado de kormexAI, operado por Agencia Chikleh SAS (RFC ACH261207KB9). La prueba gratis de 7 días comienza al registrarte, sin tarjeta de crédito.",
+    "terms2": "Los precios están en pesos mexicanos (MXN). El IVA del 16% lo calcula Stripe Tax al pagar. Las suscripciones se renuevan mensual o anualmente hasta cancelarse.",
     "terms3": "Si una suscripción vence, las tarjetas existentes siguen visibles pero los premios se pausan. No se eliminan datos de clientes al vencer.",
-    "terms4": "Los negocios son responsables de sus obligaciones de consentimiento de marketing y del contenido de sus tarjetas.",
+    "terms4": "Los negocios son responsables de cumplir la LFPDPPP en sus obligaciones de consentimiento de marketing y del contenido de sus tarjetas.",
     "dataLocation": "Ubicación de los datos",
-    "rights": "Tus derechos",
+    "rights": "Tus derechos ARCO",
     "export": "Exportar mis datos",
     "delete": "Eliminar mis datos",
     "contact": "Contacto de privacidad",
@@ -518,7 +518,7 @@
     "tagline": "Tarjetas de lealtad digitales, sin app.",
     "product": "Producto",
     "legal": "Legal",
-    "madeBy": "Hecho por chicle.ca",
+    "madeBy": "Hecho por kormexAI",
     "privacy": "Privacidad",
     "terms": "Términos",
     "contact": "Contacto"
@@ -530,7 +530,7 @@
   "compliance": {
     "consentLabel": "Consentimiento de marketing",
     "unsubscribeNote": "Puedes darte de baja cuando quieras.",
-    "taxesNote": "Impuestos no incluidos"
+    "taxesNote": "IVA del 16% al pagar"
   },
   "wallet": {
     "appleComingSoon": "Próximamente",
@@ -567,7 +567,13 @@
     "altScan": "Un cliente pagando en el mostrador con el teléfono",
     "altOwner": "Una comerciante local en su tienda",
     "altPastry": "Un escaparate de pasteles en una panadería",
-    "altHands": "Manos sosteniendo una taza de café"
+    "altHands": "Manos sosteniendo una taza de café",
+    "bleedTitle": "Una tarjeta que sí conservan",
+    "bleedBody": "Sin app que descargar ni cartón que perder. La tarjeta se guarda junto a sus tarjetas de pago y se actualiza en cada visita.",
+    "bleed2Title": "Hecha para el mostrador",
+    "bleed2Body": "Un escaneo en la caja. El sello aparece en su teléfono antes de que salgan.",
+    "altBleed": "El interior de un café con sillas, plantas y menú en pizarra",
+    "altBleed2": "El interior de un café con mesas largas de madera y lámparas colgantes"
   },
   "joinExtra": {
     "birthday": "Fecha de nacimiento (opcional)",
@@ -674,5 +680,33 @@
     "upgrade": "Las automatizaciones no están disponibles en este plan",
     "note": "Solo los clientes con consentimiento de marketing reciben mensajes automáticos. Puedes desactivar cada uno cuando quieras.",
     "lastRun": "Última ejecución"
+  },
+  "seo": {
+    "title": "Punchy — tarjetas de lealtad digitales para negocios locales",
+    "description": "Tarjetas de lealtad digitales para negocios locales. Tus clientes guardan la tarjeta en Google Wallet, tu equipo premia las visitas con un escaneo QR y el saldo se actualiza en el teléfono. Sin app, sin complicaciones.",
+    "keywords": "tarjeta de lealtad digital|programa de lealtad para negocios|tarjeta de lealtad Google Wallet|tarjeta de sellos QR|recompensas cafetería|fidelización de clientes México",
+    "breadcrumbHome": "Inicio",
+    "pages": {
+      "signup": {
+        "title": "Comienza tu prueba gratis",
+        "description": "Crea una tarjeta de lealtad Punchy en minutos. 7 días de prueba sin tarjeta de crédito."
+      },
+      "login": {
+        "title": "Iniciar sesión",
+        "description": "Entra al panel de Punchy para administrar tarjetas, clientes y lectores del equipo."
+      },
+      "scan": {
+        "title": "Lector del equipo",
+        "description": "Escanea la tarjeta Punchy de un cliente para agregar un sello o puntos en el mostrador."
+      },
+      "privacy": {
+        "title": "Aviso de privacidad",
+        "description": "Qué recopila Punchy, dónde se guarda y cómo ejercer tus derechos ARCO."
+      },
+      "terms": {
+        "title": "Términos del servicio",
+        "description": "Condiciones de prueba, suscripción, precios y uso de Punchy."
+      }
+    }
   }
 }
