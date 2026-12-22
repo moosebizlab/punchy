@@ -265,6 +265,8 @@ export async function addGoogleWalletMessage(input: PassBuildInput, bodies: Loca
     logger.info("wallet.google.message_notified", { serial: input.serialNumber });
     return true;
   } catch (error) {
+    const status = (error as { code?: number; status?: number }).code ?? (error as { status?: number }).status;
+    if (status === 404) { logger.info("wallet.google.no_object", { serial: input.serialNumber }); return false; }
     // QuotaExceededException (3 push notifications / 24h / pass): still add the message.
     logger.warn("wallet.google.notify_quota", { serial: input.serialNumber, error: String(error) });
     await client.request({ url, method: "POST", data: { message: buildMessage(false) } });
